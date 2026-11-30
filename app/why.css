@@ -1,6 +1,6 @@
 /* =====================================================================
-   Section « pourquoi Bricky » (après le hero) : titre + 3 cartes sombres animées.
-   Cartes sombres dans les deux thèmes, lueur orange de la marque.
+   Section « pourquoi Bricky » (après le hero) : titre + 3 blocs animés.
+   Pas de cadre : les visuels flottent directement sur la page, texte foncé (clair en sombre).
    ===================================================================== */
 
 .why {
@@ -28,6 +28,22 @@
   color: var(--text-muted, #666);
 }
 
+/* Couleurs : texte foncé sur la page claire, clair en mode sombre */
+.why {
+  --why-text: var(--ink);
+  --why-text-soft: var(--text-muted, #666);
+  --why-chip-bg: #fff;
+  --why-chip-edge: rgba(17, 17, 17, .1);
+  --why-chip-shadow: 0 8px 20px -14px rgba(17, 17, 17, .35);
+  --why-obj-shadow: rgba(17, 17, 17, .28);
+}
+[data-theme="dark"] .why {
+  --why-chip-bg: rgba(255, 255, 255, .06);
+  --why-chip-edge: rgba(255, 255, 255, .14);
+  --why-chip-shadow: none;
+  --why-obj-shadow: rgba(0, 0, 0, .55);
+}
+
 .why-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -37,21 +53,13 @@
 
 /* --- Carte --- */
 .why-card {
-  --why-card-bg: #14110d;
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
   min-height: 248px;
-  padding: 14px;
-  overflow: hidden;
-  border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, .08);
-  background:
-    radial-gradient(120% 80% at 50% 45%, rgba(255, 90, 31, .16), transparent 62%),
-    linear-gradient(180deg, #1d1914, var(--why-card-bg));
-  color: #f6f3ec;
-  box-shadow: 0 18px 40px -24px rgba(17, 17, 17, .55);
+  padding: 14px 6px;
+  color: var(--why-text);
 }
 .why-card-all { grid-column: 1 / -1; min-height: 270px; }
 
@@ -64,10 +72,10 @@
   gap: 7px;
   padding: 7px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .16);
-  background: rgba(255, 255, 255, .06);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--why-chip-edge);
+  background: var(--why-chip-bg);
+  box-shadow: var(--why-chip-shadow);
+  color: var(--why-text);
   font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
@@ -80,7 +88,7 @@
   margin: auto 0 0;
   font-size: 13px;
   line-height: 1.4;
-  color: rgba(246, 243, 236, .86);
+  color: var(--why-text);
 }
 
 /* --- Zone visuelle --- */
@@ -95,13 +103,13 @@
   position: absolute;
   inset: 18% 14%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 106, 53, .5), transparent);
+  background: radial-gradient(closest-side, rgba(255, 106, 53, .26), transparent);
   filter: blur(18px);
   animation: why-breathe 5s ease-in-out infinite;
 }
 
 /* Carte prix : maison qui flotte + étiquettes */
-.why-house { left: 50%; top: 50%; width: 82%; max-width: 190px; translate: -50% -50%; filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .55)); }
+.why-house { left: 50%; top: 50%; width: 82%; max-width: 190px; translate: -50% -50%; filter: drop-shadow(0 16px 16px var(--why-obj-shadow)); }
 .why-tag {
   position: absolute;
   z-index: 1;
@@ -109,19 +117,18 @@
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
-  color: #fff;
-  background: rgba(255, 255, 255, .1);
-  border: 1px solid rgba(255, 255, 255, .18);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  color: var(--why-text);
+  background: var(--why-chip-bg);
+  border: 1px solid var(--why-chip-edge);
+  box-shadow: var(--why-chip-shadow);
   animation: why-drift 6s ease-in-out infinite;
 }
 .why-tag-1 { left: 2%; top: 8%; }
-.why-tag-2 { right: 4%; top: 22%; animation-delay: -2s; background: var(--accent); border-color: transparent; }
+.why-tag-2 { right: 4%; top: 22%; animation-delay: -2s; background: var(--accent); border-color: transparent; color: #fff; }
 .why-tag-3 { left: 10%; bottom: 2%; animation-delay: -4s; }
 
 /* Carte risques : bouclier + ondes + étiquettes qui apparaissent tour à tour */
-.why-shield { left: 50%; top: 50%; width: 58%; max-width: 128px; translate: -50% -50%; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .5)); }
+.why-shield { left: 50%; top: 50%; width: 58%; max-width: 128px; translate: -50% -50%; filter: drop-shadow(0 14px 16px var(--why-obj-shadow)); }
 .why-ring {
   position: absolute;
   left: 50%;
@@ -144,9 +151,10 @@
   border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
-  color: #fff;
-  background: rgba(20, 17, 13, .72);
-  border: 1px solid rgba(255, 255, 255, .16);
+  color: var(--why-text);
+  background: var(--why-chip-bg);
+  border: 1px solid var(--why-chip-edge);
+  box-shadow: var(--why-chip-shadow);
   opacity: 0;
   animation: why-pop 6s ease-in-out infinite;
 }
@@ -172,7 +180,8 @@
   letter-spacing: -.04em;
   line-height: 1;
 }
-.why-all-text span { margin-top: 6px; font-size: 14px; color: rgba(246, 243, 236, .78); }
+.why-all-text strong { color: var(--why-text); }
+.why-all-text span { margin-top: 6px; font-size: 14px; color: var(--why-text-soft); }
 
 .why-visual-all { min-height: 170px; margin: 0; }
 .why-glow-all { inset: 10% 6%; }
@@ -180,7 +189,7 @@
   width: 46%;
   max-width: 150px;
   border-radius: 14px;
-  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .5));
+  filter: drop-shadow(0 12px 14px var(--why-obj-shadow));
   animation: why-tile 7s ease-in-out infinite;
 }
 .why-tile-1 { left: 0; top: 4%; --r: -10deg; }
@@ -192,7 +201,7 @@
   width: 52%;
   max-width: 170px;
   z-index: 1;
-  filter: drop-shadow(0 18px 20px rgba(0, 0, 0, .6));
+  filter: drop-shadow(0 18px 18px var(--why-obj-shadow));
 }
 
 /* Flottement commun */
@@ -218,7 +227,7 @@
   .why-sub { font-size: 17px; margin-bottom: 40px; }
   .why-grid { grid-template-columns: 1fr 1fr 2fr; gap: 14px; }
   .why-card-all { grid-column: auto; }
-  .why-card { min-height: 340px; padding: 18px; border-radius: 26px; }
+  .why-card { min-height: 340px; padding: 18px 8px; }
   .why-caption { font-size: 14px; }
   .why-tag, .why-pill { font-size: 12px; }
 }
