@@ -140,9 +140,35 @@
 .gen-submit:hover { filter: saturate(1.1) brightness(1.03); box-shadow: 0 22px 40px -16px rgba(255, 90, 31, .85); }
 .gen-submit:active { transform: scale(.985); }
 
-@media (max-width: 420px) {
-  .gen-sources li { padding: 9px 13px; font-size: 13px; }
-  .gen-word { font-size: 24px; }
+/* Téléphone : tout est plus petit et plus serré */
+@media (max-width: 600px) {
+  .gen { padding: 36px 16px 44px; }
+  .gen-chip { padding: 9px 15px; gap: 8px; font-size: 14.5px; border-radius: 14px; }
+  .gen-chip svg { width: 18px; height: 18px; }
+  .gen-title { margin-top: 20px; font-size: clamp(23px, 6.4vw, 30px); }
+  .gen-sub { margin-top: 10px; font-size: 14px; }
+  .gen-fan { height: 236px; margin-top: 22px; }
+  .gen-fan-item { width: min(52vw, 210px); }
+  .gen-sheet { padding: 12px 12px 10px; border-radius: 15px; }
+  .gen-logo { width: 18px; height: 13px; }
+  .gen-logo i { width: 18px; height: 5px; }
+  .gen-logo i:last-child { width: 15px; left: 3px; }
+  .gen-ref { font-size: 8px; }
+  .gen-word { margin: 8px 0 7px; font-size: 19px; }
+  .gen-meta { padding-bottom: 7px; gap: 6px; }
+  .gen-meta strong { font-size: 10.5px; }
+  .gen-meta span { font-size: 9px; }
+  .gen-v { font-size: 9.5px !important; }
+  .gen-tr { padding: 4px 0; font-size: 9.5px; }
+  .gen-total { margin-top: 6px; padding-top: 6px; font-size: 10px; }
+  .gen-total b { font-size: 15px; }
+  .gen-total small { font-size: 9px; }
+  .gen-example { font-size: 11px; }
+  .gen-form { margin-top: 16px; }
+  .gen-sources { gap: 6px; }
+  .gen-sources li { padding: 7px 12px; font-size: 12.5px; }
+  .gen-submit { min-height: 52px; margin-top: 14px; font-size: 17px; }
+  .gen-submit svg { width: 19px; height: 19px; }
 }
 @media (min-width: 760px) {
   .gen { padding: 72px 24px 80px; }

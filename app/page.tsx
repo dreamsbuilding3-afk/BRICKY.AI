@@ -9,7 +9,6 @@ import { BrickyIsland } from "../components/BrickyIsland";
 import { ReviewsBoard } from "../components/ReviewsBoard";
 import { ContainerShowcase } from "../components/ContainerShowcase";
 import { SourcesMarquee } from "../components/SourcesMarquee";
-import { PropertyFan } from "../components/PropertyFan";
 import { SignupNudge } from "../components/SignupNudge";
 import { MascotPeek } from "../components/MascotPeek";
 
@@ -239,8 +238,6 @@ export default function Home() {
       <WhyBricky />
 
       <GenDossier />
-
-      <PropertyFan />
 
       <SignupNudge />
 

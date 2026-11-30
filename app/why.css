@@ -1,6 +1,6 @@
 /* =====================================================================
-   Section « pourquoi Bricky » (après le hero) : titre + 3 blocs animés.
-   Pas de cadre : les visuels flottent directement sur la page, texte foncé (clair en sombre).
+   Section « pourquoi Bricky » (après le hero) : titre + 3 cartes animées.
+   Cartes orange clair (orange sombre en mode sombre), texte foncé (clair en sombre).
    ===================================================================== */
 
 .why {
@@ -36,8 +36,18 @@
   --why-chip-edge: rgba(17, 17, 17, .1);
   --why-chip-shadow: 0 8px 20px -14px rgba(17, 17, 17, .35);
   --why-obj-shadow: rgba(17, 17, 17, .28);
+  --why-card-bg:
+    radial-gradient(110% 75% at 50% 42%, rgba(255, 138, 77, .32), transparent 66%),
+    linear-gradient(180deg, #fff3ea, #ffe2cf);
+  --why-card-edge: rgba(255, 90, 31, .28);
+  --why-card-shadow: 0 18px 36px -24px rgba(199, 63, 16, .55);
 }
 [data-theme="dark"] .why {
+  --why-card-bg:
+    radial-gradient(110% 75% at 50% 42%, rgba(255, 106, 53, .26), transparent 66%),
+    linear-gradient(180deg, #2b1a10, #1c120b);
+  --why-card-edge: rgba(255, 106, 53, .32);
+  --why-card-shadow: 0 18px 36px -24px rgba(0, 0, 0, .7);
   --why-chip-bg: rgba(255, 255, 255, .06);
   --why-chip-edge: rgba(255, 255, 255, .14);
   --why-chip-shadow: none;
@@ -58,7 +68,12 @@
   display: flex;
   flex-direction: column;
   min-height: 248px;
-  padding: 14px 6px;
+  padding: 14px;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--why-card-edge);
+  background: var(--why-card-bg);
+  box-shadow: var(--why-card-shadow);
   color: var(--why-text);
 }
 .why-card-all { grid-column: 1 / -1; min-height: 270px; }
@@ -241,7 +256,7 @@
   .why-sub { font-size: 17px; margin-bottom: 40px; }
   .why-grid { grid-template-columns: 1fr 1fr 2fr; gap: 14px; }
   .why-card-all { grid-column: auto; }
-  .why-card { min-height: 340px; padding: 18px 8px; }
+  .why-card { min-height: 340px; padding: 18px; border-radius: 26px; }
   .why-caption { font-size: 14.5px; }
   .why-tag, .why-pill { font-size: 12px; }
 }
