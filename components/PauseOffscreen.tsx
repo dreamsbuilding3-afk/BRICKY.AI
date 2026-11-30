@@ -14,7 +14,6 @@ const SELECTORS = [
   ".pf",
   ".why",
   ".gen-fan",
-  ".gen-source-card",
   ".end-table",
 ].join(",");
 
