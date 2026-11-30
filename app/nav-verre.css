@@ -1,21 +1,28 @@
 /* =====================================================================
    Barre de menu flottante en verre (accueil + appli)
-   Une pilule grise translucide qui flotte au-dessus de la page, texte blanc.
+   Une pilule de verre blanc presque transparent qui flotte au-dessus de la page.
    Sur téléphone, le menu s'ouvre DANS la même carte de verre (liens centrés,
    langue et thème, puis deux gros boutons).
    Chargé après globals.css et finitions.css pour passer devant leurs règles .nav.
    ===================================================================== */
 
 .nav.nav-glass {
-  --glass-bg: rgba(62, 59, 53, .58);
-  --glass-bg-open: rgba(62, 59, 53, .62);
-  --glass-bg-deep: rgba(21, 20, 15, .93);
-  --glass-edge: rgba(255, 255, 255, .34);
-  --glass-shine: rgba(255, 255, 255, .22);
-  --glass-text: #fff;
-  --glass-text-soft: rgba(255, 255, 255, .82);
-  --glass-chip: rgba(255, 255, 255, .14);
-  --glass-chip-edge: rgba(255, 255, 255, .24);
+  /* Verre blanc, presque transparent : la page se devine derrière, le texte reste foncé. */
+  --glass-bg: rgba(255, 255, 255, .36);
+  --glass-bg-open: rgba(255, 255, 255, .62);
+  --glass-bg-deep: rgba(255, 255, 255, .88);
+  --glass-edge: rgba(255, 255, 255, .78);
+  --glass-ring: rgba(17, 17, 17, .06);
+  --glass-shine: rgba(255, 255, 255, .7);
+  --glass-shadow: rgba(17, 17, 17, .22);
+  --glass-text: #111;
+  --glass-text-soft: rgba(17, 17, 17, .7);
+  --glass-text-faint: rgba(17, 17, 17, .5);
+  --glass-chip: rgba(255, 255, 255, .55);
+  --glass-chip-edge: rgba(17, 17, 17, .1);
+  --glass-chip-hover: rgba(17, 17, 17, .28);
+  --glass-btn-light: #fff;
+  --glass-btn-light-edge: rgba(17, 17, 17, .1);
 
   position: sticky;
   top: max(12px, env(safe-area-inset-top, 0px));
@@ -33,9 +40,9 @@
   background: var(--glass-bg);
   border: 1px solid var(--glass-edge);
   border-radius: 999px;
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  box-shadow: inset 0 1px 0 var(--glass-shine), 0 14px 34px -16px rgba(0, 0, 0, .5);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 0 0 1px var(--glass-ring), 0 12px 32px -16px var(--glass-shadow);
   transition: background .3s ease, border-radius .3s ease, box-shadow .3s ease;
 }
 /* Même transparence au défilement : seule l'ombre se renforce un peu. */
@@ -44,27 +51,38 @@
   margin-top: 12px;
   height: auto;
   background: var(--glass-bg);
-  box-shadow: inset 0 1px 0 var(--glass-shine), 0 16px 36px -14px rgba(0, 0, 0, .55);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 0 0 1px var(--glass-ring), 0 16px 36px -14px var(--glass-shadow);
 }
 
 [data-theme="dark"] .nav.nav-glass {
-  --glass-bg: rgba(78, 74, 66, .5);
-  --glass-bg-open: rgba(66, 62, 55, .62);
-  --glass-bg-deep: rgba(14, 13, 10, .95);
-  --glass-edge: rgba(255, 255, 255, .16);
-  --glass-shine: rgba(255, 255, 255, .1);
+  /* En sombre : voile blanc très léger, texte clair. */
+  --glass-bg: rgba(255, 255, 255, .07);
+  --glass-bg-open: rgba(44, 42, 35, .72);
+  --glass-bg-deep: rgba(21, 20, 15, .92);
+  --glass-edge: rgba(255, 255, 255, .14);
+  --glass-ring: rgba(0, 0, 0, .2);
+  --glass-shine: rgba(255, 255, 255, .08);
+  --glass-shadow: rgba(0, 0, 0, .6);
+  --glass-text: #f1efe8;
+  --glass-text-soft: rgba(241, 239, 232, .75);
+  --glass-text-faint: rgba(241, 239, 232, .55);
+  --glass-chip: rgba(255, 255, 255, .08);
+  --glass-chip-edge: rgba(255, 255, 255, .16);
+  --glass-chip-hover: rgba(255, 255, 255, .4);
+  --glass-btn-light-edge: transparent;
 }
 
 /* Navigateurs sans flou d'arrière-plan : on opacifie pour garder le texte lisible. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .nav.nav-glass { --glass-bg: rgba(62, 59, 53, .94); --glass-bg-open: rgba(62, 59, 53, .96); }
+  .nav.nav-glass { --glass-bg: rgba(255, 255, 255, .94); --glass-bg-open: rgba(255, 255, 255, .97); --glass-bg-deep: #fff; }
+  [data-theme="dark"] .nav.nav-glass { --glass-bg: rgba(29, 28, 22, .94); --glass-bg-open: rgba(29, 28, 22, .97); --glass-bg-deep: #15140f; }
 }
 
 /* --- Contenu de la barre : tout en blanc --- */
 .nav.nav-glass > .brand,
-.nav.nav-glass > .brand span { color: var(--glass-text); }
+.nav.nav-glass > .brand span:not(.mark) { color: var(--glass-text); }
 .nav.nav-glass > .brand { min-height: 62px; }
-.nav.nav-glass .brand-avatar { background: rgba(255, 255, 255, .92); }
+.nav.nav-glass .brand-avatar { background: #fff; }
 
 .nav.nav-glass .navlink,
 .nav.nav-glass .navlink-account-trigger,
@@ -84,7 +102,7 @@
   box-shadow: none;
 }
 .nav.nav-glass .nav-tools .theme-toggle:hover,
-.nav.nav-glass .nav-tools .lang-toggle:hover { border-color: rgba(255, 255, 255, .55); box-shadow: none; }
+.nav.nav-glass .nav-tools .lang-toggle:hover { border-color: var(--glass-chip-hover); box-shadow: none; }
 .nav.nav-glass .nav-tools .lang-toggle-code,
 .nav.nav-glass .nav-tools .lang-toggle-globe,
 .nav.nav-glass .nav-tools .lang-toggle-chevron { color: var(--glass-text); }
@@ -138,9 +156,9 @@
     pointer-events: auto;
     border-color: var(--glass-edge);
     background: linear-gradient(180deg, var(--glass-bg-open) 0%, var(--glass-bg-open) 40%, var(--glass-bg-deep) 100%);
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-    box-shadow: inset 0 1px 0 var(--glass-shine), 0 28px 60px -20px rgba(0, 0, 0, .6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: inset 0 1px 0 var(--glass-shine), 0 0 0 1px var(--glass-ring), 0 28px 60px -22px var(--glass-shadow);
   }
   .nav.nav-glass .nav-panel-inner {
     display: flex;
@@ -219,7 +237,7 @@
     grid-column: 1 / -1;
     text-align: center;
     font-size: 13px;
-    color: rgba(255, 255, 255, .6);
+    color: var(--glass-text-faint);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -238,7 +256,7 @@
     transition: transform .15s ease, background .15s ease;
   }
   .nav.nav-glass .nav-menu-btn:active { transform: scale(.98); }
-  .nav.nav-glass .nav-menu-btn-light { background: #fff; color: #c73f10; }
+  .nav.nav-glass .nav-menu-btn-light { background: var(--glass-btn-light); color: #c73f10; box-shadow: inset 0 0 0 1px var(--glass-btn-light-edge); }
   .nav.nav-glass .nav-menu-btn-accent {
     background: var(--accent);
     color: #fff;
@@ -253,9 +271,9 @@
     border: 0;
     background: none;
     font-size: 14px;
-    color: rgba(255, 255, 255, .7);
+    color: var(--glass-text-soft);
   }
-  .nav.nav-glass .nav-menu-logout:hover { color: #fff; }
+  .nav.nav-glass .nav-menu-logout:hover { color: var(--glass-text); }
 }
 
 @media (max-width: 380px) {
@@ -271,6 +289,6 @@
 /* Visibilité du focus clavier sur le verre */
 .nav.nav-glass a:focus-visible,
 .nav.nav-glass button:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
