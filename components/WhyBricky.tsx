@@ -3,7 +3,7 @@
 import { useLocale } from "./LocaleProvider";
 
 // Section « pourquoi Bricky » juste après le hero : un titre qui pose le problème
-// (perdre de l'argent sur un bien mal vérifié) puis trois cartes sombres animées
+// (perdre de l'argent sur un bien mal vérifié) puis trois blocs animés sans cadre
 // avec les visuels 3D de Bricky. Les animations s'arrêtent hors écran (PauseOffscreen)
 // et pour les personnes qui ont demandé moins de mouvement.
 export function WhyBricky() {
