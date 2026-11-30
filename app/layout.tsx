@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 import "./finitions.css";
 import "./nav-verre.css";
+import "./why.css";
 import SplashScreen from "../components/SplashScreen";
 import { LocaleProvider } from "../components/LocaleProvider";
 import { SiteTools } from "../components/SiteTools";

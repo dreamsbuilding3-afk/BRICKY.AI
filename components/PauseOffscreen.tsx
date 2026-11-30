@@ -12,6 +12,7 @@ const SELECTORS = [
   ".trust-grid",
   ".hero-floaters",
   ".pf",
+  ".why",
 ].join(",");
 
 export function PauseOffscreen() {
