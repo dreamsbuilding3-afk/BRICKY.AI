@@ -1,0 +1,276 @@
+/* =====================================================================
+   Barre de menu flottante en verre (accueil + appli)
+   Une pilule grise translucide qui flotte au-dessus de la page, texte blanc.
+   Sur téléphone, le menu s'ouvre DANS la même carte de verre (liens centrés,
+   langue et thème, puis deux gros boutons).
+   Chargé après globals.css et finitions.css pour passer devant leurs règles .nav.
+   ===================================================================== */
+
+.nav.nav-glass {
+  --glass-bg: rgba(62, 59, 53, .58);
+  --glass-bg-open: rgba(62, 59, 53, .62);
+  --glass-bg-deep: rgba(21, 20, 15, .93);
+  --glass-edge: rgba(255, 255, 255, .34);
+  --glass-shine: rgba(255, 255, 255, .22);
+  --glass-text: #fff;
+  --glass-text-soft: rgba(255, 255, 255, .82);
+  --glass-chip: rgba(255, 255, 255, .14);
+  --glass-chip-edge: rgba(255, 255, 255, .24);
+
+  position: sticky;
+  top: max(12px, env(safe-area-inset-top, 0px));
+  z-index: 40;
+  max-width: 1120px;
+  height: auto;
+  min-height: 64px;
+  margin: 12px auto 0;
+  padding: 0 10px 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  color: var(--glass-text);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 14px 34px -16px rgba(0, 0, 0, .5);
+  transition: background .3s ease, border-radius .3s ease, box-shadow .3s ease;
+}
+/* Même transparence au défilement : seule l'ombre se renforce un peu. */
+.nav.nav-glass.nav-floating-scrolled {
+  top: max(10px, env(safe-area-inset-top, 0px));
+  margin-top: 12px;
+  height: auto;
+  background: var(--glass-bg);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 16px 36px -14px rgba(0, 0, 0, .55);
+}
+
+[data-theme="dark"] .nav.nav-glass {
+  --glass-bg: rgba(78, 74, 66, .5);
+  --glass-bg-open: rgba(66, 62, 55, .62);
+  --glass-bg-deep: rgba(14, 13, 10, .95);
+  --glass-edge: rgba(255, 255, 255, .16);
+  --glass-shine: rgba(255, 255, 255, .1);
+}
+
+/* Navigateurs sans flou d'arrière-plan : on opacifie pour garder le texte lisible. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav.nav-glass { --glass-bg: rgba(62, 59, 53, .94); --glass-bg-open: rgba(62, 59, 53, .96); }
+}
+
+/* --- Contenu de la barre : tout en blanc --- */
+.nav.nav-glass > .brand,
+.nav.nav-glass > .brand span { color: var(--glass-text); }
+.nav.nav-glass > .brand { min-height: 62px; }
+.nav.nav-glass .brand-avatar { background: rgba(255, 255, 255, .92); }
+
+.nav.nav-glass .navlink,
+.nav.nav-glass .navlink-account-trigger,
+.nav.nav-glass .navlink-logout { color: var(--glass-text-soft); }
+.nav.nav-glass a.navlink:hover,
+.nav.nav-glass .navlink-account-trigger:hover,
+.nav.nav-glass .navlink-active { color: var(--glass-text); }
+
+.nav.nav-glass .nav-burger span { background: var(--glass-text); }
+
+/* Langue et thème en petites pastilles de verre */
+.nav.nav-glass .nav-tools .theme-toggle,
+.nav.nav-glass .nav-tools .lang-toggle {
+  background: var(--glass-chip);
+  border: 1px solid var(--glass-chip-edge);
+  color: var(--glass-text);
+  box-shadow: none;
+}
+.nav.nav-glass .nav-tools .theme-toggle:hover,
+.nav.nav-glass .nav-tools .lang-toggle:hover { border-color: rgba(255, 255, 255, .55); box-shadow: none; }
+.nav.nav-glass .nav-tools .lang-toggle-code,
+.nav.nav-glass .nav-tools .lang-toggle-globe,
+.nav.nav-glass .nav-tools .lang-toggle-chevron { color: var(--glass-text); }
+
+/* --- Ordinateur : une seule ligne, le panneau est « transparent » pour la mise en page --- */
+.nav.nav-glass .nav-panel,
+.nav.nav-glass .nav-panel-inner { display: contents; }
+.nav.nav-glass .nav-links { margin-left: auto; gap: 22px; background: transparent; }
+.nav.nav-glass .nav-tools { margin-left: 10px; }
+.nav.nav-glass .nav-menu-actions { display: none; }
+.nav.nav-glass .nav-cta { height: 44px; }
+
+/* --- Téléphone et tablette : le menu s'ouvre dans la carte de verre --- */
+@media (max-width: 900px) {
+  .nav.nav-glass {
+    margin: 10px 12px 0;
+    padding: 0 8px 0 16px;
+    border-radius: 26px;
+  }
+  .nav.nav-glass.nav-floating-scrolled { margin-top: 10px; }
+  .nav.nav-glass > .brand { flex: 1; }
+  .nav.nav-glass > .nav-burger { display: flex; width: 44px; height: 44px; order: 3; }
+  .nav.nav-glass > .nav-tools { order: 2; margin-left: auto; }
+
+  /* Menu ouvert : la carte de verre s'agrandit PAR-DESSUS la page (pas de saut de contenu).
+     Le panneau est posé sous le logo et la croix ; c'est lui qui porte le verre une fois ouvert. */
+  .nav.nav-glass.nav-menu-open {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .nav.nav-glass .nav-panel {
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    z-index: -1;
+    display: grid;
+    grid-template-rows: 0fr;
+    padding-top: 64px;
+    border: 1px solid transparent;
+    border-radius: 26px;
+    background: transparent;
+    pointer-events: none;
+    transition: grid-template-rows .38s cubic-bezier(.2, .8, .2, 1), background .25s ease, box-shadow .25s ease;
+  }
+  .nav.nav-glass.nav-menu-open .nav-panel {
+    grid-template-rows: 1fr;
+    pointer-events: auto;
+    border-color: var(--glass-edge);
+    background: linear-gradient(180deg, var(--glass-bg-open) 0%, var(--glass-bg-open) 40%, var(--glass-bg-deep) 100%);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    box-shadow: inset 0 1px 0 var(--glass-shine), 0 28px 60px -20px rgba(0, 0, 0, .6);
+  }
+  .nav.nav-glass .nav-panel-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 10px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .2s ease, visibility 0s linear .38s;
+  }
+  .nav.nav-glass.nav-menu-open .nav-panel-inner {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity .3s ease .08s, visibility 0s;
+  }
+
+  /* Liens : centrés, grands, sans séparateurs */
+  .nav.nav-glass .nav-links,
+  .nav.nav-glass .nav-links.nav-links-open {
+    position: static;
+    margin: 0;
+    padding: 18px 0 6px;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    max-height: none;
+    opacity: 1;
+    visibility: visible;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    transition: none;
+  }
+  .nav.nav-glass .nav-links .navlink {
+    width: auto;
+    display: inline-flex;
+    justify-content: center;
+    padding: 13px 18px;
+    border: 0;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    text-align: center;
+    color: var(--glass-text);
+  }
+  .nav.nav-glass .nav-links .navlink-active { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .nav.nav-glass .nav-only-desktop { display: none !important; }
+
+  /* Langue et thème : une ligne centrée dans le menu */
+  .nav.nav-glass .nav-panel .nav-tools {
+    justify-content: center;
+    gap: 10px;
+    margin: 6px 0 4px;
+  }
+  .nav.nav-glass .nav-panel .nav-tools .theme-toggle { width: 42px; height: 42px; }
+  .nav.nav-glass .nav-panel .nav-tools .lang-toggle { height: 42px; padding: 0 14px; }
+  .nav.nav-glass .nav-panel .nav-tools .lang-toggle-chevron { display: block; }
+  /* Liste des langues dépliée dans le menu (pas de fenêtre qui serait coupée) */
+  .nav.nav-glass .nav-panel .lang-toggle-menu {
+    position: static;
+    margin-top: 8px;
+    background: rgba(255, 255, 255, .96);
+  }
+
+  /* Deux gros boutons en bas */
+  .nav.nav-glass .nav-menu-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 16px 4px 16px;
+  }
+  .nav.nav-glass .nav-menu-email {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255, 255, 255, .6);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .nav.nav-glass .nav-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .nav.nav-glass .nav-menu-btn:active { transform: scale(.98); }
+  .nav.nav-glass .nav-menu-btn-light { background: #fff; color: #c73f10; }
+  .nav.nav-glass .nav-menu-btn-accent {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 10px 24px -12px rgba(255, 90, 31, .8);
+  }
+  .nav.nav-glass .nav-menu-btn-accent:hover { background: var(--accent-dark); }
+  .nav.nav-glass .nav-menu-btn-current { box-shadow: inset 0 0 0 2px var(--accent); }
+  .nav.nav-glass .nav-menu-logout {
+    grid-column: 1 / -1;
+    justify-self: center;
+    padding: 10px 16px;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    color: rgba(255, 255, 255, .7);
+  }
+  .nav.nav-glass .nav-menu-logout:hover { color: #fff; }
+}
+
+@media (max-width: 380px) {
+  .nav.nav-glass .nav-menu-btn { font-size: 15px; min-height: 50px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav.nav-glass,
+  .nav.nav-glass .nav-panel,
+  .nav.nav-glass .nav-panel-inner { transition: none; }
+}
+
+/* Visibilité du focus clavier sur le verre */
+.nav.nav-glass a:focus-visible,
+.nav.nav-glass button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}

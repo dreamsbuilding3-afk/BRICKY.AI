@@ -22,7 +22,8 @@ export function SiteTools() {
       frame = 0;
       const nav = document.querySelector<HTMLElement>("nav.nav");
       if (!nav) { setSlot(null); return; }
-      let el = nav.querySelector<HTMLElement>(":scope > .nav-tools");
+      // Emplacement prévu dans la barre (y compris dans le panneau du menu), sinon on en crée un.
+      let el = nav.querySelector<HTMLElement>(".nav-tools");
       if (!el) {
         el = document.createElement("div");
         el.className = "nav-tools";

@@ -165,6 +165,7 @@ export default function Home() {
   const { t } = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -173,24 +174,53 @@ export default function Home() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Menu ouvert : Échap ou un appui en dehors de la barre le referme.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+    const onPointer = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [menuOpen]);
+
   return (
     <main className="page">
-      <nav className={"nav nav-has-burger nav-floating" + (scrolled ? " nav-floating-scrolled" : "")}>
+      <nav ref={navRef} className={"nav nav-has-burger nav-floating nav-glass" + (scrolled ? " nav-floating-scrolled" : "") + (menuOpen ? " nav-menu-open" : "")}>
         <div className="brand"><span className="mark">B</span>Bricky</div>
         <button
           type="button"
           className={"nav-burger" + (menuOpen ? " nav-burger-open" : "")}
           aria-label={menuOpen ? t("nav.menuClose") : t("nav.menuOpen")}
           aria-expanded={menuOpen}
+          aria-controls="nav-panel-accueil"
           onClick={() => setMenuOpen((open) => !open)}
         >
           <span></span>
           <span></span>
           <span></span>
         </button>
-        <div className={"nav-links" + (menuOpen ? " nav-links-open" : "")}>
-          <a className="navlink" href="/login" onClick={() => setMenuOpen(false)}>{t("nav.login")}</a>
-          <a className="nav-cta" href="/analyze" onClick={() => setMenuOpen(false)}>{t("nav.cta")}</a>
+        <div className="nav-panel" id="nav-panel-accueil">
+          <div className="nav-panel-inner">
+            <div className={"nav-links" + (menuOpen ? " nav-links-open" : "")}>
+              <a className="navlink" href="/demo" onClick={() => setMenuOpen(false)}>{t("nav.demo")}</a>
+              <a className="navlink" href="/pricing" onClick={() => setMenuOpen(false)}>{t("nav.pricing")}</a>
+              <a className="navlink" href="/blog" onClick={() => setMenuOpen(false)}>{t("nav.blog")}</a>
+              <a className="navlink nav-only-desktop" href="/login">{t("nav.login")}</a>
+              <a className="nav-cta nav-only-desktop" href="/analyze">{t("nav.cta")}</a>
+            </div>
+            {/* Langue et thème : SiteTools les range ici. */}
+            <div className="nav-tools" />
+            <div className="nav-menu-actions">
+              <a className="nav-menu-btn nav-menu-btn-light" href="/login" onClick={() => setMenuOpen(false)}>{t("nav.login")}</a>
+              <a className="nav-menu-btn nav-menu-btn-accent" href="/analyze" onClick={() => setMenuOpen(false)}>{t("nav.ctaShort")}</a>
+            </div>
+          </div>
         </div>
       </nav>
 
