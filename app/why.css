@@ -1,6 +1,6 @@
 /* =====================================================================
    Section « pourquoi Bricky » (après le hero) : titre + 3 cartes animées.
-   Cartes orange clair (orange sombre en mode sombre), texte foncé (clair en sombre).
+   Téléphone : dégradé « sunset » texte blanc. Ordinateur : verre brillant flottant (voir en bas).
    ===================================================================== */
 
 .why {
@@ -266,6 +266,88 @@
   .why-chip { font-size: 11.5px; padding: 6px 10px; }
   .why-caption { font-size: 12.5px; }
 }
+
+/* =====================================================================
+   Couleurs « sunset » (jaune #FCD83A → orange #FF672C → rouge-orange)
+   Téléphone : cartes pleines dégradé coucher de soleil, texte blanc.
+   Ordinateur : cartes en verre transparent brillant qui flottent devant des halos sunset.
+   Les variables sont posées sur .why-grid pour passer devant celles du thème.
+   ===================================================================== */
+@media (max-width: 759px) {
+  .why-grid {
+    --why-card-bg:
+      radial-gradient(58% 46% at 64% 40%, rgba(255, 228, 92, .6), transparent 70%),
+      linear-gradient(160deg, #ffa200 0%, #ff672c 50%, #ff2a00 100%);
+    --why-card-edge: rgba(255, 255, 255, .38);
+    --why-card-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 18px 36px -20px rgba(255, 60, 0, .6);
+    --why-text: #fff;
+    --why-text-soft: rgba(255, 255, 255, .9);
+    --why-chip-bg: rgba(255, 255, 255, .2);
+    --why-chip-edge: rgba(255, 255, 255, .5);
+    --why-chip-shadow: none;
+    --why-obj-shadow: rgba(110, 25, 0, .42);
+  }
+  .why-grid .why-chip,
+  .why-grid .why-tag,
+  .why-grid .why-pill { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .why-grid .why-chip svg { color: #fff; }
+  .why-grid .why-caption strong { color: #fff; }
+  .why-grid .why-caption em { color: #ffe27a; }
+  .why-grid .why-tag-2 { background: #fff; color: #ff4a12; }
+  .why-grid .why-ring { border-color: rgba(255, 255, 255, .75); }
+  .why-grid .why-pill::before { background: #ffe27a; }
+  .why-grid .why-glow { background: radial-gradient(closest-side, rgba(255, 240, 160, .6), transparent); }
+}
+
+@media (min-width: 760px) {
+  .why-grid {
+    position: relative;
+    isolation: isolate;
+    --why-card-bg: linear-gradient(155deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .1));
+    --why-card-edge: rgba(255, 255, 255, .8);
+    --why-card-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 30px 60px -30px rgba(255, 103, 44, .6);
+  }
+  [data-theme="dark"] .why-grid {
+    --why-card-bg: linear-gradient(155deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .03));
+    --why-card-edge: rgba(255, 255, 255, .18);
+    --why-card-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 30px 60px -30px rgba(0, 0, 0, .75);
+  }
+  /* Halos coucher de soleil derrière le verre */
+  .why-grid::before {
+    content: "";
+    position: absolute;
+    inset: 6% 4%;
+    z-index: -1;
+    background:
+      radial-gradient(34% 58% at 16% 52%, #fcd83a, transparent 70%),
+      radial-gradient(36% 62% at 50% 46%, #ff672c, transparent 70%),
+      radial-gradient(34% 58% at 86% 56%, #ff2a00, transparent 70%);
+    filter: blur(48px);
+    opacity: .72;
+    pointer-events: none;
+  }
+  [data-theme="dark"] .why-grid::before { opacity: .45; }
+
+  /* Verre : flou de ce qu'il y a derrière + reflet brillant en diagonale */
+  .why-card {
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    animation: why-card-float 8s ease-in-out infinite;
+  }
+  .why-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(125deg, rgba(255, 255, 255, .6) 0%, rgba(255, 255, 255, 0) 36%);
+    pointer-events: none;
+  }
+  [data-theme="dark"] .why-card::before { background: linear-gradient(125deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, 0) 36%); }
+  .why-card-risk { animation-delay: -2.6s; }
+  .why-card-all { animation-delay: -5.2s; }
+}
+@keyframes why-card-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
 /* Moins de mouvement demandé : tout est posé, les étiquettes restent visibles */
 @media (prefers-reduced-motion: reduce) {
