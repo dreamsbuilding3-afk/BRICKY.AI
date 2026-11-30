@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { Bricolage_Grotesque, Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import "./finitions.css";
 import "./nav-verre.css";
@@ -48,12 +48,14 @@ export const metadata: Metadata = {
 const displayFont = Bricolage_Grotesque({ subsets: ["latin"], display: "swap", variable: "--font-display" });
 // Police du texte courant (remplace Arial) : voir app/finitions.css.
 const bodyFont = Inter({ subsets: ["latin"], display: "swap", variable: "--font-body" });
+// Serif italique pour quelques mots mis en valeur (légendes de l’accueil).
+const accentFont = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", display: "swap", variable: "--font-accent" });
 
 const THEME_BOOT_SCRIPT = `(function(){try{var t=localStorage.getItem('bricky_theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${displayFont.variable} ${bodyFont.variable}`}>
+    <html lang="fr" className={`${displayFont.variable} ${bodyFont.variable} ${accentFont.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
       </head>

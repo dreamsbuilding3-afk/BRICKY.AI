@@ -6,6 +6,19 @@ import { useLocale } from "./LocaleProvider";
 // (perdre de l'argent sur un bien mal vérifié) puis trois blocs animés sans cadre
 // avec les visuels 3D de Bricky. Les animations s'arrêtent hors écran (PauseOffscreen)
 // et pour les personnes qui ont demandé moins de mouvement.
+// Légende en trois voix : début en gras (police des titres), mot clé en serif italique orange,
+// le reste en texte courant. Petite taille : ça met en valeur sans prendre de place.
+function Caption({ t, k }: { t: (key: string) => string; k: string }) {
+  return (
+    <p className="why-caption">
+      <strong>{t(`why.${k}.cap.lead`)}</strong>
+      {t(`why.${k}.cap.mid`)}
+      <em>{t(`why.${k}.cap.em`)}</em>
+      {t(`why.${k}.cap.end`)}
+    </p>
+  );
+}
+
 export function WhyBricky() {
   const { t } = useLocale();
 
@@ -30,7 +43,7 @@ export function WhyBricky() {
             <span className="why-tag why-tag-2">DVF</span>
             <span className="why-tag why-tag-3">{t("why.price.tag")}</span>
           </div>
-          <p className="why-caption">{t("why.price.caption")}</p>
+          <Caption t={t} k="price" />
         </article>
 
         {/* Carte 2 : les risques */}
@@ -47,7 +60,7 @@ export function WhyBricky() {
             <span className="why-pill why-pill-2">{t("why.risk.p2")}</span>
             <span className="why-pill why-pill-3">{t("why.risk.p3")}</span>
           </div>
-          <p className="why-caption">{t("why.risk.caption")}</p>
+          <Caption t={t} k="risk" />
         </article>
 
         {/* Carte 3 (large) : tout en un, avec l'inspecteur */}
@@ -69,7 +82,7 @@ export function WhyBricky() {
               <img className="why-float why-mascot" src="/mascot-inspector.webp" alt="" loading="lazy" decoding="async" />
             </div>
           </div>
-          <p className="why-caption">{t("why.all.caption")}</p>
+          <Caption t={t} k="all" />
         </article>
       </div>
     </section>
