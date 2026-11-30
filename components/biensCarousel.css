@@ -208,3 +208,95 @@
 
 [data-theme="dark"] .bc-card-hit { box-shadow: 0 26px 50px -26px rgba(0,0,0,.9); }
 [data-theme="dark"] .bc-cta { background: #f1efe8; color: #121110; }
+
+/* =====================================================================
+   Matière « verre clair » : remplace le coucher de soleil orange.
+   Même mise en page ; la carte devient un verre brillant translucide
+   (opacité moyenne), texte foncé. Mode sombre : verre fumé, texte clair.
+   ===================================================================== */
+.bc-card-hit, .bc-sheet-media {
+  --bc-glass: linear-gradient(160deg, rgba(255, 255, 255, .56) 0%, rgba(255, 255, 255, .26) 100%);
+  --bc-edge: rgba(255, 255, 255, .9);
+  --bc-ring: rgba(17, 17, 17, .07);
+  --bc-text: #111;
+  --bc-text-soft: rgba(17, 17, 17, .58);
+  --bc-chip: rgba(255, 255, 255, .62);
+  --bc-chip-edge: rgba(17, 17, 17, .08);
+  --bc-sheen: rgba(255, 255, 255, .6);
+  --bc-halo: rgba(255, 150, 90, .2);
+  --bc-shadow: rgba(17, 17, 17, .3);
+}
+[data-theme="dark"] .bc-card-hit, [data-theme="dark"] .bc-sheet-media {
+  --bc-glass: linear-gradient(160deg, rgba(255, 255, 255, .12) 0%, rgba(255, 255, 255, .04) 100%);
+  --bc-edge: rgba(255, 255, 255, .16);
+  --bc-ring: rgba(0, 0, 0, .25);
+  --bc-text: #f1efe8;
+  --bc-text-soft: rgba(241, 239, 232, .6);
+  --bc-chip: rgba(255, 255, 255, .08);
+  --bc-chip-edge: rgba(255, 255, 255, .14);
+  --bc-sheen: rgba(255, 255, 255, .12);
+  --bc-halo: rgba(255, 150, 90, .12);
+  --bc-shadow: rgba(0, 0, 0, .7);
+}
+
+/* Carte en verre */
+.bc-card-hit {
+  color: var(--bc-text);
+  background: var(--bc-glass);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: inset 0 1px 0 var(--bc-edge), inset 0 0 0 1px var(--bc-edge), 0 0 0 1px var(--bc-ring), 0 26px 46px -28px var(--bc-shadow);
+}
+.bc-card-hit:hover { box-shadow: inset 0 1px 0 var(--bc-edge), inset 0 0 0 1px var(--bc-edge), 0 0 0 1px var(--bc-ring), 0 36px 56px -28px var(--bc-shadow); }
+[data-theme="dark"] .bc-card-hit { box-shadow: inset 0 1px 0 var(--bc-edge), inset 0 0 0 1px var(--bc-edge), 0 26px 50px -26px var(--bc-shadow); }
+/* Reflet brillant en diagonale */
+.bc-card-hit::before, .bc-sheet-media::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(125deg, var(--bc-sheen) 0%, rgba(255, 255, 255, 0) 38%);
+}
+.bc-card-media::after { display: none; }
+
+/* Maquette 3D : simple halo doux derrière, plus de coucher de soleil */
+.bc-media { background: radial-gradient(55% 32% at 50% 58%, var(--bc-halo), transparent 72%); }
+.bc-media::before { display: none; }
+.bc-media { padding-top: 7%; }
+.bc-media img { width: 76%; filter: drop-shadow(0 16px 16px rgba(17, 17, 17, .22)); }
+.bc-media-big img { width: min(70%, 320px); }
+[data-theme="dark"] .bc-media img { filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .55)); }
+
+/* Pastilles et boutons ronds */
+.bc-kind, .bc-round, .bc-compare { background: var(--bc-chip); color: var(--bc-text); border: 1px solid var(--bc-chip-edge); }
+.bc-compare.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* Texte */
+.bc-title-row b { text-shadow: none; }
+.bc-price-pill { background: var(--bc-chip); border-color: var(--bc-chip-edge); }
+.bc-desc { color: var(--bc-text-soft); }
+.bc-tags > span { background: var(--bc-chip); border-color: var(--bc-chip-edge); }
+.bc-tag-interesting { --dot: #1f9d4c; }
+.bc-tag-check { --dot: #e08a00; }
+.bc-tag-unattractive { --dot: #d64545; }
+.bc-tag-none { --dot: rgba(17, 17, 17, .3); }
+[data-theme="dark"] .bc-tag-interesting { --dot: #5ee08a; }
+[data-theme="dark"] .bc-tag-check { --dot: #ffc061; }
+[data-theme="dark"] .bc-tag-unattractive { --dot: #ff8a8a; }
+[data-theme="dark"] .bc-tag-none { --dot: rgba(255, 255, 255, .6); }
+.bc-btn { background: #111; color: #fff; }
+[data-theme="dark"] .bc-btn { background: #f1efe8; color: #111; }
+
+/* Fiche ouverte : même verre clair en tête */
+.bc-sheet-media {
+  background: var(--bc-glass);
+  box-shadow: inset 0 1px 0 var(--bc-edge), inset 0 0 0 1px var(--bc-edge), 0 0 0 1px var(--bc-ring), 0 22px 44px -28px var(--bc-shadow);
+}
+.bc-sheet-media::after { display: none; }
+.bc-head-info { color: var(--bc-text); }
+.bc-head-info .bc-city { color: var(--bc-text-soft); }
+.bc-head-stats { border-top-color: var(--bc-chip-edge); }
+.bc-head-stats > span { color: var(--bc-text-soft); }
+.bc-head-stats > span + span { border-left-color: var(--bc-chip-edge); }
+.bc-head-stats b { color: var(--bc-text); }
+/* Le bouton « + » garde un rond visible sur le verre */
+.bc-card .bc-compare { box-shadow: inset 0 0 0 1px var(--bc-chip-edge, rgba(17,17,17,.1)), 0 6px 14px -8px rgba(17, 17, 17, .35); background: rgba(255, 255, 255, .78); color: #111; border: 0; }
+[data-theme="dark"] .bc-card .bc-compare { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); color: #f1efe8; }
+.bc-card .bc-compare.is-on { background: var(--accent); color: #fff; box-shadow: none; }
