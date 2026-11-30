@@ -1,0 +1,241 @@
+/* =====================================================================
+   Section « pourquoi Bricky » (après le hero) : titre + 3 cartes sombres animées.
+   Cartes sombres dans les deux thèmes, lueur orange de la marque.
+   ===================================================================== */
+
+.why {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 16px 40px;
+  text-align: center;
+}
+.why-title {
+  max-width: 760px;
+  margin: 0 auto;
+  font-family: var(--font-display), var(--font-body), Arial, sans-serif;
+  font-size: clamp(30px, 5.4vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  font-weight: 400;
+  color: var(--ink);
+}
+.why-title b { font-weight: 800; }
+.why-sub {
+  max-width: 560px;
+  margin: 16px auto 32px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--text-muted, #666);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  text-align: left;
+}
+
+/* --- Carte --- */
+.why-card {
+  --why-card-bg: #14110d;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 248px;
+  padding: 14px;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  background:
+    radial-gradient(120% 80% at 50% 45%, rgba(255, 90, 31, .16), transparent 62%),
+    linear-gradient(180deg, #1d1914, var(--why-card-bg));
+  color: #f6f3ec;
+  box-shadow: 0 18px 40px -24px rgba(17, 17, 17, .55);
+}
+.why-card-all { grid-column: 1 / -1; min-height: 270px; }
+
+.why-chip {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.why-chip svg { width: 15px; height: 15px; color: var(--accent); flex-shrink: 0; }
+
+.why-caption {
+  position: relative;
+  z-index: 2;
+  margin: auto 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(246, 243, 236, .86);
+}
+
+/* --- Zone visuelle --- */
+.why-visual {
+  position: relative;
+  flex: 1;
+  min-height: 130px;
+  margin: 6px 0 8px;
+}
+.why-visual img { position: absolute; display: block; pointer-events: none; user-select: none; }
+.why-glow {
+  position: absolute;
+  inset: 18% 14%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 106, 53, .5), transparent);
+  filter: blur(18px);
+  animation: why-breathe 5s ease-in-out infinite;
+}
+
+/* Carte prix : maison qui flotte + étiquettes */
+.why-house { left: 50%; top: 50%; width: 82%; max-width: 190px; translate: -50% -50%; filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .55)); }
+.why-tag {
+  position: absolute;
+  z-index: 1;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: why-drift 6s ease-in-out infinite;
+}
+.why-tag-1 { left: 2%; top: 8%; }
+.why-tag-2 { right: 4%; top: 22%; animation-delay: -2s; background: var(--accent); border-color: transparent; }
+.why-tag-3 { left: 10%; bottom: 2%; animation-delay: -4s; }
+
+/* Carte risques : bouclier + ondes + étiquettes qui apparaissent tour à tour */
+.why-shield { left: 50%; top: 50%; width: 58%; max-width: 128px; translate: -50% -50%; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .5)); }
+.why-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 106, 53, .55);
+  animation: why-ripple 3.2s ease-out infinite;
+}
+.why-ring-2 { animation-delay: -1.6s; }
+.why-pill {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(20, 17, 13, .72);
+  border: 1px solid rgba(255, 255, 255, .16);
+  opacity: 0;
+  animation: why-pop 6s ease-in-out infinite;
+}
+.why-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.why-pill-1 { left: 0; top: 10%; }
+.why-pill-2 { right: 0; top: 42%; animation-delay: 2s; }
+.why-pill-3 { left: 6%; bottom: 4%; animation-delay: 4s; }
+
+/* Carte « tout en un » : texte à gauche, biens 3D en éventail + inspecteur à droite */
+.why-all-body {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  align-items: center;
+  gap: 8px;
+}
+.why-all-text { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.why-all-text strong {
+  font-family: var(--font-display), var(--font-body), Arial, sans-serif;
+  font-size: clamp(30px, 8vw, 44px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+.why-all-text span { margin-top: 6px; font-size: 14px; color: rgba(246, 243, 236, .78); }
+
+.why-visual-all { min-height: 170px; margin: 0; }
+.why-glow-all { inset: 10% 6%; }
+.why-tile {
+  width: 46%;
+  max-width: 150px;
+  border-radius: 14px;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .5));
+  animation: why-tile 7s ease-in-out infinite;
+}
+.why-tile-1 { left: 0; top: 4%; --r: -10deg; }
+.why-tile-2 { left: 26%; top: 44%; --r: 6deg; animation-delay: -2.3s; }
+.why-tile-3 { right: -4%; top: 0; --r: 12deg; animation-delay: -4.6s; }
+.why-mascot {
+  right: 6%;
+  bottom: -4%;
+  width: 52%;
+  max-width: 170px;
+  z-index: 1;
+  filter: drop-shadow(0 18px 20px rgba(0, 0, 0, .6));
+}
+
+/* Flottement commun */
+.why-float { animation: why-bob 4.6s ease-in-out infinite; }
+.why-house, .why-shield { animation-name: why-bob-centered; }
+.why-shield { animation-delay: -1.2s; }
+
+@keyframes why-bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1.5deg); } }
+@keyframes why-bob-centered { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes why-drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, -6px); } }
+@keyframes why-breathe { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+@keyframes why-ripple { 0% { opacity: .9; transform: scale(.85); } 100% { opacity: 0; transform: scale(1.9); } }
+@keyframes why-pop {
+  0%, 8% { opacity: 0; transform: translateY(6px) scale(.92); }
+  14%, 40% { opacity: 1; transform: translateY(0) scale(1); }
+  48%, 100% { opacity: 0; transform: translateY(-4px) scale(.96); }
+}
+@keyframes why-tile { 0%, 100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-7px) rotate(calc(var(--r) * .6)); } }
+
+/* --- Plus grand écran : une seule rangée --- */
+@media (min-width: 760px) {
+  .why { padding: 80px 24px 56px; }
+  .why-sub { font-size: 17px; margin-bottom: 40px; }
+  .why-grid { grid-template-columns: 1fr 1fr 2fr; gap: 14px; }
+  .why-card-all { grid-column: auto; }
+  .why-card { min-height: 340px; padding: 18px; border-radius: 26px; }
+  .why-caption { font-size: 14px; }
+  .why-tag, .why-pill { font-size: 12px; }
+}
+
+/* Petits téléphones */
+@media (max-width: 360px) {
+  .why-chip { font-size: 11.5px; padding: 6px 10px; }
+  .why-caption { font-size: 12px; }
+}
+
+/* Moins de mouvement demandé : tout est posé, les étiquettes restent visibles */
+@media (prefers-reduced-motion: reduce) {
+  .why *, .why *::before { animation: none !important; }
+  .why-pill { opacity: 1; }
+}
+
+/* Bandeau des fonctionnalités qui défile : retiré sur téléphone */
+@media (max-width: 720px) {
+  .capability-marquee { display: none; }
+}

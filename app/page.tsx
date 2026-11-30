@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useLocale } from "../components/LocaleProvider";
+import { WhyBricky } from "../components/WhyBricky";
 import { BrickyIsland } from "../components/BrickyIsland";
 import { ReviewsBoard } from "../components/ReviewsBoard";
 import { ContainerShowcase } from "../components/ContainerShowcase";
@@ -241,6 +242,8 @@ export default function Home() {
         <div className="trial-note">{t("hero.trialNote")}</div>
         <a className="trial-note" href="/demo" style={{ display: "block", textDecoration: "underline" }}>{t("hero.demoLink")}</a>
       </section>
+
+      <WhyBricky />
 
       <PropertyFan />
 
