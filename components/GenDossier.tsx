@@ -3,8 +3,8 @@
 import { useLocale } from "./LocaleProvider";
 
 // Section « Bricky génère votre dossier à partir de sources officielles ».
-// Un éventail de feuilles « DOSSIER » (exemples fictifs), puis un vrai formulaire :
-// le lien collé part sur /analyze comme celui du hero.
+// Un éventail de feuilles « DOSSIER » (exemples fictifs), les sources, puis le bouton
+// qui mène à l'analyse.
 type Sheet = { ref: string; title: string; place: string; price: string; rent: string; gross: string; cash: string; score: string; verdict: "check" | "ok" };
 
 const SHEETS: Sheet[] = [
@@ -63,42 +63,18 @@ export function GenDossier() {
       </div>
       <p className="gen-example">{t("gen.example")}</p>
 
-      <form className="gen-form" action="/analyze">
-        <div className="gen-row">
-          <div className="gen-source-card">
-            <img src="/img/biens/villa.webp" alt="" loading="lazy" decoding="async" />
-            <div className="gen-source-text">
-              <b>{t("gen.sourceTitle")}</b>
-              <span>{t("gen.sourceDesc")}</span>
-            </div>
-          </div>
-          <label className="gen-input-card">
-            <span className="gen-input-label">{t("gen.inputLabel")}</span>
-            <textarea
-              name="url"
-              rows={3}
-              placeholder={t("gen.inputPlaceholder")}
-              onKeyDown={(e) => {
-                // Entrée envoie (comme le champ du hero), Maj + Entrée garde le retour à la ligne.
-                if (e.key === "Enter" && !e.shiftKey) {
-                  e.preventDefault();
-                  e.currentTarget.form?.requestSubmit();
-                }
-              }}
-            />
-          </label>
-        </div>
+      <div className="gen-form">
         <ul className="gen-sources" aria-label={t("gen.sourcesAria")}>
           <li><i className="gen-dot gen-dot-1" />DVF</li>
           <li><i className="gen-dot gen-dot-2" />Cadastre</li>
           <li><i className="gen-dot gen-dot-3" />Géorisques</li>
           <li><i className="gen-dot gen-dot-4" />PLU</li>
         </ul>
-        <button type="submit" className="gen-submit">
+        <a className="gen-submit" href="/analyze">
           {t("gen.submit")}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="currentColor" /></svg>
-        </button>
-      </form>
+        </a>
+      </div>
     </section>
   );
 }
