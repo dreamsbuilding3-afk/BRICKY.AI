@@ -13,6 +13,9 @@ const SELECTORS = [
   ".hero-floaters",
   ".pf",
   ".why",
+  ".gen-fan",
+  ".gen-source-card",
+  ".end-table",
 ].join(",");
 
 export function PauseOffscreen() {
