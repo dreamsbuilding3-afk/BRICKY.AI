@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocale } from "../components/LocaleProvider";
 import { WhyBricky } from "../components/WhyBricky";
+import { GenDossier } from "../components/GenDossier";
+import { EndDemo } from "../components/EndDemo";
 import { BrickyIsland } from "../components/BrickyIsland";
 import { ReviewsBoard } from "../components/ReviewsBoard";
 import { ContainerShowcase } from "../components/ContainerShowcase";
@@ -245,6 +247,8 @@ export default function Home() {
 
       <WhyBricky />
 
+      <GenDossier />
+
       <PropertyFan />
 
       <SignupNudge />
@@ -292,34 +296,28 @@ export default function Home() {
 
       <ContainerShowcase />
 
-      <section className="highlight-band trust-band">
+      <section className="highlight-band highlight-band-trust">
         <div className="highlight-intro">
           <span className="eyebrow">{t("highlight2.eyebrow")}</span>
           <h2>{t("highlight2.title")}</h2>
         </div>
-        <div className="trust-grid">
-          {([
-            ["1", "cadenas"],
-            ["2", "serveurs"],
-            ["3", "bouclier"],
-            ["4", "interrupteur"],
-          ] as const).map(([n, img]) => (
-            <div className="trust-card" key={n}>
-              <img className="trust-art" src={`/img/confiance-${img}.webp`} width={440} height={440} alt="" loading="lazy" decoding="async" />
-              <span className="trust-tag">{t(`highlight2.${n}.tag`)}</span>
+        <div className="highlight-grid">
+          {(["1", "2", "3", "4"] as const).map((n) => (
+            <div className="highlight-item" key={n}>
+              <div className="highlight-item-top"><span className="highlight-icon">0{n}</span><span className="highlight-tag">{t(`highlight2.${n}.tag`)}</span></div>
               <h3>{t(`highlight2.${n}.title`)}</h3>
               <p>{t(`highlight2.${n}.desc`)}</p>
-              {n === "3" && <a className="trust-link" href="/legal/confidentialite">{t("highlight2.3.stat")}</a>}
+              {n === "3" ? (
+                <a className="highlight-stat highlight-stat-link" href="/legal/confidentialite">{t("highlight2.3.stat")}</a>
+              ) : (
+                <div className="highlight-stat">{t(`highlight2.${n}.stat`)}</div>
+              )}
             </div>
           ))}
         </div>
       </section>
 
-      <section className="cta-band">
-        <h2>{t("ctaBand.title")}</h2>
-        <a className="nav-cta" href="/analyze">{t("nav.cta")}</a>
-        <div className="trial-note trial-note-light">{t("ctaBand.note")}</div>
-      </section>
+      <EndDemo />
 
       <footer className="footer"><span>{t("footer.tagline")}</span><span className="footer-links"><a href="/legal/mentions-legales">{t("footer.mentions")}</a><a href="/legal/cgu">{t("footer.cgu")}</a><a href="/legal/confidentialite">{t("footer.confidentialite")}</a></span></footer>
     </main>
