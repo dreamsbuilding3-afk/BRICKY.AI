@@ -209,10 +209,6 @@ export default function Home() {
         {/* L'île 3D (vitrine) fait maintenant partie du hero, avec ses trois étapes. */}
         <div className="hero-island">
           <div className="island-scene">
-            {/* Titre coupé en deux : un morceau de chaque côté de l'île (ordinateur), en escalier (téléphone) */}
-            <h2 id="island-title" className="island-title hero-island-title">
-              <span className="hil hil-a">{t("island.title.a")}</span> <em className="hil hil-b">{t("island.title.b")}</em>
-            </h2>
             <BrickyIsland
               mode="demo"
               counts={{ villa: 1, appartement: 2, immeuble: 3 }}

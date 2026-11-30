@@ -179,19 +179,6 @@
 .hero-island { position: relative; margin-top: 36px; }
 .hero-island .island-scene { margin-top: 0; }
 
-/* Titre de l'île coupé en deux */
-.hero-island-title.island-title { margin: 0; font-size: clamp(28px, 7.6vw, 34px); line-height: .98; }
-.hero-island-title .hil { display: block; }
-.hero-island-title .hil-a { text-align: left; }
-.hero-island-title .hil-b { text-align: right; margin-top: 2px; }
-@media (min-width: 901px) {
-  .hero-island-title.island-title { position: static; font-size: clamp(34px, 3.4vw, 48px); line-height: .95; }
-  .hero-island-title .hil { position: absolute; z-index: 2; max-width: 7.2em; }
-  /* « Chaque analyse » en haut à gauche, « bâtit ton île. » en bas à droite : en diagonale avec les étapes */
-  .hero-island-title .hil-a { left: 1%; top: 3%; }
-  .hero-island-title .hil-b { right: 1%; top: 68%; margin: 0; }
-}
-
 /* Plus d'air entre l'île et le bandeau des sites */
 .hero.hero-with-island { padding-bottom: 12px; }
 .hero-with-island + .lm-section { margin-top: 64px; }
