@@ -153,6 +153,9 @@
 .hero-island { position: relative; margin-top: 44px; }
 .hero-island-title.island-title { margin-top: 0; font-size: clamp(28px, 3.6vw, 46px); }
 .hero-island .island-scene { margin-top: -18px; }
+/* Les bandeaux (sites + fonctionnalités) remontent juste sous l'île, sans grand vide */
+.hero.hero-with-island { padding-bottom: 12px; }
+.hero-with-island + .lm-section { margin-top: 12px; }
 @media (max-width: 720px) {
   .hero-island { margin-top: 36px; }
   .hero-island .island-scene { margin-top: -8px; }

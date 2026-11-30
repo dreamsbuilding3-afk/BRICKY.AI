@@ -231,6 +231,11 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Bandeaux juste sous l'île : sites lus par Bricky + fonctionnalités */}
+      <SourcesMarquee />
+
+      <CapabilityMarquee />
+
       <WhyBricky />
 
       <GenDossier />
@@ -238,10 +243,6 @@ export default function Home() {
       <PropertyFan />
 
       <SignupNudge />
-
-      <SourcesMarquee />
-
-      <CapabilityMarquee />
 
       <ReviewsBoard />
 
