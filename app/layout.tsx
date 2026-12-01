@@ -5,11 +5,13 @@ import "./finitions.css";
 import "./nav-verre.css";
 import "./why.css";
 import "./gen-end.css";
+import "./titres-flou.css";
 import SplashScreen from "../components/SplashScreen";
 import { LocaleProvider } from "../components/LocaleProvider";
 import { SiteTools } from "../components/SiteTools";
 import { BrickyGhost } from "../components/BrickyGhost";
 import { PauseOffscreen } from "../components/PauseOffscreen";
+import { BlurReveal } from "../components/BlurReveal";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bricky-ai-three.vercel.app"),
@@ -53,11 +55,17 @@ const accentFont = Instrument_Serif({ subsets: ["latin"], weight: "400", style: 
 
 const THEME_BOOT_SCRIPT = `(function(){try{var t=localStorage.getItem('bricky_theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
+// Titres flous à l'apparition : on cache les grands titres avant le premier affichage, sauf si
+// l'utilisateur a demandé moins d'animations. Filet de sécurité : si le script du site ne démarre
+// pas (erreur, JavaScript bloqué), les titres réapparaissent nets au bout de 4 secondes.
+const BLUR_BOOT_SCRIPT = `(function(){try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=document.documentElement;r.setAttribute('data-bx','on');setTimeout(function(){if(!window.__bxReady)r.removeAttribute('data-bx');},4000);}catch(e){}})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr" className={`${displayFont.variable} ${bodyFont.variable} ${accentFont.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: BLUR_BOOT_SCRIPT }} />
       </head>
       <body>
         <LocaleProvider>
@@ -67,6 +75,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </LocaleProvider>
         <PauseOffscreen />
+        <BlurReveal />
       </body>
     </html>
   );
