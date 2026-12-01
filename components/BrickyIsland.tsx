@@ -80,7 +80,28 @@ export function BrickyIsland({ counts, mode, labelOverrides, className, ariaLabe
     const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
     const reduced = lite || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // Pendant l'écran de briques du premier chargement, la préparation de l'île (lourde) figerait
+    // la page : l'écran durerait plus longtemps et l'apparition des titres saccaderait. On attend
+    // donc la fin de l'écran, plus le temps que les titres de l'accueil apparaissent.
+    let held = false;
+    let wanted = false;
+    try {
+      held = document.documentElement.dataset.splash === "on" || sessionStorage.getItem("bricky_splash_shown_v1") !== "1";
+    } catch {
+      held = false;
+    }
+    let releaseTimer = 0;
+    const release = () => {
+      if (!held) return;
+      held = false;
+      if (wanted) void start();
+    };
+    const onSplashDone = () => { releaseTimer = window.setTimeout(release, 800); };
+    const fallbackTimer = held ? window.setTimeout(release, 3500) : 0;
+    if (held) window.addEventListener("bricky:splash-done", onSplashDone, { once: true });
+
     async function start() {
+      if (held) { wanted = true; return; }
       if (loading || handle) return;
       loading = true;
       try {
@@ -132,6 +153,9 @@ export function BrickyIsland({ counts, mode, labelOverrides, className, ariaLabe
 
     return () => {
       disposed = true;
+      window.removeEventListener("bricky:splash-done", onSplashDone);
+      window.clearTimeout(releaseTimer);
+      window.clearTimeout(fallbackTimer);
       if (hasIdle) window.cancelIdleCallback(idleId);
       else window.clearTimeout(idleId);
       early.disconnect();
