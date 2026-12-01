@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-// Les titres du site (h1, h2, et h3 de 20 px ou plus) apparaissent en traînées de lumière
+// Les titres du site (h1, h2, et h3 de 20 px ou plus) apparaissent en nuage de grains
 // quand ils entrent à l'écran. Étiquettes, phrases et petits titres ne bougent pas.
 // L'état est porté par l'attribut data-bx (et non une classe, que React réécrit) :
 //   wait = caché, en attente d'être vu · in = révélé · skip = jamais animé.
@@ -12,30 +12,23 @@ const TITLES = "h1, h2, h3";
 const H3_MIN_SIZE = 20;
 const EXCLUDE = "svg, button, input, textarea, select, nav, [contenteditable], [data-no-blur], .splash-overlay";
 const SVG_NS = "http://www.w3.org/2000/svg";
-const DURATION = 1900;
-const GLOW = "#ff6a35"; // orange Bricky (--accent)
+const DURATION = 900;
 
-// Effet « traînées de lumière » (comme une affiche en pose longue) : le titre arrive dans de
-// longues traînées verticales orange, granuleuses, qui se fondent en dégradé vers le haut et le
-// bas, puis se resserrent dans les lettres jusqu'à un texte parfaitement net.
+// Effet « grain » (comme une affiche imprimée en trame) : le titre arrive en nuage de grains
+// de sa propre couleur, qui se resserrent en moins d'une seconde jusqu'à des lettres nettes.
 // Un filtre SVG par titre animé, retiré à la fin : rien ne reste appliqué au texte au repos.
 function makeFilter(defs: SVGDefsElement, id: string) {
   const f = document.createElementNS(SVG_NS, "filter");
   f.id = id;
   f.setAttribute("color-interpolation-filters", "sRGB");
   f.innerHTML = `
-    <feGaussianBlur in="SourceGraphic" stdDeviation="0 90" result="streak"/>
-    <feFlood flood-color="${GLOW}" result="tint"/>
-    <feComposite in="tint" in2="streak" operator="in" result="tinted"/>
-    <feComponentTransfer in="tinted" result="glow"><feFuncA type="linear" slope="4"/></feComponentTransfer>
-    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch" result="noise"/>
-    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.4 -0.55" result="grain"/>
-    <feComposite in="glow" in2="grain" operator="in" result="grainyGlow"/>
-    <feGaussianBlur in="SourceGraphic" stdDeviation="0 24" result="text"/>
-    <feMerge><feMergeNode in="grainyGlow"/><feMergeNode in="text"/></feMerge>`;
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="noise"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="0" result="soft"/>
+    <feDisplacementMap in="soft" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" result="grain"/>
+    <feComponentTransfer in="grain"><feFuncA type="linear" slope="1.6" intercept="-0.08"/></feComponentTransfer>`;
   defs.appendChild(f);
-  const [streakBlur, , , glowAlpha, , , , textBlur] = Array.from(f.children);
-  return { f, streakBlur, glowA: glowAlpha.firstElementChild as Element, textBlur };
+  const [, blur, disp] = Array.from(f.children);
+  return { f, blur, disp };
 }
 
 export function BlurReveal() {
@@ -65,26 +58,28 @@ export function BlurReveal() {
     const reveal = (el: Element, delay: number) => {
       const h = el as HTMLElement;
       h.dataset.bx = "in";
-      const id = `bx-streak-${++uid}`;
-      const { f, streakBlur, glowA, textBlur } = makeFilter(defs, id);
+      const id = `bx-grain-${++uid}`;
+      const { f, blur, disp } = makeFilter(defs, id);
       const size = parseFloat(getComputedStyle(h).fontSize) || 40;
-      const reach = Math.min(220, size * 2.6); // longueur des traînées, à l'échelle du titre
-      // Zone du filtre assez haute pour que les traînées se fondent sans être coupées net.
+      const spread = Math.min(260, size * 4); // dispersion des grains, à l'échelle du titre
+      const soft = Math.min(28, size * 0.32);
+      // Zone du filtre assez grande pour que les grains ne soient pas coupés net.
       const box = h.getBoundingClientRect();
-      const padY = ((reach * 3.2) / Math.max(1, box.height)) * 100;
-      f.setAttribute("x", "-8%");
-      f.setAttribute("width", "116%");
-      f.setAttribute("y", `-${padY.toFixed(1)}%`);
-      f.setAttribute("height", `${(100 + 2 * padY).toFixed(1)}%`);
+      const pad = spread * 0.35 + soft * 3;
+      const px = (pad / Math.max(1, box.width)) * 100;
+      const py = (pad / Math.max(1, box.height)) * 100;
+      f.setAttribute("x", `-${px.toFixed(1)}%`);
+      f.setAttribute("width", `${(100 + 2 * px).toFixed(1)}%`);
+      f.setAttribute("y", `-${py.toFixed(1)}%`);
+      f.setAttribute("height", `${(100 + 2 * py).toFixed(1)}%`);
       const frame = (t: number) => {
-        const e = 1 - Math.pow(1 - t, 2); // ralentit à l'arrivée
-        streakBlur.setAttribute("stdDeviation", `0 ${(reach * (1 - e) + 0.01).toFixed(2)}`);
-        textBlur.setAttribute("stdDeviation", `0 ${(size * 0.4 * Math.pow(1 - t, 2.2)).toFixed(2)}`);
-        glowA.setAttribute("slope", (6 * Math.pow(1 - t, 1.2)).toFixed(3));
+        const k = Math.pow(1 - t, 1.7); // se resserre vite puis se pose en douceur
+        disp.setAttribute("scale", (spread * k).toFixed(2));
+        blur.setAttribute("stdDeviation", (soft * k).toFixed(2));
       };
       frame(0);
       h.style.filter = `url(#${id})`;
-      h.animate([{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 1 }], { duration: DURATION, delay, easing: "linear", fill: "backwards" });
+      h.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1 }], { duration: DURATION, delay, easing: "linear", fill: "backwards" });
       const start = performance.now() + delay;
       const tick = (now: number) => {
         const t = Math.min(1, Math.max(0, (now - start) / DURATION));

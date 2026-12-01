@@ -1,4 +1,4 @@
-/* Titres : apparition en traînées de lumière à l'entrée dans l'écran (components/BlurReveal.tsx).
+/* Titres : apparition en grain à l'entrée dans l'écran (components/BlurReveal.tsx).
    html[data-bx="on"] est posé avant le premier affichage par le script de démarrage de
    app/layout.tsx, seulement si l'animation est autorisée (pas de « réduire les animations »). */
 @media screen {
