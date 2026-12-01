@@ -1,0 +1,9 @@
+/* Titres : apparition douce à l'entrée dans l'écran (components/BlurReveal.tsx).
+   html[data-bx="on"] est posé avant le premier affichage par le script de démarrage de
+   app/layout.tsx, seulement si l'animation est autorisée (pas de « réduire les animations »). */
+@media screen {
+  html[data-bx="on"] :is(h1, h2):not([data-bx]),
+  html[data-bx="on"] [data-bx="wait"] {
+    opacity: 0;
+  }
+}
