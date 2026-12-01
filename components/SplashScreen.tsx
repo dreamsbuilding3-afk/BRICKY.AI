@@ -44,8 +44,8 @@ export default function SplashScreen() {
       reduceMotion = false;
     }
 
-    const holdMs = reduceMotion ? 350 : 1700;
-    const fadeMs = reduceMotion ? 120 : 420;
+    const holdMs = reduceMotion ? 350 : 900;
+    const fadeMs = reduceMotion ? 120 : 300;
 
     const leaveTimer = setTimeout(() => { setLeaving(true); done(); }, holdMs);
     const hideTimer = setTimeout(() => setVisible(false), holdMs + fadeMs);
@@ -71,7 +71,7 @@ export default function SplashScreen() {
         {bricks.map((_, i) => {
           const row = Math.floor(i / cols);
           const col = i % cols;
-          const delay = (row * cols + col) * 16;
+          const delay = (row * cols + col) * 7;
           return (
             <span
               key={i}

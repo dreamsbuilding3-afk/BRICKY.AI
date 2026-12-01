@@ -1769,9 +1769,9 @@ body::before {
   justify-content: center;
   overflow: hidden;
   background: linear-gradient(155deg, var(--accent) 0%, var(--accent-dark) 100%);
-  animation: splash-overlay-in 280ms ease-out both;
+  animation: splash-overlay-in 200ms ease-out both;
 }
-.splash-overlay.splash-leaving { animation: splash-overlay-out 420ms ease-in both; pointer-events: none; }
+.splash-overlay.splash-leaving { animation: splash-overlay-out 300ms ease-in both; pointer-events: none; }
 @keyframes splash-overlay-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes splash-overlay-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.045); } }
 
@@ -1790,7 +1790,7 @@ body::before {
   border-radius: 6px;
   transform: scale(0.35);
   opacity: 0;
-  animation: splash-brick-in 560ms cubic-bezier(.22, .8, .25, 1) forwards;
+  animation: splash-brick-in 400ms cubic-bezier(.22, .8, .25, 1) forwards;
 }
 .splash-brick-offset { margin-left: 50%; }
 @keyframes splash-brick-in {
@@ -1808,7 +1808,7 @@ body::before {
   box-shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
   opacity: 0;
   transform: scale(0.72) translateY(14px);
-  animation: splash-logo-in 620ms cubic-bezier(.22, .8, .25, 1) 540ms forwards;
+  animation: splash-logo-in 450ms cubic-bezier(.22, .8, .25, 1) 180ms forwards;
 }
 .splash-logo { display: block; width: min(58vw, 260px); height: auto; }
 @keyframes splash-logo-in {
