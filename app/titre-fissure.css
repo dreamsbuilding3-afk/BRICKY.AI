@@ -1,0 +1,34 @@
+/* Titre de l'accueil en lettres fissurées (« Vérifions si ce bien vous aime. »).
+   Police : Bungee (layout.tsx, --font-fissure), épaissie par un contour de la couleur du texte
+   pour réduire les contre-formes à des fentes.
+   Usure et cassure : deux masques (public/textures, générés par scripts/fissure-textures.py) :
+   - fissure-lignes.svg : une cassure par ligne, répétée toutes les trois lignes ;
+   - fissure-grain.png : piqûres, éclats, rayures et zones usées, répétés sans raccord.
+   Le masque ne touche que l'encre : les trous laissent voir le fond, clair ou sombre. */
+.titre-fissure {
+  max-width: 880px;
+  font-family: var(--font-fissure), "Arial Black", Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(36px, 6.2vw, 80px);
+  line-height: .98;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  -webkit-text-stroke: .05em currentColor;
+  paint-order: stroke fill;
+  -webkit-mask-image: url("/textures/fissure-lignes.svg"), url("/textures/fissure-grain.png");
+  mask-image: url("/textures/fissure-lignes.svg"), url("/textures/fissure-grain.png");
+  /* Une bande de cassure par ligne : 3 lignes × hauteur de ligne (.98em). */
+  -webkit-mask-size: 100% 2.94em, 5em 5em;
+  mask-size: 100% 2.94em, 5em 5em;
+  -webkit-mask-repeat: repeat-y, repeat;
+  mask-repeat: repeat-y, repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+/* Tout le titre est en lettres pleines ; « aime » garde l'orange de la marque. */
+.titre-fissure .stroke {
+  color: inherit;
+  -webkit-text-stroke: .05em currentColor;
+  text-stroke: .05em currentColor;
+}
+.titre-fissure .accent { -webkit-text-stroke-color: var(--accent); }

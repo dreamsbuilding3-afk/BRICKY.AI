@@ -191,7 +191,7 @@ export default function Home() {
         <div className="hero-top">
           <HeroFloaters />
           <span className="eyebrow">{t("hero.eyebrow")}</span>
-          <h1>{t("hero.headlinePre")}<span className="stroke">{t("hero.headlineStroke")}</span>{t("hero.headlineMid")}<span className="accent">{t("hero.headlineAccent")}</span>{t("hero.headlinePost")}</h1>
+          <h1 className="titre-fissure">{t("hero.headlinePre")}<span className="stroke">{t("hero.headlineStroke")}</span>{t("hero.headlineMid")}<span className="accent">{t("hero.headlineAccent")}</span>{t("hero.headlinePost")}</h1>
           <p className="sub">
             {t("hero.sub")}
           </p>
