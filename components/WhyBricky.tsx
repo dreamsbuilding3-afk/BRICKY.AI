@@ -1,26 +1,86 @@
 "use client";
 
+import { useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { useLocale } from "./LocaleProvider";
 
 // Section « pourquoi Bricky » juste après le hero : un titre qui pose le problème
-// (perdre de l'argent sur un bien mal vérifié) puis trois cartes orange animées
-// avec les visuels 3D de Bricky. Les animations s'arrêtent hors écran (PauseOffscreen)
-// et pour les personnes qui ont demandé moins de mouvement.
-// Légende en trois voix : début en gras (police des titres), mot clé en serif italique orange,
-// le reste en texte courant. Petite taille : ça met en valeur sans prendre de place.
-function Caption({ t, k }: { t: (key: string) => string; k: string }) {
-  return (
-    <p className="why-caption">
-      <strong>{t(`why.${k}.cap.lead`)}</strong>
-      {t(`why.${k}.cap.mid`)}
-      <em>{t(`why.${k}.cap.em`)}</em>
-      {t(`why.${k}.cap.end`)}
-    </p>
-  );
-}
+// (perdre de l'argent sur un bien mal vérifié) puis six colonnes en verre, une par atout.
+// Ordinateur : les colonnes sont côte à côte ; celle sous la souris s'ouvre (titre vertical,
+// visuel 3D, texte et lien) et la lumière suit le curseur. Téléphone : colonnes empilées,
+// on touche une ligne pour l'ouvrir. Clavier : chaque colonne s'ouvre au focus de son titre.
+
+type Col = { id: string; href: string; tint: string; icon: ReactNode; visual: ReactNode };
+
+const ICON = { fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+
+const COLS: Col[] = [
+  {
+    id: "price",
+    href: "/demo",
+    tint: "255, 176, 92",
+    icon: <svg viewBox="0 0 24 24" aria-hidden="true" {...ICON}><path d="M4 19V10M10 19V5M16 19v-7M21 19H3" /></svg>,
+    visual: <img className="wc-img" src="/img/biens-3d/maison.webp" alt="" loading="lazy" decoding="async" />,
+  },
+  {
+    id: "risk",
+    href: "/demo",
+    tint: "255, 112, 67",
+    icon: <svg viewBox="0 0 24 24" aria-hidden="true" {...ICON}><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z" /></svg>,
+    visual: <img className="wc-img wc-img-shield" src="/img/confiance-bouclier.webp" alt="" loading="lazy" decoding="async" />,
+  },
+  {
+    id: "yield",
+    href: "/demo",
+    tint: "255, 150, 120",
+    icon: <svg viewBox="0 0 24 24" aria-hidden="true" {...ICON}><path d="M3 17l6-6 4 4 8-8M15 7h6v6" /></svg>,
+    visual: <img className="wc-img" src="/img/biens-3d/immeuble.webp" alt="" loading="lazy" decoding="async" />,
+  },
+  {
+    id: "land",
+    href: "/demo",
+    tint: "255, 196, 120",
+    icon: <svg viewBox="0 0 24 24" aria-hidden="true" {...ICON}><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13" /></svg>,
+    visual: <img className="wc-img" src="/img/biens-3d/terrain.webp" alt="" loading="lazy" decoding="async" />,
+  },
+  {
+    id: "compare",
+    href: "/compare",
+    tint: "255, 135, 160",
+    icon: <svg viewBox="0 0 24 24" aria-hidden="true" {...ICON}><path d="M8 3v18M16 3v18M3 8h5M16 16h5M3 16h5M16 8h5" /></svg>,
+    visual: (
+      <span className="wc-pair">
+        <img className="wc-img" src="/img/biens-3d/appartement.webp" alt="" loading="lazy" decoding="async" />
+        <img className="wc-img" src="/img/biens-3d/villa.webp" alt="" loading="lazy" decoding="async" />
+      </span>
+    ),
+  },
+  {
+    id: "all",
+    href: "/analyze",
+    tint: "255, 90, 31",
+    icon: <svg viewBox="0 0 24 24" aria-hidden="true" {...ICON}><path d="M12 2.8l2.5 6.1 6.6.5-5 4.3 1.6 6.4L12 16.6l-5.7 3.5 1.6-6.4-5-4.3 6.6-.5z" /></svg>,
+    visual: <img className="wc-img wc-img-mascot" src="/mascot-inspector.webp" alt="" loading="lazy" decoding="async" />,
+  },
+];
 
 export function WhyBricky() {
   const { t } = useLocale();
+  const [open, setOpen] = useState(0);
+
+  // Lumière et visuel qui suivent la souris : variables CSS posées sur la colonne, sans re-rendu.
+  const track = (e: ReactPointerEvent<HTMLElement>) => {
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+    el.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+    el.style.setProperty("--px", (x * 2 - 1).toFixed(3));
+    el.style.setProperty("--py", (y * 2 - 1).toFixed(3));
+  };
+  const rest = (e: ReactPointerEvent<HTMLElement>) => {
+    for (const k of ["--px", "--py"]) e.currentTarget.style.setProperty(k, "0");
+  };
 
   return (
     <section className="why" aria-labelledby="why-title">
@@ -29,61 +89,41 @@ export function WhyBricky() {
       </h2>
       <p className="why-sub">{t("why.sub")}</p>
 
-      <div className="why-grid">
-        {/* Carte 1 : le prix */}
-        <article className="why-card why-card-price">
-          <span className="why-chip">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
-            {t("why.price.chip")}
-          </span>
-          <div className="why-visual" aria-hidden="true">
-            <span className="why-glow" />
-            <img className="why-float why-house" src="/img/biens-3d/maison.webp" alt="" loading="lazy" decoding="async" />
-            <span className="why-tag why-tag-1">€/m²</span>
-            <span className="why-tag why-tag-2">DVF</span>
-            <span className="why-tag why-tag-3">{t("why.price.tag")}</span>
-          </div>
-          <Caption t={t} k="price" />
-        </article>
-
-        {/* Carte 2 : les risques */}
-        <article className="why-card why-card-risk">
-          <span className="why-chip">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" /></svg>
-            {t("why.risk.chip")}
-          </span>
-          <div className="why-visual" aria-hidden="true">
-            <span className="why-ring" />
-            <span className="why-ring why-ring-2" />
-            <img className="why-float why-shield" src="/img/confiance-bouclier.webp" alt="" loading="lazy" decoding="async" />
-            <span className="why-pill why-pill-1">{t("why.risk.p1")}</span>
-            <span className="why-pill why-pill-2">{t("why.risk.p2")}</span>
-            <span className="why-pill why-pill-3">{t("why.risk.p3")}</span>
-          </div>
-          <Caption t={t} k="risk" />
-        </article>
-
-        {/* Carte 3 (large) : tout en un, avec l'inspecteur */}
-        <article className="why-card why-card-all">
-          <span className="why-chip">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.6L12 2z" fill="currentColor" /></svg>
-            {t("why.all.chip")}
-          </span>
-          <div className="why-all-body">
-            <div className="why-all-text">
-              <strong>Bricky</strong>
-              <span>{t("why.all.role")}</span>
-            </div>
-            <div className="why-visual why-visual-all" aria-hidden="true">
-              <span className="why-glow why-glow-all" />
-              <img className="why-tile why-tile-1" src="/img/biens-3d/immeuble.webp" alt="" loading="lazy" decoding="async" />
-              <img className="why-tile why-tile-2" src="/img/biens-3d/appartement.webp" alt="" loading="lazy" decoding="async" />
-              <img className="why-tile why-tile-3" src="/img/biens-3d/villa.webp" alt="" loading="lazy" decoding="async" />
-              <img className="why-float why-mascot" src="/mascot-inspector.webp" alt="" loading="lazy" decoding="async" />
-            </div>
-          </div>
-          <Caption t={t} k="all" />
-        </article>
+      <div className="wc">
+        {COLS.map((c, i) => {
+          const isOpen = open === i;
+          return (
+            <article
+              key={c.id}
+              className={`wc-col${isOpen ? " is-open" : ""}`}
+              style={{ "--tint": c.tint } as CSSProperties}
+              onPointerEnter={(e) => { if (e.pointerType === "mouse") setOpen(i); }}
+              onPointerMove={track}
+              onPointerLeave={rest}
+              onClick={() => setOpen(i)}
+            >
+              <span className="wc-glow" aria-hidden="true" />
+              <button
+                type="button"
+                className="wc-head"
+                aria-expanded={isOpen}
+                aria-controls={`wc-body-${c.id}`}
+                onFocus={() => setOpen(i)}
+              >
+                <span className="wc-title">{t(`why.col.${c.id}.title`)}</span>
+                <span className="wc-icon">{c.icon}</span>
+              </button>
+              <div className="wc-visual" aria-hidden="true">{c.visual}</div>
+              <div className="wc-body" id={`wc-body-${c.id}`}>
+                <p>{t(`why.col.${c.id}.text`)}</p>
+                <a className="wc-link" href={c.href}>
+                  <span className="wc-link-icon">{c.icon}</span>
+                  {t(`why.col.${c.id}.link`)}
+                </a>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
