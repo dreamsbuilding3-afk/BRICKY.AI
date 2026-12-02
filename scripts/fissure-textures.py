@@ -172,3 +172,64 @@ svg = (
 )
 open(f"{out_dir}/fissure-lignes.svg", "w").write(svg)
 print("ok", len(svg) // 1024, "KB svg")
+
+
+# ---------- Cassures par morceau de texte (ordinateur) ----------
+# Sur ordinateur, le masque est posé sur chaque morceau de texte (« bien » reste hors effet).
+# Le cadre d'un morceau est la boîte du texte de Bungee : les capitales vont de 23 % à 77 %
+# de sa hauteur, d'où une cassure centrée à 50 %, qui ne sort jamais de cette zone.
+def band_svg(seed):
+    random.seed(seed)
+    H, center, lo, hi = 100, 50, 27, 73
+    parts = []
+    spine = [(-30, center + random.uniform(-4, 4))]
+    x = -30
+    phase = random.uniform(0, math.pi * 2)
+    while x < W + 30:
+        x += random.uniform(26, 52)
+        y = center + 7 * math.sin(x / 160 + phase) + random.uniform(-4, 4)
+        spine.append((x, max(lo + 4, min(hi - 4, y))))
+    spine = jagged(spine, 2.0)
+    n = len(spine)
+    widths = []
+    for i in range(n):
+        t = i / (n - 1)
+        widths.append(max(1.8, 3.4 + 4.2 * (0.5 + 0.5 * math.sin(t * 8 + phase)) + random.uniform(-0.6, 0.6)))
+    parts.append(tapered(spine, widths, 1.1))
+    for _ in range(random.randint(4, 6)):
+        i = random.randint(int(n * 0.06), int(n * 0.94))
+        bx, by = spine[i]
+        ang = (-1 if random.random() < 0.5 else 1) * random.uniform(0.5, 1.3) + (0 if random.random() < 0.5 else math.pi)
+        br = walk(bx, by, ang, random.uniform(12, 28), 5, 0.5)
+        br = [(px, max(lo, min(hi, py))) for px, py in br]
+        bw = [max(0.3, 3.4 * (1 - k / (len(br) - 1)) + 0.3) for k in range(len(br))]
+        parts.append(tapered(br, bw, 0.4))
+    for _ in range(random.randint(7, 10)):
+        hx, hy = random.uniform(20, W - 20), random.uniform(lo + 2, hi - 2)
+        hl = walk(hx, hy, random.uniform(0, math.pi * 2), random.uniform(10, 26), 4, 0.7)
+        hl = [(px, max(lo, min(hi, py))) for px, py in hl]
+        hw = [0.9 * math.sin(math.pi * k / (len(hl) - 1)) + 0.25 for k in range(len(hl))]
+        parts.append(tapered(hl, hw, 0.2))
+    for _ in range(random.randint(3, 5)):
+        i = random.randint(2, n - 3)
+        cx, cy = spine[i]
+        cy += random.choice([-1, 1]) * random.uniform(3, 6)
+        r = random.uniform(2.2, 4.5)
+        k = random.randint(5, 7)
+        blob = [(cx + math.cos(2 * math.pi * j / k) * r * random.uniform(0.6, 1.3),
+                 cy + math.sin(2 * math.pi * j / k) * r * random.uniform(0.5, 1.1)) for j in range(k)]
+        parts.append("M" + " L".join(f"{px:.1f} {py:.1f}" for px, py in blob) + " Z")
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="none">'
+        f'<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}">'
+        f'<rect width="{W}" height="{H}" fill="#fff"/>'
+        f'<path fill="#000" d="{" ".join(parts)}"/>'
+        "</mask></defs>"
+        f'<rect width="{W}" height="{H}" fill="#fff" mask="url(#m)"/>'
+        "</svg>"
+    )
+
+
+for name, seed in (("a", 23), ("b", 41)):
+    open(f"{out_dir}/fissure-ligne-{name}.svg", "w").write(band_svg(seed))
+print("ok morceaux a et b")
