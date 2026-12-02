@@ -1,9 +1,8 @@
 /* =====================================================================
-   Section « pourquoi Bricky » (après le hero) : titre + six colonnes en verre
-   (components/WhyBricky.tsx). Ordinateur : colonnes côte à côte, celle sous la souris
-   s'ouvre ; la lumière et le visuel suivent le curseur. Téléphone : colonnes empilées.
-   Verre : clair et légèrement orangé, reflets nacrés sur les bords ; un halo orange
-   derrière les colonnes donne sa couleur au verre.
+   Section « pourquoi Bricky » (après le hero) : titre + carrousel de cartes en 3D
+   (components/WhyBricky.tsx). La carte de face est grande, les autres sont rangées
+   derrière, inclinées ; la carte de face suit le curseur. Cartes orange, blanc nacré
+   et graphite, avec reflet, grain fin et ombre au sol pour un rendu réaliste.
    ===================================================================== */
 
 .why {
@@ -35,242 +34,284 @@
   .why-sub { font-size: 17px; margin-bottom: 40px; }
 }
 
-/* ---------- Couleurs du verre (clair) ---------- */
-.why {
-  --wc-ink: var(--ink);
-  --wc-soft: rgba(17, 17, 17, .62);
-  --wc-glass: linear-gradient(180deg, rgba(255, 255, 255, .62), rgba(255, 246, 238, .38));
-  --wc-glass-open: linear-gradient(180deg, rgba(255, 255, 255, .74), rgba(255, 241, 230, .5));
-  --wc-edge: rgba(255, 255, 255, .85);
-  --wc-pearl: inset 7px 0 18px -12px rgba(255, 150, 190, .55), inset -7px 0 18px -12px rgba(255, 196, 110, .6), inset 0 -16px 30px -22px rgba(255, 120, 60, .45);
-  --wc-shine: inset 0 1px 0 rgba(255, 255, 255, .95);
-  --wc-shadow: 0 30px 60px -38px rgba(199, 63, 16, .45), 0 2px 6px -3px rgba(17, 17, 17, .08);
-  --wc-spot: rgba(255, 255, 255, .7);
-  --wc-aura: rgba(255, 120, 50, .3);
-  --wc-glow-a: .5;
-  --wc-glow-b: .95;
-}
-[data-theme="dark"] .why {
-  --wc-soft: rgba(255, 255, 255, .62);
-  --wc-glass: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 140, 80, .03));
-  --wc-glass-open: linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 140, 80, .05));
-  --wc-edge: rgba(255, 255, 255, .12);
-  --wc-pearl: inset 7px 0 18px -12px rgba(255, 150, 190, .25), inset -7px 0 18px -12px rgba(255, 196, 110, .28), inset 0 -16px 30px -22px rgba(255, 120, 60, .35);
-  --wc-shine: inset 0 1px 0 rgba(255, 255, 255, .16);
-  --wc-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8);
-  --wc-spot: rgba(255, 255, 255, .12);
-  --wc-aura: rgba(255, 106, 53, .22);
-  --wc-glow-a: .35;
-  --wc-glow-b: .7;
-}
 
-/* ---------- Rangée de colonnes ---------- */
-.wc {
+/* ---------- Carrousel ---------- */
+/* Les cartes du fond peuvent dépasser sur les petits écrans : coupées au bord de la section. */
+.why { overflow-x: clip; }
+.wk {
+  --card-w: 300px;
+  --card-h: 400px;
+  --step: 150px;
+  --ink-soft: var(--text-muted, #666);
+  --btn-bg: rgba(255, 255, 255, .9);
+  --btn-edge: rgba(17, 17, 17, .1);
+  --floor: rgba(120, 40, 10, .3);
   position: relative;
-  isolation: isolate;
-  display: flex;
-  gap: 12px;
-  height: 470px;
-  text-align: left;
 }
-/* Halo orange derrière le verre, qui déborde doucement sous les colonnes */
-.wc::before {
-  content: "";
+[data-theme="dark"] .wk {
+  --btn-bg: rgba(255, 255, 255, .08);
+  --btn-edge: rgba(255, 255, 255, .16);
+  --floor: rgba(0, 0, 0, .65);
+}
+.wk-stage {
+  --tx: 0;
+  --ty: 0;
+  position: relative;
+  height: calc(var(--card-h) + 90px);
+  perspective: 1500px;
+  perspective-origin: 50% 40%;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+  user-select: none;
+  outline: none;
+}
+.wk-stage:focus-visible .is-front .wk-face { outline: 3px solid var(--accent); outline-offset: 4px; }
+/* Ombre au sol sous le paquet */
+.wk-floor {
   position: absolute;
-  inset: 12% 0 -12%;
-  z-index: -1;
+  left: 50%;
+  bottom: 18px;
+  width: calc(var(--card-w) * 1.9);
+  height: 46px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--floor), transparent);
+  filter: blur(10px);
   pointer-events: none;
-  background:
-    radial-gradient(40% 55% at 22% 70%, var(--wc-aura), transparent 70%),
-    radial-gradient(38% 50% at 78% 75%, rgba(255, 170, 90, .26), transparent 70%),
-    radial-gradient(30% 40% at 52% 95%, rgba(255, 130, 150, .18), transparent 70%);
-  filter: blur(26px);
 }
 
-.wc-col {
-  --mx: 50%;
-  --my: 40%;
-  --px: 0;
-  --py: 0;
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 22px;
-  border: 1px solid var(--wc-edge);
-  background: var(--wc-glass);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
-  box-shadow: var(--wc-shine), var(--wc-pearl), var(--wc-shadow);
-  color: var(--wc-ink);
+/* Une carte : placée selon son décalage --o par rapport à la carte de face */
+.wk-card {
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin-left: calc(var(--card-w) / -2);
+  transform-style: preserve-3d;
+  transform:
+    translateX(calc(var(--o) * var(--step)))
+    translateZ(calc(var(--abs) * -150px))
+    rotateY(calc(var(--o) * -24deg))
+    rotateZ(calc(var(--o) * 2.5deg));
+  transition: transform .75s cubic-bezier(.2, .8, .2, 1), opacity .5s ease, filter .5s ease;
+  filter: brightness(calc(1 - var(--abs) * .1)) saturate(calc(1 - var(--abs) * .12));
   cursor: pointer;
-  transition: flex-grow .75s cubic-bezier(.2, .8, .2, 1), background .4s ease, box-shadow .4s ease;
 }
-.wc-col.is-open { flex-grow: 6; background: var(--wc-glass-open); cursor: default; }
+.wk-card.is-front { cursor: default; filter: none; }
 
-/* Lumière colorée de la colonne (une traînée floue, plus vive quand elle est ouverte) */
-.wc-glow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(70% 45% at 50% 88%, rgba(var(--tint), var(--wc-glow-a)), transparent 72%),
-    radial-gradient(40% 70% at 50% 40%, rgba(var(--tint), calc(var(--wc-glow-a) * .35)), transparent 75%);
-  transition: opacity .5s ease, transform .9s cubic-bezier(.2, .8, .2, 1);
+/* Face de la carte : matière, bord lumineux, ombre portée */
+.wk-face {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 18px;
+  overflow: hidden;
+  border-radius: 24px;
+  color: var(--wk-text);
+  background: var(--wk-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, var(--wk-rim)),
+    inset 0 0 0 1px rgba(255, 255, 255, calc(var(--wk-rim) * .35)),
+    0 50px 60px -40px rgba(30, 10, 0, .55),
+    0 18px 30px -18px rgba(30, 10, 0, .35);
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
 }
-.wc-col.is-open .wc-glow {
-  background:
-    radial-gradient(55% 55% at 74% 60%, rgba(var(--tint), var(--wc-glow-b)), transparent 70%),
-    radial-gradient(60% 40% at 30% 100%, rgba(var(--tint), calc(var(--wc-glow-b) * .45)), transparent 72%);
-  transform: translate(calc(var(--px) * 14px), calc(var(--py) * 10px));
-}
-/* Reflet qui suit la souris */
-.wc-col::after {
+/* Grain fin, comme une carte imprimée */
+.wk-face::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(240px circle at var(--mx) var(--my), var(--wc-spot), transparent 65%);
-  opacity: 0;
-  transition: opacity .35s ease;
+  opacity: var(--wk-grain);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
 }
-.wc-col:hover::after { opacity: 1; }
+/* La carte de face s'incline vers le curseur */
+.wk-card.is-front .wk-face {
+  transform: rotateX(calc(var(--ty) * -13deg)) rotateY(calc(var(--tx) * 17deg)) translateZ(24px);
+}
+/* Reflet qui glisse avec le curseur */
+.wk-sheen {
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, var(--wk-sheen)) 48%, rgba(255, 255, 255, 0) 58%);
+  translate: calc(var(--tx) * 18%) calc(var(--ty) * 10%);
+  transition: translate .5s cubic-bezier(.2, .8, .2, 1);
+  mix-blend-mode: soft-light;
+}
+.wk-card:not(.is-front) .wk-sheen { translate: 0 0; }
 
-/* Titre vertical et icône (colonne fermée) */
-.wc-head {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: block;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: inherit;
+/* Couleurs des cartes */
+.wk-orange {
+  --wk-text: #fff;
+  --wk-bg:
+    radial-gradient(90% 60% at 80% 0%, rgba(255, 214, 170, .55), transparent 60%),
+    radial-gradient(80% 60% at 10% 100%, rgba(160, 40, 0, .55), transparent 65%),
+    linear-gradient(155deg, #ff9a5c 0%, #ff5a1f 46%, #d8460f 100%);
+  --wk-rim: .55;
+  --wk-sheen: .75;
+  --wk-grain: .55;
+  --wk-chip: rgba(255, 255, 255, .2);
+  --wk-num: rgba(255, 255, 255, .78);
 }
-.wc-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 22px; }
-.wc-col.is-open .wc-head { inset: 0 auto auto 0; width: 64px; height: 100%; }
-.wc-title {
-  position: absolute;
-  top: 26px;
-  left: 50%;
-  translate: -50% 0;
-  writing-mode: vertical-rl;
-  font-family: var(--font-display), var(--font-body), Arial, sans-serif;
-  font-weight: 700;
-  font-size: 16px;
-  letter-spacing: -.01em;
-  white-space: nowrap;
-  transition: left .6s cubic-bezier(.2, .8, .2, 1), translate .6s cubic-bezier(.2, .8, .2, 1);
+.wk-dark {
+  --wk-text: #fff;
+  --wk-bg:
+    radial-gradient(80% 55% at 85% 100%, rgba(255, 106, 53, .42), transparent 65%),
+    radial-gradient(70% 50% at 0% 0%, rgba(255, 255, 255, .08), transparent 60%),
+    linear-gradient(160deg, #2c2724 0%, #171412 55%, #0d0b0a 100%);
+  --wk-rim: .22;
+  --wk-sheen: .35;
+  --wk-grain: .7;
+  --wk-chip: rgba(255, 255, 255, .1);
+  --wk-num: rgba(255, 255, 255, .6);
 }
-.wc-col.is-open .wc-title { left: 26px; translate: 0 0; }
-.wc-icon {
-  position: absolute;
-  left: 50%;
-  bottom: 22px;
-  translate: -50% 0;
-  width: 22px;
-  height: 22px;
-  color: var(--wc-soft);
-  transition: opacity .3s ease;
+.wk-pearl {
+  --wk-text: #171310;
+  --wk-bg:
+    radial-gradient(70% 45% at 85% 8%, rgba(255, 196, 150, .55), transparent 62%),
+    radial-gradient(60% 45% at 0% 100%, rgba(255, 170, 200, .28), transparent 65%),
+    linear-gradient(160deg, #ffffff 0%, #f7f3ee 55%, #ede6dd 100%);
+  --wk-rim: .95;
+  --wk-sheen: .9;
+  --wk-grain: .35;
+  --wk-chip: rgba(17, 17, 17, .06);
+  --wk-num: rgba(17, 17, 17, .5);
 }
-.wc-icon svg, .wc-link-icon svg { width: 100%; height: 100%; display: block; }
-.wc-col.is-open .wc-icon { opacity: 0; }
 
-/* Visuel 3D : apparaît quand la colonne s'ouvre, bouge un peu avec la souris */
-.wc-visual {
-  position: absolute;
-  z-index: 1;
-  top: 36px;
-  bottom: 140px;
-  right: 28px;
-  width: min(56%, 320px);
+/* Contenu de la carte */
+.wk-top { display: flex; align-items: center; justify-content: space-between; }
+.wk-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; letter-spacing: -.02em; }
+.wk-mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+.wk-orange .wk-mark { background: #fff; color: var(--accent); }
+.wk-chip {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--wk-chip);
+}
+.wk-chip svg { width: 17px; height: 17px; }
+.wk-visual {
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(calc(var(--px) * -12px), calc(var(--py) * -10px)) scale(.86);
-  transition: opacity .45s ease, transform .9s cubic-bezier(.2, .8, .2, 1);
+  padding: 8px 6px;
 }
-.wc-col.is-open .wc-visual {
-  opacity: 1;
-  transform: translate(calc(var(--px) * -12px), calc(var(--py) * -10px)) scale(1);
-  transition-delay: .2s, 0s;
-}
-.wc-img {
+.wk-img {
   display: block;
-  width: auto;
-  height: auto;
   max-width: 100%;
   max-height: 100%;
-  filter: drop-shadow(0 26px 30px rgba(120, 40, 10, .28));
-  animation: wc-float 6s ease-in-out infinite;
+  width: auto;
+  height: auto;
+  filter: drop-shadow(0 20px 22px rgba(40, 12, 0, .35));
 }
-.wc-img-shield { max-width: 74%; max-height: 86%; }
-.wc-pair { width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 4%; }
-.wc-pair .wc-img { max-width: 48%; max-height: 82%; }
-.wc-pair .wc-img:last-child { animation-delay: -3s; margin-bottom: 14%; }
-@keyframes wc-float { 50% { translate: 0 -8px; } }
+.wk-card.is-front .wk-img { animation: wk-float 6s ease-in-out infinite; }
+.wk-img-shield { max-width: 70%; }
+.wk-img-mascot { max-height: 108%; }
+.wk-pair { display: flex; align-items: flex-end; justify-content: center; gap: 4%; width: 100%; height: 100%; }
+.wk-pair .wk-img { max-width: 48%; max-height: 80%; }
+.wk-pair .wk-img:last-child { margin-bottom: 12%; }
+@keyframes wk-float { 50% { translate: 0 -7px; } }
+.wk-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.wk-name {
+  font-family: var(--font-display), var(--font-body), Arial, sans-serif;
+  font-weight: 800;
+  font-size: 25px;
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+.wk-num { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--wk-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* Texte et lien (colonne ouverte) */
-.wc-body {
+/* Flèches, de part et d'autre du paquet */
+.wk-arrow {
   position: absolute;
-  z-index: 1;
-  left: 26px;
-  bottom: 24px;
-  width: min(340px, calc(100% - 52px));
-  opacity: 0;
-  visibility: hidden;
-  translate: 0 10px;
-  transition: opacity .25s ease, translate .25s ease, visibility 0s .25s;
+  top: calc(30px + var(--card-h) / 2);
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  border: 1px solid var(--btn-edge);
+  background: var(--btn-bg);
+  color: var(--ink);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 18px -10px rgba(17, 17, 17, .35);
+  transition: transform .2s ease, background .2s ease;
 }
-.wc-col.is-open .wc-body {
-  opacity: 1;
-  visibility: visible;
-  translate: 0 0;
-  transition: opacity .45s ease .3s, translate .45s ease .3s, visibility 0s .3s;
-}
-.wc-body p {
-  margin: 0 0 14px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--wc-soft);
-}
-.wc-link {
+.wk-arrow svg { width: 18px; height: 18px; }
+.wk-arrow:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.wk-arrow:active { transform: scale(.94); }
+.wk-prev { left: max(4px, calc(50% - var(--card-w) / 2 - var(--step) * 1.75 - 56px)); }
+.wk-next { right: max(4px, calc(50% - var(--card-w) / 2 - var(--step) * 1.75 - 56px)); }
+@media (max-width: 1000px) { .wk { --step: 104px; } }
+
+/* Texte de la carte de face, lien et points */
+.wk-caption { max-width: 480px; margin: 6px auto 0; text-align: center; }
+.wk-caption p { margin: 0 0 14px; font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); min-height: 3.1em; }
+.wk-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--btn-edge);
+  background: var(--btn-bg);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 700;
-  color: var(--wc-ink);
   text-decoration: none;
+  box-shadow: 0 6px 16px -10px rgba(17, 17, 17, .3);
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
 }
-.wc-link-icon { width: 16px; height: 16px; color: var(--accent); }
-.wc-link:hover { color: var(--accent); }
+.wk-link svg { width: 16px; height: 16px; }
+.wk-link:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.wk-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+.wk-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+  transition: width .35s ease, background .35s ease;
+}
+.wk-dot.is-on { width: 24px; background: var(--accent); }
 
-/* ---------- Téléphone : colonnes empilées, on touche pour ouvrir ---------- */
+/* ---------- Téléphone : paquet plus petit, on glisse au doigt ---------- */
 @media (max-width: 720px) {
-  .wc { flex-direction: column; height: auto; gap: 10px; }
-  .wc-col { flex: none; height: 62px; border-radius: 18px; transition: height .6s cubic-bezier(.2, .8, .2, 1), background .4s ease; }
-  .wc-col.is-open { height: 360px; }
-  .wc-col.is-open .wc-head { inset: 0 0 auto 0; width: auto; height: 62px; }
-  .wc-title, .wc-col.is-open .wc-title { top: 50%; left: 20px; translate: 0 -50%; writing-mode: horizontal-tb; font-size: 16px; }
-  .wc-icon { left: auto; right: 20px; bottom: auto; top: 50%; translate: 0 -50%; }
-  .wc-col.is-open .wc-icon { opacity: 1; }
-  .wc-visual { top: 62px; bottom: 132px; right: 50%; width: min(62%, 230px); translate: 50% 0; }
-  .wc-body { left: 20px; bottom: 20px; width: calc(100% - 40px); }
-  .wc-col::after { display: none; }
+  .wk { --card-w: 236px; --card-h: 316px; --step: 62px; }
+  .wk-stage { height: calc(var(--card-h) + 70px); }
+  .wk-face { padding: 16px 16px 14px; border-radius: 20px; }
+  .wk-name { font-size: 21px; }
+  .wk-arrow { top: auto; bottom: -2px; translate: 0 0; width: 36px; height: 36px; }
+  .wk-prev { left: calc(50% - 118px); }
+  .wk-next { right: calc(50% - 118px); }
+  .wk-caption p { font-size: 15px; }
 }
 
-/* Moins d'animations demandées : pas de flottement, ouverture directe */
+/* Moins d'animations demandées : changement direct, pas d'inclinaison ni de flottement */
 @media (prefers-reduced-motion: reduce) {
-  .wc-col, .wc-title, .wc-visual, .wc-glow, .wc-body, .wc-col.is-open .wc-body { transition-duration: .01s; transition-delay: 0s; }
-  .wc-img { animation: none; }
+  .wk-card, .wk-face, .wk-sheen { transition-duration: .01s; }
+  .wk-card.is-front .wk-face { transform: none; }
+  .wk-card.is-front .wk-img { animation: none; }
 }
