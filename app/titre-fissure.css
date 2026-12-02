@@ -1,0 +1,71 @@
+/* Titre de l'accueil en lettres fissurées (« Vérifions si ce bien vous aime. »).
+   Police : Bungee (layout.tsx, --font-fissure), épaissie par un contour de la couleur du texte
+   pour réduire les contre-formes à des fentes.
+   Usure et cassure : masques CSS (public/textures, générés par scripts/fissure-textures.py) :
+   - fissure-grain.png : piqûres, éclats, rayures et zones usées, répétés sans raccord ;
+   - fissure-lignes.svg (téléphone) : une cassure par ligne du titre ;
+   - fissure-ligne-a.svg et -b.svg (ordinateur) : une cassure par morceau de texte.
+   Le masque ne touche que l'encre : les trous laissent voir le fond, clair ou sombre. */
+
+/* ---------- Téléphone : tout le titre est fissuré, « bien » compris ---------- */
+@media (max-width: 720px) {
+  .titre-fissure {
+    max-width: 880px;
+    font-family: var(--font-fissure), "Arial Black", Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(36px, 6.2vw, 80px);
+    line-height: .98;
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+    -webkit-text-stroke: .05em currentColor;
+    paint-order: stroke fill;
+    -webkit-mask-image: url("/textures/fissure-lignes.svg"), url("/textures/fissure-grain.png");
+    mask-image: url("/textures/fissure-lignes.svg"), url("/textures/fissure-grain.png");
+    /* Une bande de cassure par ligne : 3 lignes × hauteur de ligne (.98em). */
+    -webkit-mask-size: 100% 2.94em, 5em 5em;
+    mask-size: 100% 2.94em, 5em 5em;
+    -webkit-mask-repeat: repeat-y, repeat;
+    mask-repeat: repeat-y, repeat;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .titre-fissure .stroke {
+    color: inherit;
+    -webkit-text-stroke: .05em currentColor;
+    text-stroke: .05em currentColor;
+  }
+  .titre-fissure .accent { -webkit-text-stroke-color: var(--accent); }
+}
+
+/* ---------- Ordinateur : même place, même taille et mêmes lignes que l'ancien titre ----------
+   Le titre garde ses réglages d'origine (taille, interlignage, largeur, position) ; seuls les
+   morceaux autour de « bien » passent en lettres fissurées. Bungee est plus large qu'Inter :
+   elle est réduite (--fissure-k) pour que chaque ligne garde la largeur de l'ancienne.
+   « bien » reste exactement comme avant : Inter, minuscules, en contour, sans fissure. */
+@media (min-width: 721px) {
+  .titre-fissure .fissure {
+    --fissure-k: .72;
+    font-family: var(--font-fissure), "Arial Black", Impact, sans-serif;
+    font-weight: 400;
+    font-size: calc(var(--fissure-k) * 1em);
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+    -webkit-text-stroke: .05em currentColor;
+    paint-order: stroke fill;
+    -webkit-mask-size: 100% 100%, 5em 5em;
+    mask-size: 100% 100%, 5em 5em;
+    -webkit-mask-repeat: no-repeat, repeat;
+    mask-repeat: no-repeat, repeat;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .titre-fissure .fissure-a {
+    -webkit-mask-image: url("/textures/fissure-ligne-a.svg"), url("/textures/fissure-grain.png");
+    mask-image: url("/textures/fissure-ligne-a.svg"), url("/textures/fissure-grain.png");
+  }
+  .titre-fissure .fissure-b {
+    -webkit-mask-image: url("/textures/fissure-ligne-b.svg"), url("/textures/fissure-grain.png");
+    mask-image: url("/textures/fissure-ligne-b.svg"), url("/textures/fissure-grain.png");
+  }
+  .titre-fissure .accent { -webkit-text-stroke-color: var(--accent); }
+}

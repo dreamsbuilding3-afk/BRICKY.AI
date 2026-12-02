@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Inter, Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque, Bungee, Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import "./finitions.css";
 import "./nav-verre.css";
 import "./why.css";
 import "./gen-end.css";
 import "./titres-flou.css";
+import "./titre-fissure.css";
 import SplashScreen from "../components/SplashScreen";
 import { LocaleProvider } from "../components/LocaleProvider";
 import { SiteTools } from "../components/SiteTools";
@@ -52,6 +53,8 @@ const displayFont = Bricolage_Grotesque({ subsets: ["latin"], display: "swap", v
 const bodyFont = Inter({ subsets: ["latin"], display: "swap", variable: "--font-body" });
 // Serif italique pour quelques mots mis en valeur (légendes de l’accueil).
 const accentFont = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", display: "swap", variable: "--font-accent" });
+// Titre fissuré de l’accueil (app/titre-fissure.css) : blocs très gras, accents français compris.
+const fissureFont = Bungee({ subsets: ["latin", "latin-ext"], weight: "400", display: "swap", variable: "--font-fissure" });
 
 const THEME_BOOT_SCRIPT = `(function(){try{var t=localStorage.getItem('bricky_theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
@@ -62,7 +65,7 @@ const BLUR_BOOT_SCRIPT = `(function(){try{if(window.matchMedia('(prefers-reduced
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${displayFont.variable} ${bodyFont.variable} ${accentFont.variable}`}>
+    <html lang="fr" className={`${displayFont.variable} ${bodyFont.variable} ${accentFont.variable} ${fissureFont.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: BLUR_BOOT_SCRIPT }} />
