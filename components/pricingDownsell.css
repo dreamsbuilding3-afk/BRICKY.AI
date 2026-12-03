@@ -1,0 +1,172 @@
+/* Fenêtre d'offre de repli de la page Tarifs (components/PricingDownsell.tsx) */
+.pd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* la colonne suit l'écran, pas la longueur du texte */
+  place-items: center;
+  padding: 16px;
+  background: rgba(17, 13, 8, .48);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: pd-fade .3s ease both;
+}
+.pd-dialog {
+  --pd-surface: var(--surface, #fff);
+  --pd-muted: var(--text-muted, #666);
+  position: relative;
+  width: min(420px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  border-radius: 28px;
+  background: var(--pd-surface);
+  color: var(--ink);
+  box-shadow: 0 40px 80px -30px rgba(40, 14, 2, .6), 0 0 0 1px rgba(17, 17, 17, .06);
+  animation: pd-pop .5s cubic-bezier(.2, .8, .2, 1) both;
+}
+[data-theme="dark"] .pd-dialog { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .08); }
+@keyframes pd-fade { from { opacity: 0; } }
+@keyframes pd-pop { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+
+.pd-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .22);
+  color: #fff;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.pd-close svg { width: 18px; height: 18px; }
+.pd-close:hover { background: rgba(255, 255, 255, .34); }
+
+/* Bandeau orange : Bricky l'inspecteur et le prix */
+.pd-hero {
+  position: relative;
+  height: 172px;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 70% at 85% 0%, rgba(255, 214, 170, .55), transparent 60%),
+    radial-gradient(80% 70% at 0% 100%, rgba(150, 40, 0, .45), transparent 65%),
+    linear-gradient(155deg, #ff9a5c 0%, #ff5a1f 50%, #d8460f 100%);
+}
+.pd-glow {
+  position: absolute;
+  left: 18%;
+  bottom: -40px;
+  width: 220px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 240, 220, .55), transparent);
+  filter: blur(6px);
+}
+.pd-mascot {
+  position: absolute;
+  left: 22px;
+  bottom: -14px;
+  width: 150px;
+  height: auto;
+  filter: drop-shadow(0 18px 18px rgba(60, 18, 0, .35));
+  animation: pd-peek .7s cubic-bezier(.2, .8, .2, 1) .15s both;
+}
+@keyframes pd-peek { from { transform: translateY(40px); opacity: 0; } }
+.pd-price {
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  justify-items: end;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(80, 20, 0, .25);
+}
+.pd-price b {
+  font-family: var(--font-display), var(--font-body), Arial, sans-serif;
+  font-size: 58px;
+  font-weight: 800;
+  line-height: .9;
+  letter-spacing: -.05em;
+}
+.pd-price small { margin-top: 6px; font-size: 13px; font-weight: 600; opacity: .9; }
+
+/* Texte, avantages, boutons */
+.pd-body { padding: 22px 24px 20px; }
+.pd-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pd-title {
+  margin: 8px 0 8px;
+  font-family: var(--font-display), var(--font-body), Arial, sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+.pd-text { margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: var(--pd-muted); }
+.pd-list { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.pd-list li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 600; }
+.pd-list svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+.pd-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 12px 24px -12px rgba(199, 63, 16, .7);
+  transition: background .15s ease, transform .15s ease;
+}
+.pd-cta:hover { background: var(--accent-dark, #c73f10); }
+.pd-cta:active { transform: scale(.98); }
+.pd-cta:focus-visible, .pd-dismiss:focus-visible, .pd-close:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 3px; }
+.pd-dismiss {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: var(--pd-muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pd-dismiss:hover { color: var(--ink); text-decoration: underline; }
+
+@media (max-width: 420px) {
+  .pd-backdrop { align-items: end; padding: 0; }
+  .pd-dialog { width: 100%; border-radius: 26px 26px 0 0; padding-bottom: env(safe-area-inset-bottom); animation-name: pd-sheet; }
+  .pd-hero { height: 150px; }
+  .pd-mascot { width: 128px; }
+  .pd-price b { font-size: 50px; }
+  @keyframes pd-sheet { from { transform: translateY(100%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-backdrop, .pd-dialog, .pd-mascot { animation: none; }
+}
