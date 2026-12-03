@@ -38,6 +38,24 @@ Cette migration s'applique **après** les deux précédentes. Désormais, l'anal
 - **Vérification atomique** : la RPC `consume_rental_analysis()` vérifie le quota et enregistre l'analyse en une seule transaction. Deux clics simultanés ne dépassent pas le quota.
 - **Ordre de déploiement** : si le code part avant cette migration, l'analyse location continue de fonctionner sans quota, comme avant.
 
+## 20261203100000_mesure_conversions
+
+Mesure **anonyme** du parcours d'achat : page Tarifs vue, clic sur un forfait ou sur le pack, offre de repli montrée / refusée, page de paiement ouverte, verrou de l'analyse gratuite montré / cliqué.
+
+- **Anonyme** : ni compte, ni e-mail, ni adresse IP ; un identifiant de visite tiré au hasard, gardé le temps de l'onglet (pas de cookie). Rien n'est envoyé si le navigateur demande « Do Not Track » ou « Global Privacy Control ».
+- **Table** `marketing_events`, écrite uniquement par la fonction `track_marketing_event` (événements connus seulement, textes tronqués, 120 événements par visite et par heure au plus). Illisible avec la clé publique.
+- **Code** : `lib/track.ts` (`track("plan_click", { plan: "pro" })`). Avant la migration, les envois échouent sans rien gêner.
+- **Lire les chiffres** (SQL Editor) :
+  ```sql
+  -- les 7 derniers jours
+  select * from marketing_funnel_daily where jour >= current_date - 7 order by jour desc, event, detail;
+
+  -- entonnoir des 30 derniers jours, en visites
+  select event, detail, sum(visites) as visites
+  from marketing_funnel_daily where jour >= current_date - 30
+  group by 1, 2 order by visites desc;
+  ```
+
 ### Tester sans toucher à la production
 
 ```bash
@@ -47,8 +65,8 @@ supabase/tests/local/run.sh
 Ce script fait cinq choses :
 
 1. Il monte une base Postgres locale jetable, qui reproduit les objets de production concernés (`tests/local/00_baseline_prod.sql`).
-2. Il applique les trois migrations, puis lance 28 vérifications sur la grille (`tests/local/10_tests.sql`).
-3. Il lance 17 vérifications sur les équipes Agence (`tests/local/20_tests_equipe.sql`), puis 13 sur le quota location (`tests/local/30_tests_location.sql`).
+2. Il applique les migrations, puis lance 28 vérifications sur la grille (`tests/local/10_tests.sql`).
+3. Il lance 17 vérifications sur les équipes Agence (`tests/local/20_tests_equipe.sql`), 13 sur le quota location (`tests/local/30_tests_location.sql`), puis 11 sur la mesure des conversions (`tests/local/40_tests_mesure.sql`).
 4. Il rejoue les trois migrations pour vérifier qu'elles s'appliquent deux fois sans effet de bord, puis relance les vérifications.
 5. Il teste les trois retours arrière (`rollback/…_down.sql`).
 
