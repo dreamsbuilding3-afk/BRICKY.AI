@@ -5,6 +5,7 @@ import Link from "next/link";
 import { supabase } from "../../lib/supabase/client";
 import { useLocale } from "../../components/LocaleProvider";
 import PricingHero from "../../components/PricingHero";
+import { PricingDownsell } from "../../components/PricingDownsell";
 import type { Locale } from "../../lib/i18n/translations";
 import "./pricing.css";
 
@@ -386,6 +387,9 @@ export default function PricingPage() {
           <a href="/legal/confidentialite">{t("footer.confidentialite")}</a>
         </span>
       </footer>
+
+      {/* Offre de repli (Pack 3 analyses) si l'on quitte la page sans choisir de forfait ; jamais pour un abonné payant. */}
+      <PricingDownsell enabled={!loading && !(current && current.monthly > 0)} />
     </main>
   );
 }
