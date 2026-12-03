@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { supabase } from "../../lib/supabase/client";
+import { track } from "../../lib/track";
 
 type Plan = { plan_code: string; name: string; price_monthly_cents: number; price_yearly_cents: number | null; monthly_analysis_quota: number | null; lifetime_analysis_quota: number | null };
 type Billing = "monthly" | "yearly";
@@ -29,6 +30,17 @@ function Checkout() {
   const [focus, setFocus] = useState<string | null>(null);
   const [notFound, setNotFound] = useState(false);
   const tiltRef = useRef<HTMLDivElement>(null);
+
+  // Mesure : page de paiement ouverte (forfait, période, origine : downsell, paywall…), une fois par forfait.
+  const trackedView = useRef<string | null>(null);
+  useEffect(() => {
+    const periode = params.get("periode");
+    const source = params.get("source") ?? "direct";
+    const key = `${code}|${periode}|${source}`;
+    if (trackedView.current === key) return;
+    trackedView.current = key;
+    track("checkout_view", { plan: code, billing: code === "pack" ? undefined : periode === "mensuel" ? "monthly" : "yearly", source });
+  }, [code, params]);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setEmail(data.session?.user.email ?? null));

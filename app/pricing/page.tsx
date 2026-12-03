@@ -6,6 +6,7 @@ import { supabase } from "../../lib/supabase/client";
 import { useLocale } from "../../components/LocaleProvider";
 import PricingHero from "../../components/PricingHero";
 import { PricingDownsell } from "../../components/PricingDownsell";
+import { track } from "../../lib/track";
 import type { Locale } from "../../lib/i18n/translations";
 import "./pricing.css";
 
@@ -161,6 +162,8 @@ export default function PricingPage() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
 
+  useEffect(() => { track("pricing_view"); }, []);
+
   useEffect(() => {
     (async () => {
       const { data: planRows, error } = await supabase.from("subscription_plans").select("*").order("sort_order", { ascending: true });
@@ -277,7 +280,7 @@ export default function PricingPage() {
                     </div>
                   ) : null}
 
-                  <Link className={"tl-cta" + (featured ? " tl-cta-primary" : "")} href={checkoutHref(plan, billing)}>
+                  <Link className={"tl-cta" + (featured ? " tl-cta-primary" : "")} href={checkoutHref(plan, billing)} onClick={() => track("plan_click", { plan: plan.plan_code, billing, from: "card" })}>
                     {plan.plan_code === "agence" ? t("pricing.cta.contact") : t("pricing.cta.choose", { plan: plan.name })}
                     <CtaArrow />
                   </Link>
@@ -305,7 +308,7 @@ export default function PricingPage() {
             <div className="pricing-pack-offer">
               <div className="pricing-pack-price">{t("pricing.pack.price")}</div>
               <div className="pricing-pack-unit">{t("pricing.pack.unit")}</div>
-              <Link className="primary-button pricing-pack-cta" href="/checkout?plan=pack">{t("pricing.pack.cta")}</Link>
+              <Link className="primary-button pricing-pack-cta" href="/checkout?plan=pack" onClick={() => track("pack_click", { from: "pricing" })}>{t("pricing.pack.cta")}</Link>
               <span className="pricing-pack-note">{t("pricing.pack.note")}</span>
             </div>
           </section>
@@ -347,7 +350,7 @@ export default function PricingPage() {
                     <td></td>
                     {plans.map((plan) => (
                       <td key={plan.plan_code} className={plan.plan_code === "pro" ? "tl-col-pro" : ""}>
-                        <Link className={"tl-cta tl-cta-sm" + (plan.plan_code === "pro" ? " tl-cta-primary" : "")} href={checkoutHref(plan, billing)}>
+                        <Link className={"tl-cta tl-cta-sm" + (plan.plan_code === "pro" ? " tl-cta-primary" : "")} href={checkoutHref(plan, billing)} onClick={() => track("plan_click", { plan: plan.plan_code, billing, from: "table" })}>
                           {plan.plan_code === "agence" ? t("pricing.cta.ctaShortContact") : t("pricing.cta.ctaShortChoose")}
                         </Link>
                       </td>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase/client";
+import { track } from "../lib/track";
 import "./paywall.css";
 
 // Paywall « dès le départ » (méthode LPS Studio) :
@@ -47,6 +48,13 @@ export function Paywall() {
   const [billing, setBilling] = useState<"annuel" | "mensuel">("annuel");
   const [step, setStep] = useState<"offer" | "last" | "closed">("offer");
 
+  // Mesure : offre Pro montrée, puis « Juste ce bien ? » (pack) si on la ferme.
+  useEffect(() => {
+    if (step === "offer") track("paywall_shown");
+    if (step === "last") track("paywall_last_shown");
+    if (step === "closed") track("paywall_dismissed");
+  }, [step]);
+
   // Prix lus dans la base, pour rester alignés sur la page Tarifs.
   useEffect(() => {
     supabase
@@ -83,7 +91,7 @@ export function Paywall() {
         <h3 id="pw-last-title" className="pw-title">Juste ce bien ?</h3>
         <p className="pw-text">Le pack 3 analyses débloque celle-ci et deux autres biens, sans abonnement.</p>
         <div className="pw-pack"><b>12 €</b><span>une seule fois · 3 analyses complètes</span></div>
-        <a className="pw-cta" href="/checkout?plan=pack">Débloquer avec le pack</a>
+        <a className="pw-cta" href="/checkout?plan=pack&source=paywall" onClick={() => track("pack_click", { from: "paywall" })}>Débloquer avec le pack</a>
         <button type="button" className="pw-skip" onClick={() => setStep("closed")}>Non merci</button>
       </div>
     );
@@ -117,7 +125,7 @@ export function Paywall() {
           <span className="pw-offer-note">Sans engagement</span>
         </button>
       </div>
-      <a className="pw-cta" href={href}>Débloquer mon analyse</a>
+      <a className="pw-cta" href={`${href}&source=paywall`} onClick={() => track("paywall_pro_click", { billing })}>Débloquer mon analyse</a>
       <p className="pw-fine">{pro.quota ? `${pro.quota} analyses par mois` : "Analyses illimitées"} · résiliable à tout moment</p>
     </div>
   );
