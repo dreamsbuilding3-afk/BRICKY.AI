@@ -1,0 +1,44 @@
+/* =====================================================================
+   Téléphone : fluidité au défilement
+   Le flou d'arrière-plan (backdrop-filter) oblige le téléphone à recalculer
+   le flou de ce qui passe derrière à chaque image du défilement : c'est la
+   première cause de saccades sur mobile. Ici, les grandes surfaces « verre »
+   gardent leur couleur mais perdent le flou en direct ; on les rend un peu
+   plus opaques pour que le texte reste aussi lisible.
+   Chargé en dernier (app/layout.tsx) pour passer devant les autres feuilles.
+   ===================================================================== */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  /* Barre de menu en verre (accueil, appli) */
+  .nav.nav-glass,
+  .nav.nav-glass.nav-floating-scrolled {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    --glass-bg: rgba(255, 255, 255, .9);
+    --glass-bg-open: rgba(255, 255, 255, .96);
+    --glass-bg-deep: #fff;
+  }
+  [data-theme="dark"] .nav.nav-glass,
+  [data-theme="dark"] .nav.nav-glass.nav-floating-scrolled {
+    --glass-bg: rgba(29, 28, 22, .9);
+    --glass-bg-open: rgba(29, 28, 22, .96);
+    --glass-bg-deep: #15140f;
+  }
+  /* Barre simple (Tarifs, Blog, Démo…) */
+  .nav:not(.nav-glass) { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255, 255, 255, .95); }
+  [data-theme="dark"] .nav:not(.nav-glass) { background: rgba(21, 20, 15, .95); }
+
+  /* Cartes « verre » de l'accueil : la règle d'allègement de finitions.css était
+     écrasée par une règle plus précise, le flou restait actif. */
+  .highlight-band:not(.trust-band) .highlight-item,
+  .trust-card.trust-card,
+  .ws-pill,
+  .ct-caption {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Petit fantôme qui flotte derrière la page : le halo en mode sombre était un filtre
+     recalculé à chaque image de son animation. On garde le fantôme, sans le halo. */
+  [data-theme="dark"] .bricky-ghost { filter: none; }
+  .bricky-ghost { contain: strict; }
+}

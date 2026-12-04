@@ -194,6 +194,27 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
   .nav-tools .lang-toggle { padding: 0 10px; gap: 5px; }
   .nav-tools .lang-toggle-chevron { display: none; }
   .nav:not(.nav-has-burger) > .nav-links { gap: 12px; }
+  /* Barres simples (Tarifs, Blog, Démo…) : tout doit tenir sur la largeur du téléphone,
+     sinon la page devient plus large que l'écran et tout paraît zoomé / coupé à droite.
+     On garde : Bricky · bouton « Analyser » · langue · thème. Les liens secondaires
+     (Tarifs, Se connecter) restent accessibles depuis le reste de la page. */
+  .nav:not(.nav-has-burger) { padding: 0 14px; gap: 10px; }
+  .nav:not(.nav-has-burger) > .brand { flex-shrink: 0; }
+  .nav:not(.nav-has-burger) > .nav-links { min-width: 0; }
+  .nav:not(.nav-has-burger) .navlink { display: none; }
+  .nav:not(.nav-has-burger) .nav-cta { min-width: 0; height: 38px; padding: 0 14px; font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+  .nav:not(.nav-has-burger) > .nav-tools { margin-left: 8px; }
+}
+@media (max-width: 440px) {
+  /* Le logo seul suffit : on garde la place pour le bouton principal. */
+  .nav:not(.nav-has-burger) > .brand > span:not(.mark) { display: none; }
+}
+@media (max-width: 360px) {
+  .nav:not(.nav-has-burger) { padding: 0 10px; gap: 8px; }
+  .nav:not(.nav-has-burger) .nav-cta { padding: 0 11px; font-size: 12.5px; }
+  .nav:not(.nav-has-burger) > .nav-tools { margin-left: 4px; gap: 4px; }
+  .nav:not(.nav-has-burger) .lang-toggle-globe { display: none; }
+  .nav:not(.nav-has-burger) .nav-tools .lang-toggle { padding: 0 8px; }
 }
 
 /* ===== Rappel d'inscription : une seule ligne fine et discrète sur téléphone =====
