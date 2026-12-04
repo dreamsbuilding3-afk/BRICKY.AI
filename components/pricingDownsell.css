@@ -159,13 +159,34 @@
 }
 .pd-dismiss:hover { color: var(--ink); text-decoration: underline; }
 
-@media (max-width: 420px) {
-  .pd-backdrop { align-items: end; padding: 0; }
-  .pd-dialog { width: 100%; border-radius: 26px 26px 0 0; padding-bottom: env(safe-area-inset-bottom); animation-name: pd-sheet; }
-  .pd-hero { height: 150px; }
-  .pd-mascot { width: 128px; }
-  .pd-price b { font-size: 50px; }
+/* Téléphone : feuille compacte collée en bas, qui laisse voir la page au-dessus. */
+@media (max-width: 520px) {
+  .pd-backdrop { align-items: end; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(17, 13, 8, .55); }
+  .pd-dialog { width: 100%; max-height: calc(100dvh - 48px); border-radius: 24px 24px 0 0; padding-bottom: env(safe-area-inset-bottom); animation-name: pd-sheet; animation-duration: .35s; }
+  .pd-close { top: 10px; right: 10px; width: 32px; height: 32px; -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, .18); }
+  .pd-close svg { width: 16px; height: 16px; }
+  .pd-hero { height: 112px; }
+  .pd-glow { display: none; }
+  .pd-mascot { left: 14px; bottom: -10px; width: 96px; filter: none; }
+  .pd-price { right: 58px; } /* laisse la place à la croix */
+  .pd-price b { font-size: 42px; }
+  .pd-price small { margin-top: 4px; font-size: 12px; }
+  .pd-body { padding: 16px 20px 10px; }
+  .pd-eyebrow { font-size: 11px; }
+  .pd-title { margin: 4px 0 6px; font-size: 22px; }
+  .pd-text { margin-bottom: 12px; font-size: 14px; line-height: 1.45; }
+  .pd-list { margin-bottom: 16px; gap: 6px; }
+  .pd-list li { font-size: 13.5px; }
+  .pd-list svg { width: 20px; height: 20px; }
+  .pd-cta { height: 48px; font-size: 15px; }
+  .pd-dismiss { margin-top: 2px; padding: 10px; }
   @keyframes pd-sheet { from { transform: translateY(100%); } }
+}
+@media (max-width: 520px) and (max-height: 640px) {
+  .pd-hero { height: 88px; }
+  .pd-mascot { width: 76px; }
+  .pd-price b { font-size: 36px; }
+  .pd-text { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pd-backdrop, .pd-dialog, .pd-mascot { animation: none; }

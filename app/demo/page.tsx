@@ -11,7 +11,7 @@ export default function DemoPage() {
     <main className="page">
       <nav className="nav">
         <Link href="/" className="brand" style={{ textDecoration: "none", color: "inherit" }}>
-          <span className="mark">B</span>Bricky
+          <span className="mark">B</span><span>Bricky</span>
         </Link>
         <div className="nav-links">
           <Link className="navlink" href="/pricing">Tarifs</Link>

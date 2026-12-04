@@ -7,6 +7,7 @@ import "./why.css";
 import "./gen-end.css";
 import "./titres-flou.css";
 import "./titre-fissure.css";
+import "./mobile-fluide.css";
 import SplashScreen from "../components/SplashScreen";
 import { LocaleProvider } from "../components/LocaleProvider";
 import { SiteTools } from "../components/SiteTools";
