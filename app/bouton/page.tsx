@@ -4,13 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { supabase } from "../../lib/supabase/client";
 import { AppNav } from "../../components/AppNav";
 import { buildBookmarklet } from "../../lib/brickyImport";
+import { SwapLabel, useFlash } from "../../components/SwapLabel";
 import "./extension.css";
 
 // Page d'installation du bouton « Envoyer à Bricky » (favori / bookmarklet).
 export default function BoutonPage() {
   const linkRef = useRef<HTMLAnchorElement>(null);
   const [code, setCode] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [copied, flashCopied] = useFlash();
   const [userEmail, setUserEmail] = useState<string | null>(null);
 
   useEffect(() => {
@@ -24,10 +25,9 @@ export default function BoutonPage() {
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      flashCopied();
     } catch {
-      setCopied(false);
+      /* copie refusée par le navigateur */
     }
   }
 
@@ -100,7 +100,7 @@ export default function BoutonPage() {
 
           <h2>Sur téléphone, ou si le glisser-déposer ne marche pas</h2>
           <ol>
-            <li>Copie le code du bouton : <button type="button" className="secondary-button" onClick={copyCode} disabled={!code}>{copied ? "Copié ✓" : "Copier le code"}</button></li>
+            <li>Copie le code du bouton : <button type="button" className="secondary-button" onClick={copyCode} disabled={!code}><SwapLabel on={copied} idle="Copier le code" done="Copié ✓" /></button></li>
             <li>Ajoute n'importe quelle page en favori, puis modifie ce favori : nom « Envoyer à Bricky », et colle le code à la place de l'adresse (URL).</li>
             <li>Sur une annonce, tape « Envoyer à Bricky » dans la barre d'adresse et choisis le favori dans la liste.</li>
           </ol>
