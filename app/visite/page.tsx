@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "../../lib/supabase/client";
 import { LockedPage, usePlan } from "../../components/FeatureLock";
 import { EMPTY_VISIT, visitQuestions, visitReportText, visitSections, type VisitData, type VisitStatus } from "../../lib/visit";
+import { SwapLabel, useFlash } from "../../components/SwapLabel";
 import "./visite.css";
 
 type Property = { id: string; title: string | null; city: string | null; address: string | null; property_type: string | null; dpe_class: string | null; price: number | null };
@@ -48,7 +49,7 @@ function Visite() {
   const [photoUrls, setPhotoUrls] = useState<Record<string, string>>({});
   const [uploading, setUploading] = useState<string | null>(null);
   const [photoError, setPhotoError] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [copied, flashCopied] = useFlash();
   const [error, setError] = useState("");
   const saveTimer = useRef<number | undefined>(undefined);
   const plan = usePlan();
@@ -143,7 +144,7 @@ function Visite() {
   const title = property?.title || [property?.address, property?.city].filter(Boolean).join(", ") || "Bien";
 
   async function copyReport() {
-    try { await navigator.clipboard.writeText(visitReportText(title, sections, questions, data)); setCopied(true); } catch { setCopied(false); }
+    try { await navigator.clipboard.writeText(visitReportText(title, sections, questions, data)); flashCopied(); } catch { /* copie refusée par le navigateur */ }
   }
 
   // Mode visite réservé aux plans qui l'incluent ; la base (RLS) refuse aussi l'enregistrement.
@@ -239,7 +240,7 @@ function Visite() {
           <span className="vs-works-input"><input inputMode="numeric" value={data.works_estimate ? data.works_estimate.toLocaleString("fr-FR") : ""} onChange={(e) => { const n = Number(e.target.value.replace(/\s/g, "")); persist({ ...data, works_estimate: Number.isFinite(n) && n > 0 ? n : null }); }} placeholder="0" /><i>€</i></span>
         </label>
         <div className="vs-actions">
-          <button type="button" className="vs-copy" onClick={copyReport}>{copied ? "Compte rendu copié ✓" : "Copier le compte rendu"}</button>
+          <button type="button" className="vs-copy" onClick={copyReport}><SwapLabel on={copied} idle="Copier le compte rendu" done="Compte rendu copié ✓" /></button>
           <a className="vs-to-analysis" href={`/analyze?property_id=${propertyId}${data.works_estimate ? `&travaux=${data.works_estimate}` : ""}`}>Revenir à l'analyse</a>
         </div>
         {data.works_estimate ? <p className="vs-tip">Ajoute ces {data.works_estimate.toLocaleString("fr-FR")} € au budget travaux de l'analyse : le prix à proposer sera recalculé.</p> : null}

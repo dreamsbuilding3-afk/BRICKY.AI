@@ -39,6 +39,7 @@ export default function AlertsPage() {
   const [matches, setMatches] = useState<AlertMatch[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [actionError, setActionError] = useState("");
   const [creating, setCreating] = useState(false);
   const [form, setForm] = useState({ label: "", city: "", max_price: "", min_surface_m2: "", min_yield_pct: "" });
 
@@ -103,14 +104,27 @@ export default function AlertsPage() {
     }
   }
 
+  // Le changement s'affiche tout de suite ; s'il n'est pas enregistré, on revient en arrière et on le dit.
   async function toggleActive(alert: AlertCriteria) {
-    setAlerts((current) => current.map((a) => (a.id === alert.id ? { ...a, active: !a.active } : a)));
-    await supabase.from("alert_criteria").update({ active: !alert.active }).eq("id", alert.id);
+    setActionError("");
+    const setActive = (active: boolean) => setAlerts((current) => current.map((a) => (a.id === alert.id ? { ...a, active } : a)));
+    setActive(!alert.active);
+    const { error: err } = await supabase.from("alert_criteria").update({ active: !alert.active }).eq("id", alert.id);
+    if (err) {
+      setActive(alert.active);
+      setActionError(alert.active ? "L'alerte n'a pas pu être mise en pause. Réessaie dans un instant." : "L'alerte n'a pas pu être activée. Réessaie dans un instant.");
+    }
   }
 
   async function removeAlert(id: string) {
+    setActionError("");
+    const before = alerts;
     setAlerts((current) => current.filter((a) => a.id !== id));
-    await supabase.from("alert_criteria").delete().eq("id", id);
+    const { error: err } = await supabase.from("alert_criteria").delete().eq("id", id);
+    if (err) {
+      setAlerts(before);
+      setActionError("L'alerte n'a pas pu être supprimée. Réessaie dans un instant.");
+    }
   }
 
   const update = (key: keyof typeof form, value: string) => setForm((current) => ({ ...current, [key]: value }));
@@ -151,6 +165,7 @@ export default function AlertsPage() {
             {!loading && alerts.length > 0 && (
               <div className="dashboard-section">
                 <h3>Vos alertes ({alerts.length})</h3>
+                {actionError && <div className="error-box" role="alert">{actionError}</div>}
                 <div className="checklist-list">
                   {alerts.map((alert) => (
                     <div className="checklist-item" key={alert.id} style={{ cursor: "default" }}>

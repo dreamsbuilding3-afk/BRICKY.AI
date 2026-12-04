@@ -1,0 +1,24 @@
+/* components/SwapLabel.tsx : les deux textes se superposent, la case prend la taille du plus long. */
+.swap-label {
+  display: inline-grid;
+  justify-items: center;
+  align-items: center;
+}
+.swap-label > span {
+  grid-area: 1 / 1;
+  transition: opacity 0.22s ease, filter 0.22s ease, translate 0.22s ease;
+}
+.swap-label .swap-done,
+.swap-label[data-on] .swap-idle {
+  opacity: 0;
+  filter: blur(4px);
+  translate: 0 3px;
+}
+.swap-label[data-on] .swap-done {
+  opacity: 1;
+  filter: none;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .swap-label > span { transition: opacity 0.12s linear; filter: none !important; translate: none !important; }
+}

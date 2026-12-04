@@ -6,6 +6,7 @@ import { supabase } from "../../lib/supabase/client";
 import { AppNav } from "../../components/AppNav";
 import { SpaceTabs } from "../../components/SpaceTabs";
 import { EMPTY_PROJECT, GOALS, PROJECT_TYPES, readProject, type SearchProject } from "../../lib/searchProject";
+import { SwapLabel } from "../../components/SwapLabel";
 import "./projet.css";
 
 export default function ProjetPage() {
@@ -128,7 +129,7 @@ function Projet() {
 
           {error && <div className="error-box">{error}</div>}
           <div className="pj-actions">
-            <button className="pj-save" disabled={saving}>{saving ? "Enregistrement…" : saved ? "Projet enregistré ✓" : "Enregistrer mon projet"}</button>
+            <button className="pj-save" disabled={saving}><SwapLabel on={saved && !saving} idle={saving ? "Enregistrement…" : "Enregistrer mon projet"} done="Projet enregistré ✓" /></button>
             {fromOnboarding && <a className="pj-skip" href="/properties">Passer pour l'instant</a>}
           </div>
         </form>

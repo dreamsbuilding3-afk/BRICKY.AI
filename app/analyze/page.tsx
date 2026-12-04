@@ -9,6 +9,7 @@ import { ModeChooser } from "./ModeChooser";
 import { RentalAnalyzer } from "./RentalAnalyzer";
 import { PROPERTY_TYPE_LABELS } from "../../lib/data/propertyTypeClassifier";
 import { clearPendingImport, takePendingImportFromLocation, type PendingImport } from "../../lib/brickyImport";
+import { SwapLabel, useFlash } from "../../components/SwapLabel";
 import { DOC_LABELS, agencyRequestText, mergeDossier, missingDocuments, type DocKind, type DossierPiece } from "../../lib/dossier";
 import { mergeCopro, type CoproFindings } from "../../lib/copro";
 import type { OfferInput, OfferResult } from "../../lib/negotiation";
@@ -163,14 +164,14 @@ const fmtEur = (n: number) => `${Math.round(n).toLocaleString("fr-FR")} €`;
 
 // « Prix à proposer » : offre d'ouverture, prix visé, plafond et arguments chiffrés.
 function OfferCard({ offer, price }: { offer: OfferResult; price: number }) {
-  const [copied, setCopied] = useState(false);
+  const [copied, flashCopied] = useFlash();
   const pos = (v: number) => `${Math.max(2, Math.min(98, ((v - offer.opening * 0.97) / (price - offer.opening * 0.97 || 1)) * 100))}%`;
   async function copyArgs() {
     const lines = [
       `Offre : ${fmtEur(offer.opening)} (prix demandé ${fmtEur(price)})`,
       ...offer.arguments.map((a) => `- ${a.label} : ${a.detail}`),
     ];
-    try { await navigator.clipboard.writeText(lines.join("\n")); setCopied(true); } catch { setCopied(false); }
+    try { await navigator.clipboard.writeText(lines.join("\n")); flashCopied(); } catch { /* copie refusée par le navigateur */ }
   }
   return (
     <div className="dashboard-section offer-card">
@@ -193,7 +194,7 @@ function OfferCard({ offer, price }: { offer: OfferResult; price: number }) {
         </ul>
       ) : <p className="empty-note">Pas d'argument chiffré particulier : la négociation d'usage tourne autour de 3 %. Les visites et le temps de mise en vente peuvent t'en donner d'autres.</p>}
       <div className="offer-foot">
-        <button type="button" className="dossier-copy" onClick={copyArgs}>{copied ? "Arguments copiés ✓" : "Copier mes arguments"}</button>
+        <button type="button" className="dossier-copy" onClick={copyArgs}><SwapLabel on={copied} idle="Copier mes arguments" done="Arguments copiés ✓" /></button>
         <small>Bricky ne connaît ni l'urgence du vendeur ni la concurrence sur le bien : ajuste selon la visite.</small>
       </div>
     </div>
@@ -241,7 +242,7 @@ const [extractingFile, setExtractingFile] = useState(false);
 const [error, setError] = useState("");
 const [extractNote, setExtractNote] = useState("");
 const [dossier, setDossier] = useState<{ pieces: { name: string; kind: DocKind; fields: number }[]; failed: string[]; missing: DocKind[]; copro: CoproFindings | null } | null>(null);
-const [requestCopied, setRequestCopied] = useState(false);
+const [requestCopied, flashRequestCopied, clearRequestCopied] = useFlash();
 const [lockedFeature, setLockedFeature] = useState<PlanFeature | null>(null);
 const [quotaUpgradeUrl, setQuotaUpgradeUrl] = useState<string | null>(null);
 const plan = usePlan();
@@ -490,7 +491,7 @@ finally { setExtracting(false); }
 // Dossier complet : chaque PDF est lu séparément, les captures par lots de 5,
 // puis tout est fusionné en une seule fiche (la pièce la plus fiable l'emporte).
 async function extractFromFile(files: File[]) {
-setExtractingFile(true); setError(""); setExtractNote(""); setRequestCopied(false);
+setExtractingFile(true); setError(""); setExtractNote(""); clearRequestCopied();
 try {
 const { data: sessionData } = await supabase.auth.getSession();
 const token = sessionData.session?.access_token;
@@ -540,8 +541,8 @@ async function copyAgencyRequest() {
 if (!dossier) return;
 try {
   await navigator.clipboard.writeText(agencyRequestText(dossier.missing, payload.title));
-  setRequestCopied(true);
-} catch { setRequestCopied(false); }
+  flashRequestCopied();
+} catch { /* copie refusée par le navigateur */ }
 }
 
 async function handleSubmit(event: FormEvent) {
@@ -593,7 +594,7 @@ return <main className="page">
       {dossier.missing.length ? (
         <>
           <ul>{dossier.missing.map((k) => <li key={k} className="dossier-todo"><b>{DOC_LABELS[k]}</b></li>)}</ul>
-          <button type="button" className="dossier-copy" onClick={copyAgencyRequest}>{requestCopied ? "E-mail copié ✓" : "Copier l'e-mail pour l'agence"}</button>
+          <button type="button" className="dossier-copy" onClick={copyAgencyRequest}><SwapLabel on={requestCopied} idle="Copier l'e-mail pour l'agence" done="E-mail copié ✓" /></button>
         </>
       ) : <p className="dossier-done">Dossier complet, rien à réclamer.</p>}
     </div>
@@ -673,6 +674,7 @@ const access = useFullAccess();
 const locked = PAYWALL_ON && !access.paid;
 const plan = usePlan();
 const [shareStatus, setShareStatus] = useState<{ loading: boolean; url: string | null; error: string | null }>({ loading: false, url: null, error: null });
+const [shareCopied, flashShareCopied] = useFlash();
 async function handleShare() {
 if (!result?.analysis_id) return;
 setShareStatus({ loading: true, url: null, error: null });
@@ -796,7 +798,7 @@ return <section className="result-panel decision-dashboard"><div className="resu
 {dossierError ? <p className="share-error" style={{ marginTop: 4 }}>{dossierError}</p> : null}
 <div className="decision-hero"><div><span className="decision-label">Verdict</span><strong>{label}</strong></div><div className="score-block"><span>Score</span><b>{score ?? "—"}<small>/100</small></b></div><div className="score-block"><span>Confiance</span><b>{confidence ?? "—"}<small>%</small></b>{confidenceLabel ? <em className="confidence-tag">{confidenceLabel}</em> : null}</div></div>{missingCount > 0 ? <p className="confidence-note">Score basé sur {missingCount} donnée{missingCount > 1 ? "s" : ""} manquante{missingCount > 1 ? "s" : ""} — plus vous complétez le bien, plus l'estimation est fiable.</p> : null}
 <div className={"pw-zone" + (locked ? " is-locked" : "")}><div className="pw-content" aria-hidden={locked || undefined} inert={locked}>
-<div className="share-row">{!plan.loading && !canShare ? <LockedButton feature="can_share_link" className="share-button">Partager cette analyse</LockedButton> : <button type="button" className="share-button" onClick={handleShare} disabled={shareStatus.loading}>{shareStatus.loading ? "Génération du lien…" : shareStatus.url ? "Lien actif" : "Partager cette analyse"}</button>}{shareStatus.url ? <div className="share-link"><input type="text" readOnly value={shareStatus.url} onFocus={(e) => e.target.select()} /><button type="button" onClick={() => navigator.clipboard.writeText(shareStatus.url || "")}>Copier</button></div> : null}{shareStatus.error ? <p className="share-error">{shareStatus.error}</p> : null}</div>
+<div className="share-row">{!plan.loading && !canShare ? <LockedButton feature="can_share_link" className="share-button">Partager cette analyse</LockedButton> : <button type="button" className="share-button" onClick={handleShare} disabled={shareStatus.loading}>{shareStatus.loading ? "Génération du lien…" : shareStatus.url ? "Lien actif" : "Partager cette analyse"}</button>}{shareStatus.url ? <div className="share-link"><input type="text" readOnly value={shareStatus.url} onFocus={(e) => e.target.select()} /><button type="button" onClick={() => navigator.clipboard.writeText(shareStatus.url || "").then(flashShareCopied, () => {})}><SwapLabel on={shareCopied} idle="Copier" done="Copié ✓" /></button></div> : null}{shareStatus.error ? <p className="share-error">{shareStatus.error}</p> : null}</div>
 <div className="metric-grid"><Metric label="Loyer mensuel" value={metrics.monthly_rent} suffix=" €" /><Metric label="Revenu annuel net" value={metrics.annual_net_income} suffix=" €" /><Metric label={yieldOnTotalCost ? "Rendement brut (sur coût total)" : "Rendement brut (sur prix)"} value={yieldOnTotalCost ? acquisition.gross_yield_on_total_cost_pct : metrics.gross_yield_pct} suffix=" %" /><Metric label={yieldOnTotalCost ? "Rendement net (sur coût total)" : "Rendement net (sur prix)"} value={yieldOnTotalCost ? acquisition.net_yield_on_total_cost_pct : metrics.net_yield_pct} suffix=" %" /></div>
 {propertyId && <CadastralPanel propertyId={propertyId} address={address} />}
 {propertyId && <UrbanismePanel propertyId={propertyId} address={address} />}
