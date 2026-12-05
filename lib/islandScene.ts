@@ -25,6 +25,11 @@ export type IslandOptions = {
   fresh?: IslandKind[];
   labels: Record<IslandKind, { one: string; many: string }>;
   mascotUrl: string;
+  /**
+   * Enregistrement de la boucle vidéo du mobile (scripts/capture-ile.mjs) : un tour complet en
+   * `loopSeconds` et seules la rotation et la cascade bougent, pour une boucle sans raccord.
+   */
+  loopSeconds?: number;
 };
 
 export type IslandHandle = {
@@ -1824,7 +1829,8 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
   let dragging = false;
   let lastX = 0;
   let lastT = 0;
-  const autoSpeed = opts.reducedMotion ? 0 : 0.11;
+  const autoSpeed = opts.reducedMotion ? 0 : opts.loopSeconds ? (Math.PI * 2) / opts.loopSeconds : 0.11;
+  const still = opts.reducedMotion || !!opts.loopSeconds; // pas de flottement (la vidéo le fait en CSS)
   function onDown(e: PointerEvent) {
     dragging = true;
     lastX = e.clientX;
@@ -1904,14 +1910,17 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
       vel *= Math.pow(0.04, dt); // inertie qui s'éteint
     }
     island.rotation.y = rotY;
-    const bob = opts.reducedMotion ? 0 : Math.sin(elapsed * 0.8) * 0.12;
-    floater.position.y = bob;
-    floater.rotation.z = opts.reducedMotion ? 0 : Math.sin(elapsed * 0.5) * 0.012;
-    if (mascot) {
-      mascot.position.y = 2.2 + (opts.reducedMotion ? 0 : Math.sin(elapsed * 1.9) * 0.14);
-      mascot.position.x = 0.2 + (opts.reducedMotion ? 0 : Math.sin(elapsed * 0.7) * 0.18);
-    }
     T.fall.offset.y = (T.fall.offset.y + dt * 0.9) % 1;
+    if (still) {
+      updateBuild();
+      return;
+    }
+    floater.position.y = Math.sin(elapsed * 0.8) * 0.12;
+    floater.rotation.z = Math.sin(elapsed * 0.5) * 0.012;
+    if (mascot) {
+      mascot.position.y = 2.2 + Math.sin(elapsed * 1.9) * 0.14;
+      mascot.position.x = 0.2 + Math.sin(elapsed * 0.7) * 0.18;
+    }
     T.waterNormal.offset.set((T.waterNormal.offset.x + dt * 0.015) % 1, (T.waterNormal.offset.y + dt * 0.01) % 1);
     for (const c of clouds) {
       c.g.position.set(c.x + Math.sin(elapsed * c.speed + c.phase) * c.range, c.y + Math.sin(elapsed * 0.4 + c.phase) * 0.1, c.z);
