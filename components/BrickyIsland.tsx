@@ -2,13 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { IslandCounts, IslandHandle, IslandKind } from "../lib/islandScene";
+import type { LoopHandle } from "../lib/islandLoopPlayer";
 import { useLocale } from "./LocaleProvider";
 
 const KINDS: IslandKind[] = ["appartement", "immeuble", "maison", "villa", "commerce", "terrain"];
 const STORAGE_KEY = "bricky_island_counts_v1";
 // Sur téléphone, la 3D en continu faisait ramer le défilement. La vitrine de l'accueil
-// (biens d'exemple, toujours les mêmes) est alors une image fixe capturée depuis la scène
-// elle-même ; l'île d'un utilisateur reste en 3D mais sans animation (une seule image calculée).
+// (biens d'exemple, toujours les mêmes) y est une boucle vidéo enregistrée depuis la scène
+// elle-même (lib/islandLoopPlayer.ts), précédée de sa première image en image fixe ;
+// l'île d'un utilisateur reste en 3D mais sans animation (une seule image calculée).
 const STATIC_QUERY = "(max-width: 720px)";
 // Position des badges sur l'image fixe (en % du cadre 400×430), relevée lors de la capture.
 const STILL_BADGES: Partial<Record<IslandKind, { x: number; y: number }>> = {
@@ -50,13 +52,85 @@ export function BrickyIsland({ counts, mode, labelOverrides, className, ariaLabe
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const stillRef = useRef<HTMLDivElement>(null);
+  const loopRef = useRef<HTMLCanvasElement>(null);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
   const countsKey = KINDS.map((k) => counts[k] ?? 0).join(",");
 
+  // Téléphone, vitrine : boucle vidéo (image fixe si mouvement réduit ou économie de données).
+  useEffect(() => {
+    if (mode !== "demo" || !window.matchMedia(STATIC_QUERY).matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    const stage = wrapRef.current;
+    const frame = stillRef.current;
+    const canvas = loopRef.current;
+    if (!stage || !frame || !canvas) return;
+    let handle: LoopHandle | null = null;
+    let disposed = false;
+    let loading = false;
+    let visible = false;
+    const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+    const sync = () => handle?.setActive(visible && !document.hidden);
+
+    // Rien ne se charge pendant l'écran de briques du premier chargement.
+    let held = false;
+    try {
+      held = document.documentElement.dataset.splash === "on";
+    } catch {
+      held = false;
+    }
+    const start = async () => {
+      if (held || loading || disposed) return;
+      loading = true;
+      try {
+        const mod = await import("../lib/islandLoopPlayer");
+        if (disposed) return;
+        handle = mod.createLoop({ stage, frame, canvas, dark: isDark() });
+        sync();
+      } catch {
+        // l'image fixe reste affichée
+      }
+    };
+    let near = false;
+    const release = () => {
+      held = false;
+      if (near) void start();
+    };
+    const fallbackTimer = held ? window.setTimeout(release, 3500) : 0;
+    if (held) window.addEventListener("bricky:splash-done", release, { once: true });
+    // Préparée un peu avant d'arriver à l'écran, lue seulement quand elle est visible.
+    const early = new IntersectionObserver((entries) => {
+      near = entries.some((e) => e.isIntersecting);
+      if (near) void start();
+    }, { rootMargin: "600px 0px" });
+    early.observe(stage);
+    const io = new IntersectionObserver((entries) => {
+      visible = entries.some((e) => e.isIntersecting);
+      sync();
+    });
+    io.observe(stage);
+    document.addEventListener("visibilitychange", sync);
+    const mo = new MutationObserver(() => handle?.setDark(isDark()));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    return () => {
+      disposed = true;
+      window.removeEventListener("bricky:splash-done", release);
+      window.clearTimeout(fallbackTimer);
+      early.disconnect();
+      io.disconnect();
+      mo.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      handle?.dispose();
+      handle = null;
+    };
+  }, [mode]);
+
   useEffect(() => {
     const lite = window.matchMedia(STATIC_QUERY).matches;
-    if (lite && mode === "demo") return; // image fixe, rien à charger
+    if (lite && mode === "demo") return; // boucle vidéo (effet ci-dessus), pas de 3D
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
     const overlay = overlayRef.current;
@@ -171,14 +245,12 @@ export function BrickyIsland({ counts, mode, labelOverrides, className, ariaLabe
   return (
     <div ref={wrapRef} className={"island-stage island-stage-" + mode + (ready ? " is-ready" : "") + (className ? " " + className : "")} role="img" aria-label={ariaLabel}>
       {mode === "demo" && (
-        <div className="island-still" aria-hidden="true">
+        <div ref={stillRef} className="island-still" aria-hidden="true">
           {(["light", "dark"] as const).map((th) => (
             <img
               key={th}
               className={"island-still-img island-still-" + th}
               src={`/img/ile/ile-${th}-800.webp`}
-              srcSet={`/img/ile/ile-${th}-800.webp 800w, /img/ile/ile-${th}-1200.webp 1200w`}
-              sizes="400px"
               width={400}
               height={430}
               alt=""
@@ -186,8 +258,9 @@ export function BrickyIsland({ counts, mode, labelOverrides, className, ariaLabe
               decoding="async"
             />
           ))}
+          <canvas ref={loopRef} className="island-loop" />
           {KINDS.filter((k) => (counts[k] ?? 0) > 0 && STILL_BADGES[k]).map((k) => (
-            <span key={k} className="island-badge" style={{ left: `${STILL_BADGES[k]!.x}%`, top: `${STILL_BADGES[k]!.y}%` }}>
+            <span key={k} className="island-badge" data-kind={k} style={{ left: `${STILL_BADGES[k]!.x}%`, top: `${STILL_BADGES[k]!.y}%` }}>
               <b>×{counts[k]}</b>
               <span>{(counts[k] ?? 0) > 1 ? (labelOverrides?.[k]?.many ?? t(`island.kind.${k}.many`)) : (labelOverrides?.[k]?.one ?? t(`island.kind.${k}.one`))}</span>
             </span>
