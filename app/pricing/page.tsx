@@ -295,7 +295,7 @@ export default function PricingPage() {
                 <b>{t("pricing.decouverte.title")}</b>
                 <span>{t("pricing.decouverte.text")}</span>
               </div>
-              <Link className="tl-free-cta" href="/analyze">{t("pricing.decouverte.cta")}</Link>
+              <Link className="tl-free-cta" href="/checkout?plan=unite" onClick={() => track("pack_click", { from: "pricing", offer: "unite" })}>{t("pricing.decouverte.cta")}</Link>
             </section>
           ) : null}
 

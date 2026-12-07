@@ -6,7 +6,8 @@ import { supabase } from "../../lib/supabase/client";
 
 const TOPICS: { value: string; label: string }[] = [
   { value: "agence", label: "Offre Agence (marque blanche, multi-utilisateurs)" },
-  { value: "pack", label: "Pack 3 analyses (12 €)" },
+  { value: "unite", label: "Analyse à l'unité (5 €)" },
+  { value: "pack", label: "Pack 3 analyses (15 €)" },
   { value: "essentiel", label: "Abonnement Essentiel" },
   { value: "pro", label: "Abonnement Pro" },
   { value: "reseau", label: "Réseau privé Bricky" },
@@ -15,6 +16,7 @@ const TOPICS: { value: string; label: string }[] = [
 
 const PLACEHOLDERS: Record<string, string> = {
   agence: "Nombre d'agents, volume d'analyses par mois, besoin de marque blanche…",
+  unite: "Le bien que vous étudiez (lien de l'annonce), vos questions éventuelles…",
   pack: "Le bien que vous étudiez, vos questions éventuelles…",
   reseau: "Votre projet et le secteur recherché…",
 };

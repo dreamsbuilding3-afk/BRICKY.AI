@@ -8,7 +8,11 @@ import { track } from "../../lib/track";
 type Plan = { plan_code: string; name: string; price_monthly_cents: number; price_yearly_cents: number | null; monthly_analysis_quota: number | null; lifetime_analysis_quota: number | null };
 type Billing = "monthly" | "yearly";
 
-const PACK: Plan = { plan_code: "pack", name: "Pack 3 analyses", price_monthly_cents: 1200, price_yearly_cents: null, monthly_analysis_quota: null, lifetime_analysis_quota: 3 };
+// Offres à paiement unique (hors table des abonnements). Jamais moins de 5 € l'analyse.
+const ONE_TIME: Record<string, Plan> = {
+  unite: { plan_code: "unite", name: "Analyse à l'unité", price_monthly_cents: 500, price_yearly_cents: null, monthly_analysis_quota: null, lifetime_analysis_quota: 1 },
+  pack: { plan_code: "pack", name: "Pack 3 analyses", price_monthly_cents: 1500, price_yearly_cents: null, monthly_analysis_quota: null, lifetime_analysis_quota: 3 },
+};
 
 const eur = (cents: number) => (cents / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -22,7 +26,7 @@ export default function CheckoutPage() {
 function Checkout() {
   const params = useSearchParams();
   const code = params.get("plan") || "pro";
-  const [plan, setPlan] = useState<Plan | null>(code === "pack" ? PACK : null);
+  const [plan, setPlan] = useState<Plan | null>(ONE_TIME[code] ?? null);
   const [billing, setBilling] = useState<Billing>(params.get("periode") === "mensuel" ? "monthly" : "yearly");
   const [email, setEmail] = useState<string | null>(null);
   const [holder, setHolder] = useState("");
@@ -39,12 +43,12 @@ function Checkout() {
     const key = `${code}|${periode}|${source}`;
     if (trackedView.current === key) return;
     trackedView.current = key;
-    track("checkout_view", { plan: code, billing: code === "pack" ? undefined : periode === "mensuel" ? "monthly" : "yearly", source });
+    track("checkout_view", { plan: code, billing: ONE_TIME[code] ? undefined : periode === "mensuel" ? "monthly" : "yearly", source });
   }, [code, params]);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setEmail(data.session?.user.email ?? null));
-    if (code === "pack") return;
+    if (ONE_TIME[code]) return;
     supabase
       .from("subscription_plans")
       .select("plan_code, name, price_monthly_cents, price_yearly_cents, monthly_analysis_quota, lifetime_analysis_quota")
@@ -74,7 +78,7 @@ function Checkout() {
     el.style.setProperty("--ry", "0deg");
   }
 
-  const isPack = plan?.plan_code === "pack";
+  const isPack = !!plan && !!ONE_TIME[plan.plan_code];
   const yearlyAvailable = !!plan?.price_yearly_cents && !isPack;
   const monthsFree = plan && yearlyAvailable ? Math.round(12 - plan.price_yearly_cents! / plan.price_monthly_cents) : 0;
   const total = plan ? (billing === "yearly" && yearlyAvailable ? plan.price_yearly_cents! : plan.price_monthly_cents) : 0;
@@ -83,7 +87,7 @@ function Checkout() {
     ? plan.monthly_analysis_quota
       ? `${plan.monthly_analysis_quota} analyses / mois`
       : plan.lifetime_analysis_quota
-        ? `${plan.lifetime_analysis_quota} analyses`
+        ? `${plan.lifetime_analysis_quota} analyse${plan.lifetime_analysis_quota > 1 ? "s" : ""}`
         : "Analyses illimitées"
     : "";
   const period = isPack ? "Paiement unique" : billing === "yearly" ? "Abonnement annuel" : "Abonnement mensuel";
@@ -217,7 +221,7 @@ function Checkout() {
               Payer {plan ? `${eur(total)} €` : ""}
               <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" /></svg>
             </button>
-            <p className="pm-soon">Le paiement en ligne ouvre fin décembre. Besoin de l'offre maintenant ? <a href={`/contact?sujet=${isPack ? "pack" : code}`}>Écris-nous</a></p>
+            <p className="pm-soon">Le paiement en ligne ouvre fin décembre. Besoin de l'offre maintenant ? <a href={`/contact?sujet=${code}`}>Écris-nous</a></p>
 
             <div className="pm-trust">
               <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z" /></svg>Paiement opéré par Stripe</span>

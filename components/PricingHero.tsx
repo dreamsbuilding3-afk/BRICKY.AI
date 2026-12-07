@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLocale } from "./LocaleProvider";
 
-/* Visuel d'ouverture de la page Tarifs : un grand « 0 € » chromé en relief,
+/* Visuel d'ouverture de la page Tarifs : un grand « 5 € » chromé (le prix d'une analyse) en relief,
    un dossier Bricky en verre fumé derrière, des étincelles, sur fond nuit
    traversé de lumière orange. Tout est en SVG / CSS : net à toutes les tailles. */
 
@@ -61,13 +61,13 @@ export default function PricingHero() {
           </div>
         </div>
 
-        {/* grand 0 € chromé en relief */}
+        {/* grand 5 € chromé en relief */}
         <svg className="ph-zero" viewBox="0 0 380 320">
           <g className="ph-glyphs">
             {DEPTH.map((i) => (
-              <text key={"z" + i} x={150 + i * 1.1} y={272 + i * 0.75} className="ph-zero-txt" fill="url(#ph-side)">0</text>
+              <text key={"z" + i} x={150 + i * 1.1} y={272 + i * 0.75} className="ph-zero-txt" fill="url(#ph-side)">5</text>
             ))}
-            <text x="150" y="272" className="ph-zero-txt" fill="url(#ph-chrome)" stroke="url(#ph-rim)" strokeWidth="2">0</text>
+            <text x="150" y="272" className="ph-zero-txt" fill="url(#ph-chrome)" stroke="url(#ph-rim)" strokeWidth="2">5</text>
             {DEPTH.slice(0, 10).map((i) => (
               <text key={"e" + i} x={300 + i * 0.9} y={150 + i * 0.6} className="ph-euro-txt" fill="url(#ph-side)">€</text>
             ))}
@@ -87,7 +87,7 @@ export default function PricingHero() {
           <span className="ph-title-2">{t("pricing.hero.title2")}</span>
         </h2>
         <p className="ph-sub">{t("pricing.hero.sub")}</p>
-        <Link href="/analyze" className="ph-cta">
+        <Link href="/checkout?plan=unite" className="ph-cta">
           {t("pricing.hero.cta")}
           <span className="ph-cta-arrow" aria-hidden="true">↗</span>
         </Link>

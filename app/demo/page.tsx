@@ -98,7 +98,7 @@ export default function DemoPage() {
         <section className="cta-band" style={{ marginTop: 40 }}>
           <h2>Prêt à lancer votre propre analyse ?</h2>
           <Link className="nav-cta" href="/analyze">Analyser une annonce →</Link>
-          <div className="trial-note trial-note-light">Sans carte bancaire · résiliable à tout moment</div>
+          <div className="trial-note trial-note-light">Sans engagement · résiliable à tout moment</div>
         </section>
       </section>
 
