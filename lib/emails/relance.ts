@@ -131,7 +131,7 @@ export function freeAnalysisDone(locale: Locale, p: { proYearlyCents?: number; p
         `Pro gives you ${proQuota} analyses a month and every feature, from ${perMonth} a month on yearly billing.`,
       ],
       { label: "See my full analysis", url: PRO_URL },
-      "Just looking at one or two properties? The 3-analysis pack costs €12, no subscription.",
+      "Just looking at one or two properties? The 3-analysis pack costs €15, no subscription.",
     );
   }
   if (locale === "zh") {
@@ -142,7 +142,7 @@ export function freeAnalysisDone(locale: Locale, p: { proYearlyCents?: number; p
         `Pro 提供每月 ${proQuota} 次分析和全部功能,按年订阅每月仅需 ${perMonth}。`,
       ],
       { label: "查看完整分析", url: PRO_URL },
-      "只看一两个房源?3 次分析套餐仅需 12 €,无需订阅。",
+      "只看一两个房源?3 次分析套餐仅需 15 €,无需订阅。",
     );
   }
   return render(
@@ -152,6 +152,6 @@ export function freeAnalysisDone(locale: Locale, p: { proYearlyCents?: number; p
       `Pro vous donne ${proQuota} analyses par mois et toutes les fonctions, dès ${perMonth} par mois en annuel.`,
     ],
     { label: "Voir mon analyse complète", url: PRO_URL },
-    "Vous n'étudiez qu'un ou deux biens ? Le pack 3 analyses coûte 12 €, sans abonnement.",
+    "Vous n'étudiez qu'un ou deux biens ? Le pack 3 analyses coûte 15 €, sans abonnement.",
   );
 }

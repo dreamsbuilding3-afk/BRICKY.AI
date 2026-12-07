@@ -90,7 +90,7 @@ export function Paywall() {
         <span className="pw-eyebrow">Avant de partir</span>
         <h3 id="pw-last-title" className="pw-title">Juste ce bien ?</h3>
         <p className="pw-text">Le pack 3 analyses débloque celle-ci et deux autres biens, sans abonnement.</p>
-        <div className="pw-pack"><b>12 €</b><span>une seule fois · 3 analyses complètes</span></div>
+        <div className="pw-pack"><b>15 €</b><span>une seule fois · 3 analyses complètes</span></div>
         <a className="pw-cta" href="/checkout?plan=pack&source=paywall" onClick={() => track("pack_click", { from: "paywall" })}>Débloquer avec le pack</a>
         <button type="button" className="pw-skip" onClick={() => setStep("closed")}>Non merci</button>
       </div>

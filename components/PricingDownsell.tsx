@@ -6,7 +6,7 @@ import { track } from "../lib/track";
 import "./pricingDownsell.css";
 
 // Offre de repli (« downsell ») de la page Tarifs : quand quelqu'un s'apprête à partir sans
-// avoir choisi de forfait, une fenêtre lui propose le Pack 3 analyses (12 €, paiement unique).
+// avoir choisi de forfait, une fenêtre lui propose le Pack 3 analyses (15 €, paiement unique).
 //
 // Déclencheurs (un seul affichage) :
 // - ordinateur : la souris sort de la page par le haut (vers les onglets ou la barre d'adresse) ;

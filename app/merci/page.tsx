@@ -19,7 +19,10 @@ type Plan = {
   can_use_visit_mode?: boolean;
 };
 
-const PACK: Plan = { plan_code: "pack", name: "Pack 3 analyses", monthly_analysis_quota: null, lifetime_analysis_quota: 3, can_download_pdf: true, can_use_financing_simulator: false, can_share_link: false, can_compare_properties: false, can_set_alerts: false };
+const ONE_TIME: Record<string, Plan> = {
+  unite: { plan_code: "unite", name: "Analyse à l'unité", monthly_analysis_quota: null, lifetime_analysis_quota: 1, can_download_pdf: true, can_use_financing_simulator: false, can_share_link: false, can_compare_properties: false, can_set_alerts: false },
+  pack: { plan_code: "pack", name: "Pack 3 analyses", monthly_analysis_quota: null, lifetime_analysis_quota: 3, can_download_pdf: true, can_use_financing_simulator: false, can_share_link: false, can_compare_properties: false, can_set_alerts: false },
+};
 
 // Confettis en forme de briques (couleurs des conteneurs de l'accueil).
 const BRICKS = Array.from({ length: 22 }, (_, i) => ({
@@ -150,7 +153,7 @@ export default function MerciPage() {
 // Page de remerciement après paiement : la mascotte inspecteur, les accès débloqués, la suite.
 function Merci() {
   const code = useSearchParams().get("plan") || "pro";
-  const [plan, setPlan] = useState<Plan | null>(code === "pack" ? PACK : null);
+  const [plan, setPlan] = useState<Plan | null>(ONE_TIME[code] ?? null);
   const [name, setName] = useState("");
 
   useEffect(() => {
@@ -159,7 +162,7 @@ function Merci() {
       const n = (u?.user_metadata?.full_name || u?.user_metadata?.name || u?.email?.split("@")[0] || "") as string;
       setName(n.split(/[\s._-]/)[0] ?? "");
     });
-    if (code === "pack") return;
+    if (ONE_TIME[code]) return;
     supabase
       .from("subscription_plans")
       .select("*")

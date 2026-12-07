@@ -68,7 +68,7 @@ export async function quotaReachedResponse(check: QuotaCheck, authorization: str
   const deltaCents = upgradeDeltaCents(sub?.price_monthly_cents);
   const message =
     check.reason === "lifetime_quota_reached"
-      ? "Vous avez déjà utilisé votre analyse gratuite. Avec Pro, vous avez 25 analyses par mois et toutes les fonctions."
+      ? "Vous avez déjà utilisé votre aperçu. Une analyse complète coûte 5 € ; avec Pro, vous avez 25 analyses par mois et toutes les fonctions."
       : plan === "agence"
         ? `Votre équipe a utilisé ses ${check.quota ?? 150} analyses du mois. Contactez-nous pour un volume sur mesure.`
         : plan === "pro"
