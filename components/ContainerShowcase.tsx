@@ -6,10 +6,10 @@ import { useLocale } from "./LocaleProvider";
 
 const CODES = ["hotel", "chateau", "immeuble", "penthouse", "loft", "duplex", "chalet", "local_commercial", "terrain", "parking", "studio", "maison", "appartement"];
 const START = CODES.indexOf("penthouse");
-// Sur téléphone, la scène 3D est remplacée par une image fixe (capturée depuis la scène elle-même) :
-// pas de moteur 3D à télécharger ni à calculer. L'image montre la pince qui soulève « Maison ».
+// Sur téléphone, la scène 3D est remplacée par une image fixe (capturée depuis la scène elle-même,
+// scripts/capture-conteneurs.mjs) : pas de moteur 3D à télécharger ni à calculer. L'image montre
+// seulement les conteneurs, en gros plan ; les catégories suivent, sans type sélectionné.
 const STATIC_QUERY = "(max-width: 720px)";
-const STATIC_PICK = CODES.indexOf("maison");
 
 // Section « tous les types de biens » : pile de conteneurs 3D, la pince soulève le type choisi.
 export function ContainerShowcase() {
@@ -37,7 +37,7 @@ export function ContainerShowcase() {
     if (window.matchMedia(STATIC_QUERY).matches) {
       staticRef.current = true;
       setIsStatic(true);
-      setActive(STATIC_PICK);
+      setActive(-1);
       return;
     }
     const stage = stageRef.current;
@@ -114,7 +114,7 @@ export function ContainerShowcase() {
     };
   }, [t]);
 
-  const code = CODES[active];
+  const code = CODES[active] ?? CODES[START];
   return (
     <section className="ct-section" aria-labelledby="ct-title">
       <div className="ct-head">
@@ -128,8 +128,21 @@ export function ContainerShowcase() {
       <div ref={stageRef} className={"ct-stage" + (ready ? " is-ready" : "")}>
         <span className="ct-word" aria-hidden="true">{t("ct.backdrop")}</span>
         {!failed && !isStatic && <canvas ref={canvasRef} className="ct-canvas" aria-label={t("ct.aria")} role="img" />}
-        <img className="ct-static ct-static-light" src="/img/conteneurs-light.webp" width={920} height={719} alt={t("ct.aria")} loading="lazy" decoding="async" />
-        <img className="ct-static ct-static-dark" src="/img/conteneurs-dark.webp" width={920} height={719} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        {(["light", "dark"] as const).map((th) => (
+          <img
+            key={th}
+            className={"ct-static ct-static-" + th}
+            src={`/img/conteneurs-${th}-1170.webp`}
+            srcSet={`/img/conteneurs-${th}-780.webp 780w, /img/conteneurs-${th}-1170.webp 1170w`}
+            sizes="100vw"
+            width={1170}
+            height={791}
+            alt={th === "light" ? t("ct.aria") : ""}
+            aria-hidden={th === "dark" ? true : undefined}
+            loading="lazy"
+            decoding="async"
+          />
+        ))}
         <div className="ct-caption" aria-live="polite">
           <span className="ct-caption-k">{t("ct.selected")}</span>
           <b key={code}>{t(`ptype.${code}`)}</b>

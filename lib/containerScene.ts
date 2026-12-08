@@ -11,6 +11,8 @@ export type ContainerOptions = {
   compact: boolean;
   dark: boolean;
   onPick: (index: number) => void;
+  /** Image fixe du téléphone (scripts/capture-conteneurs.mjs) : les 13 conteneurs en pyramide, sans pince. */
+  still?: boolean;
 };
 export type ContainerHandle = {
   select(index: number): void;
@@ -49,6 +51,16 @@ const SLOTS: [number, number, number, number, number][] = [
   [0.0, 2.75, -0.1, 0, -0.06],
   [2.71, 2.75, 0.12, 0, 0.04],
 ];
+
+// Image fixe du téléphone : pyramide plus étroite (4 / 3 / 3 / 2 / 1), « Maison » au sommet,
+// pour que les conteneurs restent grands sur un écran étroit.
+const S = 2.71, HS = S / 2;
+const STILL_ROWS = [[-3 * HS, -HS, HS, 3 * HS], [-S, 0, S], [-S, 0, S], [-HS, HS], [0]];
+const STILL_ORDER = ["hotel", "chateau", "immeuble", "penthouse", "loft", "duplex", "chalet", "local_commercial", "terrain", "parking", "studio", "appartement", "maison"];
+const JIT_Z = [0.12, -0.1, 0.18, -0.06, 0.1, 0, 0.14, -0.08, 0.08, 0.06, -0.1, 0.12, 0.04];
+const JIT_R = [0.07, -0.05, 0.04, -0.08, 0.06, -0.06, 0.05, -0.04, 0.07, 0.05, -0.06, 0.04, -0.03];
+const STILL_SLOTS: [number, number, number, number, number][] = STILL_ROWS.flatMap((xs, r) => xs.map((x) => [x, 0.55 + 1.1 * r, 0, 0, 0] as [number, number, number, number, number]))
+  .map((v, k) => [v[0], v[1], JIT_Z[k], 0, JIT_R[k]]);
 
 const HOLD = new THREE.Vector3(0.6, 4.95, 1.0);
 
@@ -462,6 +474,17 @@ export async function createContainers(canvas: HTMLCanvasElement, opts: Containe
     renderer.setSize(w, h, false);
     size.set(w, h);
     camera.aspect = w / h;
+    if (opts.still) {
+      // cadrage large : le script de capture recadre ensuite au plus près de la pile
+      const vF = THREE.MathUtils.degToRad(camera.fov);
+      const hF = 2 * Math.atan(Math.tan(vF / 2) * camera.aspect);
+      const d = Math.max(6 / Math.tan(hF / 2), 3.9 / Math.tan(vF / 2));
+      camera.position.set(0, 2.75 + d * Math.tan(THREE.MathUtils.degToRad(18)), d);
+      camera.lookAt(0, 2.75, 0);
+      camera.updateProjectionMatrix();
+      renderOnce();
+      return;
+    }
     const wide = camera.aspect > 1.35;
     offsetX = wide ? 1.4 : 0.6;
     const halfW = wide ? 8.4 : 4.6; // demi-largeur de pile visible souhaitée
@@ -504,6 +527,7 @@ export async function createContainers(canvas: HTMLCanvasElement, opts: Containe
   let raf = 0;
   let last = performance.now();
   function frame(dt: number) {
+    if (opts.still) return;
     clock += dt;
     stepAnim();
     // doigts
@@ -555,6 +579,16 @@ export async function createContainers(canvas: HTMLCanvasElement, opts: Containe
 
   setDark(opts.dark);
   frame(0);
+  if (opts.still) {
+    claw.visible = false;
+    STILL_ORDER.forEach((code, k) => {
+      const i = opts.items.findIndex((it) => it.code === code);
+      const v = STILL_SLOTS[k];
+      if (i < 0 || !v) return;
+      boxes[i].mesh.position.set(v[0], v[1], v[2]);
+      boxes[i].mesh.rotation.set(0, v[4], v[3]);
+    });
+  }
   resize();
 
   return {

@@ -88,46 +88,43 @@
 /* Sources + bouton */
 .gen-form { margin-top: 22px; }
 .gen-sources { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+/* Pastilles « flottantes » façon Apple : liseré très fin, ombre douce posée en dessous, aucune animation */
 .gen-sources li {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 10px 16px;
+  padding: 8px 15px;
   border-radius: 999px;
   background: var(--gen-card);
-  border: 1px solid var(--gen-card-edge);
+  border: .5px solid rgba(17, 17, 17, .1);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, .05), 0 8px 18px -8px rgba(17, 17, 17, .2);
   font-size: 14px;
   font-weight: 600;
   color: var(--ink);
 }
+[data-theme="dark"] .gen-sources li { border-color: rgba(255, 255, 255, .12); box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 20px -8px rgba(0, 0, 0, .6); }
 .gen-dot { width: 8px; height: 8px; border-radius: 50%; }
 .gen-dot-1 { background: var(--orange); }
 .gen-dot-2 { background: #2f6fde; }
 .gen-dot-3 { background: #1b8a3a; }
 .gen-dot-4 { background: #b45309; }
 
+/* Lien simple souligné d'une ligne orange (plus de gros bouton) */
 .gen-submit {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 62px;
+  gap: 8px;
   margin-top: 32px;
-  border: 0;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--orange), var(--orange-2) 55%, var(--orange-3));
-  color: #fff;
-  font-size: 20px;
+  padding: 0 2px 7px;
+  border-bottom: 2px solid var(--orange);
+  color: var(--ink);
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: -.01em;
   text-decoration: none;
-  box-shadow: 0 18px 34px -16px rgba(255, 90, 31, .75);
-  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
 }
-.gen-submit svg { width: 22px; height: 22px; }
-.gen-submit:hover { filter: saturate(1.1) brightness(1.03); box-shadow: 0 22px 40px -16px rgba(255, 90, 31, .85); }
-.gen-submit:active { transform: scale(.985); }
+.gen-submit svg { width: 19px; height: 19px; color: var(--orange); }
+.gen-submit:hover { color: var(--orange); }
 
 /* Téléphone : tout est plus petit et plus serré */
 @media (max-width: 600px) {
@@ -154,8 +151,8 @@
   .gen-form { margin-top: 16px; }
   .gen-sources { gap: 6px; }
   .gen-sources li { padding: 7px 12px; font-size: 12.5px; }
-  .gen-submit { min-height: 52px; margin-top: 26px; font-size: 17px; }
-  .gen-submit svg { width: 19px; height: 19px; }
+  .gen-submit { margin-top: 26px; font-size: 17px; }
+  .gen-submit svg { width: 17px; height: 17px; }
 }
 @media (min-width: 760px) {
   .gen { padding: 72px 24px 80px; }
