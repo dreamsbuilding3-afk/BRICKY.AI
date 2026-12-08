@@ -180,8 +180,8 @@ const fr: Dict = {
   "mreview.4.role": "Investisseur",
 
   "categories.eyebrow": "Un seul outil, tous les biens",
-  "categories.title1": "Maison, immeuble, hôtel, local commercial…",
-  "categories.title2": "Bricky s’adapte au type de bien.",
+  "categories.title1": "Maison, immeuble, commerce…",
+  "categories.title2": "Bricky les analyse tous.",
   "categories.sub": "Chaque catégorie a ses propres repères de rentabilité, de risques et de marché. Bricky les prend en compte dans le calcul, quel que soit le bien analysé.",
   "ptype.hotel": "Hôtel",
   "ptype.short.hotel": "Hôtel",
@@ -625,8 +625,8 @@ const en: Dict = {
   "mreview.4.role": "Investor",
 
   "categories.eyebrow": "One tool, every property type",
-  "categories.title1": "House, apartment building, hotel, commercial space…",
-  "categories.title2": "Bricky adapts to the type of property.",
+  "categories.title1": "House, building, retail…",
+  "categories.title2": "Bricky analyses them all.",
   "categories.sub": "Each category has its own yield, risk and market benchmarks. Bricky factors them into the calculation, whatever property you're analyzing.",
   "ptype.hotel": "Hotel",
   "ptype.short.hotel": "Hotel",
@@ -1070,8 +1070,8 @@ const zh: Dict = {
   "mreview.4.role": "投资者",
 
   "categories.eyebrow": "一个工具,覆盖所有房产类型",
-  "categories.title1": "住宅、整栋楼宇、酒店、商业用房……",
-  "categories.title2": "Bricky会根据房产类型自动调整分析。",
+  "categories.title1": "住宅、楼宇、商铺……",
+  "categories.title2": "Bricky 全都能分析。",
   "categories.sub": "每种房产类型都有其独特的收益、风险与市场参考标准。无论分析哪种房产,Bricky都会将其纳入计算。",
   "ptype.hotel": "酒店",
   "ptype.short.hotel": "酒店",
