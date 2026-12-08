@@ -217,7 +217,7 @@ export function ReviewsBoard() {
     <section ref={sectionRef} className={"rb-section" + (visible ? " is-visible" : "")} aria-labelledby="rb-title">
       <div className="rb-head">
         <span className="eyebrow">{t("testimonials.eyebrow")}</span>
-        <h2 id="rb-title">{t("testimonials.title")}</h2>
+        <h2 id="rb-title" aria-label={t("testimonials.title")}>{t("testimonials.titlePre")} <em>{t("testimonials.titleAccent")}</em></h2>
       </div>
       <div ref={boardRef} className="rb-board">
         <div ref={backRef} className="rb-back" aria-hidden="true">
