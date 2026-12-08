@@ -2,7 +2,8 @@
    html[data-bx="on"] est posé avant le premier affichage par le script de démarrage de
    app/layout.tsx, seulement si l'animation est autorisée (pas de « réduire les animations »). */
 @media screen {
-  html[data-bx="on"] :is(h1, h2):not([data-bx]),
+  /* (sauf dans les sections marquées data-no-blur, qui ne s'animent jamais) */
+  html[data-bx="on"] :is(h1, h2):not([data-bx]):not([data-no-blur] *),
   html[data-bx="on"] [data-bx="wait"] {
     opacity: 0;
   }

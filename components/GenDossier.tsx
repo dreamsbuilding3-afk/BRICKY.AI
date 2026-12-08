@@ -45,10 +45,6 @@ export function GenDossier() {
 
   return (
     <section className="gen" aria-labelledby="gen-title">
-      <span className="gen-chip">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 5.6L19.5 9l-5.7 1.5L12 16l-1.8-5.5L4.5 9l5.7-1.4L12 2zM19 14l.9 2.6L22.5 17l-2.6.9L19 20.5l-.9-2.6-2.6-.9 2.6-.9L19 14zM5 15l.7 2 2 .7-2 .7L5 20.4l-.7-2-2-.7 2-.7L5 15z" fill="currentColor" /></svg>
-        {t("gen.chip")}
-      </span>
       <h2 id="gen-title" className="gen-title">
         {t("gen.titlePre")} <span className="gen-accent">{t("gen.titleAccent")}</span>
       </h2>

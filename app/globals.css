@@ -1,4 +1,6 @@
-:root { --accent: #ff5a1f; --accent-dark: #c73f10; --accent-light: #ff8a4d; --ink: #111; --bg: #f7f7f5; --line: #e7e7e4; }
+:root { --accent: #ff5a1f; --accent-dark: #c73f10; --accent-light: #ff8a4d; --ink: #111; --bg: #f7f7f5; --line: #e7e7e4;
+  /* oranges « en dur » des dégradés et pastilles (adoucis sur Android, voir plus bas) */
+  --orange: #ff5a1f; --orange-2: #ff8a4d; --orange-3: #ffb067; --orange-hi: #ff6a35; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; min-height: 100%; }
 body { background: var(--bg); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
@@ -1599,7 +1601,7 @@ body::before {
   box-shadow: 0 3px 6px rgba(17,17,17,.25), inset 0 -2px 3px rgba(17,17,17,.15), inset 0 2px 2px rgba(255,255,255,.5);
 }
 .mreview-card.mreview-right .mreview-pin { left: auto; right: 22px; }
-.mreview-pin-accent { background: radial-gradient(circle at 35% 30%, #ff8a4d, var(--accent-dark)); }
+.mreview-pin-accent { background: radial-gradient(circle at 35% 30%, var(--orange-2), var(--accent-dark)); }
 .mreview-pin-blue { background: radial-gradient(circle at 35% 30%, #6ea8ff, #2f5fd6); }
 .mreview-number {
   display: block;
@@ -1966,6 +1968,14 @@ body::before {
     color-scheme: dark;
   }
 }
+/* Android : le même orange y paraît plus fluo que sur iPhone (beaucoup d'écrans, Xiaomi/Redmi en tête,
+   affichent les couleurs en mode « vives » sans les corriger). Un cran moins saturé et moins clair ;
+   iPhone et ordinateur ne changent pas. data-os est posé au chargement (app/layout.tsx). */
+:root[data-os="android"] {
+  --accent: #e95620; --accent-light: #ed854f;
+  --orange: #e95620; --orange-2: #ed854f; --orange-3: #f0a866; --orange-hi: #eb6737;
+}
+:root[data-os="android"][data-theme="dark"] { --accent: #eb6737; --accent-dark: #e95620; }
 
 /* Surfaces "verre" (cartes translucides) */
 [data-theme="dark"] .analyzer, [data-theme="dark"] .url-import, [data-theme="dark"] .property-form,
@@ -2166,9 +2176,9 @@ body::before {
   transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
 }
 .lang-toggle:hover { border-color: rgba(255,90,31,.65); transform: translateY(-1px); box-shadow: 0 1px 1px rgba(0,0,0,.05), 0 12px 26px -12px rgba(255,90,31,.5); }
-.lang-toggle-globe { width: 16px; height: 16px; display: block; flex-shrink: 0; color: #ff5a1f; }
+.lang-toggle-globe { width: 16px; height: 16px; display: block; flex-shrink: 0; color: var(--orange); }
 .lang-toggle-code { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #1a1a1a; }
-.lang-toggle-chevron { width: 10px; height: 10px; flex-shrink: 0; color: #ff5a1f; opacity: .8; transition: transform .18s ease; }
+.lang-toggle-chevron { width: 10px; height: 10px; flex-shrink: 0; color: var(--orange); opacity: .8; transition: transform .18s ease; }
 .lang-toggle[aria-expanded="true"] .lang-toggle-chevron { transform: rotate(180deg); }
 
 .lang-toggle-menu {
@@ -2199,8 +2209,8 @@ body::before {
   cursor: pointer;
   transition: background .12s ease, color .12s ease;
 }
-.lang-toggle-option:hover { background: rgba(255,90,31,.08); color: #ff5a1f; }
-.lang-toggle-option-active { color: #ff5a1f; background: rgba(255,90,31,.14); font-weight: 700; }
+.lang-toggle-option:hover { background: rgba(255,90,31,.08); color: var(--orange); }
+.lang-toggle-option-active { color: var(--orange); background: rgba(255,90,31,.14); font-weight: 700; }
 
 @media (max-width: 640px) {
   .lang-toggle-wrap { top: 12px; right: 58px; }
@@ -2692,7 +2702,7 @@ label.auto-filled input, label.auto-filled select { border-color: rgba(22,163,74
 [data-theme="dark"] .pricing-price, [data-theme="dark"] .pricing-card { color: var(--ink); }
 [data-theme="dark"] .pricing-audience, [data-theme="dark"] .pricing-yearly, [data-theme="dark"] .pricing-features li, [data-theme="dark"] .pricing-cta-note { color: var(--text-muted); }
 [data-theme="dark"] .contact-form label { color: var(--text-muted); }
-[data-theme="dark"] .espace-file { background: #2a1d15; border-color: #4a2d1d; color: #ff8a4d; }
+[data-theme="dark"] .espace-file { background: #2a1d15; border-color: #4a2d1d; color: var(--orange-2); }
 [data-theme="dark"] .espace-file::before { background: #4a2d1d; }
 [data-theme="dark"] .espace-file-alt { background: #f1efe8; border-color: #f1efe8; color: #111; }
 [data-theme="dark"] .espace-file-alt::before { background: #cfcac2; }
@@ -3059,6 +3069,10 @@ label.auto-filled input, label.auto-filled select { border-color: rgba(22,163,74
   .rb-scrap-1 { left: 40%; top: 18%; } .rb-scrap-2 { left: 4%; top: 60%; }
   .rb-word { top: 46%; transform: translate(-50%, -50%) rotate(-90deg); font-size: 150px; }
 }
+/* Téléphone : section « Ce que ça change, au quotidien. » retirée (les règles ci-dessus servent si on la remet) */
+@media (max-width: 760px) {
+  .rb-section { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .rb-card, .rb-strings path, .rb-lens { transition: none !important; }
 }
@@ -3178,7 +3192,7 @@ label.auto-filled input, label.auto-filled select { border-color: rgba(22,163,74
   position: relative; overflow: hidden; border-radius: 24px; padding: 34px 40px 40px; color: #fff;
   display: flex; flex-direction: column; justify-content: space-between; min-height: calc(100vh - 28px); box-sizing: border-box;
   background:
-    radial-gradient(120% 70% at 50% -10%, #ffd7c2 0%, #ff8a4d 26%, #ff5a1f 42%, rgba(255,90,31,0) 72%),
+    radial-gradient(120% 70% at 50% -10%, #ffd7c2 0%, var(--orange-2) 26%, var(--orange) 42%, rgba(255,90,31,0) 72%),
     linear-gradient(180deg, #ff6a2b 0%, #3a170a 62%, #0d0907 100%);
 }
 .lg-visual::after { /* grain très léger */
@@ -3480,7 +3494,7 @@ label.auto-filled input, label.auto-filled select { border-color: rgba(22,163,74
   color: #fff; background: linear-gradient(180deg, #2a2724 0%, #121110 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.04), 0 1px 2px rgba(0,0,0,.25), 0 12px 26px -14px rgba(0,0,0,.55);
 }
-.ty-cta svg { width: 14px; height: 14px; color: #ff8a4d; transition: transform .2s ease; }
+.ty-cta svg { width: 14px; height: 14px; color: var(--orange-2); transition: transform .2s ease; }
 .ty-cta:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.05), 0 2px 4px rgba(0,0,0,.25), 0 18px 32px -16px rgba(0,0,0,.6); }
 .ty-cta:hover svg { transform: translateX(3px); }
 .ty-cta:active, .ty-ghost:active { transform: translateY(0); }

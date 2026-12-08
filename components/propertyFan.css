@@ -43,7 +43,7 @@
 .pf-card[data-off="2"] { --x: var(--gap2); --z: -240px; --ry: -32deg; --s: .72; --zi: 1; --o: .92; }
 .pf-card:not([data-off="0"]) { filter: saturate(.92) brightness(.94); }
 .pf-card:not([data-off="0"]):hover { filter: none; }
-.pf-card:focus-visible { outline: 3px solid #ff5a1f; outline-offset: 3px; }
+.pf-card:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
 /* pastilles d'infos (verre dépoli) sous la carte active */
 .pf-chips {

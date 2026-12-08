@@ -81,7 +81,8 @@ export function WhyBricky() {
 
   // Titre : mot par mot, en boucle (une vague de trois mots à l'encre qui avance).
   const title = `${t("why.titleStrong")} ${t("why.titleRest")}`;
-  const words = (locale === "zh" ? Array.from(title.replace(/\s+/g, "")) : title.split(/\s+/)).filter(Boolean);
+  // (l'espace insécable garde « à l'aveugle » d'un seul tenant)
+  const words = (locale === "zh" ? Array.from(title.replace(/\s+/g, "")) : title.split(/[ \t\n]+/)).filter(Boolean);
   const W = words.length;
   useEffect(() => {
     if (!visible || calm) return;
