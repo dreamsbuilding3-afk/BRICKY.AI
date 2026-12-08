@@ -33,7 +33,7 @@ export function ModeChooser() {
       <section className="analysis-shell mode-shell">
         <div className="analysis-intro">
           <span className="eyebrow">Bricky</span>
-          <h1>Que veux-tu analyser ?</h1>
+          <h1 className="titre-fissure-plein">Que <span className="nowrap">veux-tu</span> <span className="accent">analyser</span> ?</h1>
           <p className="sub">
             {importReceived ? "Annonce bien reçue. Dis-nous juste s'il s'agit d'un achat ou d'une location." : "Choisis, colle ton annonce, Bricky s'occupe du reste."}
           </p>

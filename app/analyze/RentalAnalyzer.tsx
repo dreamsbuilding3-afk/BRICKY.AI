@@ -202,7 +202,7 @@ export function RentalAnalyzer() {
         <div className="analysis-intro">
           <a className="mode-switch" href="/analyze">← Achat ou location ?</a>
           <span className="eyebrow">Bricky · Location</span>
-          <h1>Ce loyer est-il juste ?</h1>
+          <h1 className="titre-fissure-plein">Ce loyer <span className="nowrap">est-il</span> <span className="accent">juste</span> ?</h1>
           <p className="sub">Colle l'annonce : Bricky compare le loyer au marché du secteur et vérifie que l'annonce est en règle.</p>
         </div>
 
