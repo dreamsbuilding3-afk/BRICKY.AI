@@ -69,3 +69,27 @@
   }
   .titre-fissure .accent { -webkit-text-stroke-color: var(--accent); }
 }
+
+/* ---------- Titres d'analyse (« Que veux-tu analyser ? », « Ce loyer est-il juste ? ») ----------
+   Même lettrage que le titre de l'accueil sur téléphone, à toutes les tailles d'écran :
+   tout le titre est fissuré, une cassure par ligne. Bungee est plus large qu'Inter : taille réduite. */
+.analysis-intro h1.titre-fissure-plein {
+  font-family: var(--font-fissure), "Arial Black", Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(30px, 5.4vw, 60px);
+  line-height: .98;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  -webkit-text-stroke: .05em currentColor;
+  paint-order: stroke fill;
+  -webkit-mask-image: url("/textures/fissure-lignes.svg"), url("/textures/fissure-grain.png");
+  mask-image: url("/textures/fissure-lignes.svg"), url("/textures/fissure-grain.png");
+  -webkit-mask-size: 100% 2.94em, 5em 5em;
+  mask-size: 100% 2.94em, 5em 5em;
+  -webkit-mask-repeat: repeat-y, repeat;
+  mask-repeat: repeat-y, repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.titre-fissure-plein .nowrap { white-space: nowrap; }
+.titre-fissure-plein .accent { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
