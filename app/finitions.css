@@ -415,7 +415,7 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 .ph-card-mark {
   width: 34px; height: 26px; border-radius: 6px; display: grid; place-items: center;
   font: 800 14px/1 var(--font-display, "Arial Black"), Arial, sans-serif; color: #fff;
-  background: linear-gradient(160deg, #ff8a4d, #ff5a1f 55%, #b33c0c);
+  background: linear-gradient(160deg, var(--orange-2), var(--orange) 55%, #b33c0c);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
 }
 .ph-card-label { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .72); }
@@ -424,7 +424,7 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 .ph-card-score strong { font: 800 26px/1 var(--font-display, "Arial Black"), Arial, sans-serif; color: #fff; }
 .ph-card-score small { font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, .5); margin-left: 2px; }
 .ph-card-score i { grid-column: 1 / -1; display: block; width: 62%; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: hidden; }
-.ph-card-score b { display: block; width: 82%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff8a4d, #ff5a1f); }
+.ph-card-score b { display: block; width: 82%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--orange-2), var(--orange)); }
 .ph-card-foot { position: absolute; left: 20px; bottom: 16px; display: grid; gap: 3px; font: 600 10.5px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
 .ph-card-house { width: 56px; height: auto; margin: -14px 0 -14px 2px; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .5)); }
 
@@ -546,8 +546,8 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 /* Palier mis en avant : le dégradé nuancé orange qui se fond dans le blanc */
 .pricing-stage .pricing-card-featured {
   background:
-    linear-gradient(180deg, #ff6a35 0px, #ff8c5c 70px, #ffc3a6 150px, #ffe9de 220px, #fff8f4 300px, #fff 380px) padding-box,
-    linear-gradient(180deg, #ff5a1f, rgba(255,90,31,.32) 380px, rgba(255,90,31,.2)) border-box;
+    linear-gradient(180deg, var(--orange-hi) 0px, #ff8c5c 70px, #ffc3a6 150px, #ffe9de 220px, #fff8f4 300px, #fff 380px) padding-box,
+    linear-gradient(180deg, var(--orange), rgba(255,90,31,.32) 380px, rgba(255,90,31,.2)) border-box;
   box-shadow: 0 1px 1px rgba(17,17,17,.04), 0 28px 56px -30px rgba(255,90,31,.55);
 }
 @media (min-width: 901px) {
@@ -569,7 +569,7 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 }
 .pricing-stage .pricing-card-featured.pricing-card-current {
   background:
-    linear-gradient(180deg, #ff6a35 0px, #ff8c5c 70px, #ffc3a6 150px, #ffe9de 220px, #fff8f4 300px, #fff 380px) padding-box,
+    linear-gradient(180deg, var(--orange-hi) 0px, #ff8c5c 70px, #ffc3a6 150px, #ffe9de 220px, #fff8f4 300px, #fff 380px) padding-box,
     linear-gradient(var(--accent), var(--accent)) border-box;
 }
 .pricing-stage .pricing-card-featured .pricing-current-badge { background: #fff; color: var(--accent-dark); }
@@ -594,10 +594,10 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 .pricing-stage .pricing-card .pricing-cta { position: relative; border-radius: 999px; padding: 0 44px 0 16px; min-width: 0; white-space: normal; line-height: 1.15; text-align: center; }
 .pricing-stage .pricing-network-cta { white-space: normal; max-width: 100%; height: auto; min-height: 38px; padding: 8px 14px; text-align: center; line-height: 1.25; }
 .pricing-stage .pricing-card .primary-button.pricing-cta {
-  background: linear-gradient(90deg, #ff5a1f 0%, #ff7a3d 55%, #ffa06d 100%);
+  background: linear-gradient(90deg, var(--orange) 0%, #ff7a3d 55%, #ffa06d 100%);
   box-shadow: 0 1px 2px rgba(0,0,0,.1), inset 0 1px 0 rgba(255,255,255,.25);
 }
-.pricing-stage .pricing-card .primary-button.pricing-cta:hover { background: linear-gradient(90deg, #e94d16 0%, #ff6a35 55%, #ff8f57 100%); }
+.pricing-stage .pricing-card .primary-button.pricing-cta:hover { background: linear-gradient(90deg, #e94d16 0%, var(--orange-hi) 55%, #ff8f57 100%); }
 .pricing-stage .pricing-card .secondary-button.pricing-cta {
   border: 1.5px solid transparent;
   background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, rgba(17,17,17,.2), rgba(255,90,31,.55)) border-box;
@@ -627,7 +627,7 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 [data-theme="dark"] .pricing-stage .pricing-card-featured.pricing-card-current {
   background:
     linear-gradient(180deg, #cf4a18 0px, #a63b14 60px, #6e2912 140px, #34190f 230px, #1c1613 320px, #171513 420px) padding-box,
-    linear-gradient(180deg, #ff6a35, rgba(255,106,53,.3) 380px, rgba(255,255,255,.1)) border-box;
+    linear-gradient(180deg, var(--orange-hi), rgba(255,106,53,.3) 380px, rgba(255,255,255,.1)) border-box;
   box-shadow: 0 30px 60px -30px rgba(255,90,31,.45);
 }
 [data-theme="dark"] .pricing-stage .pricing-card-current { background: linear-gradient(180deg, #211a16 0%, #171513 34%) padding-box, linear-gradient(var(--accent), var(--accent)) border-box; }

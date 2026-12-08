@@ -57,7 +57,7 @@
   background:
     radial-gradient(90% 70% at 85% 0%, rgba(255, 214, 170, .55), transparent 60%),
     radial-gradient(80% 70% at 0% 100%, rgba(150, 40, 0, .45), transparent 65%),
-    linear-gradient(155deg, #ff9a5c 0%, #ff5a1f 50%, #d8460f 100%);
+    linear-gradient(155deg, #ff9a5c 0%, var(--orange) 50%, #d8460f 100%);
 }
 .pd-glow {
   position: absolute;

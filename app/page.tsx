@@ -191,7 +191,7 @@ export default function Home() {
         <div className="hero-top">
           <HeroFloaters />
           <span className="eyebrow">{t("hero.eyebrow")}</span>
-          <h1 className="titre-fissure"><span className="fissure fissure-a">{t("hero.headlinePre")}</span><span className="stroke">{t("hero.headlineStroke")}</span><span className="fissure fissure-b">{t("hero.headlineMid")}<span className="accent">{t("hero.headlineAccent")}</span>{t("hero.headlinePost")}</span></h1>
+          <h1>{t("hero.headlinePre")}<span className="stroke">{t("hero.headlineStroke")}</span>{t("hero.headlineMid")}<span className="accent">{t("hero.headlineAccent")}</span>{t("hero.headlinePost")}</h1>
           <p className="sub">
             {t("hero.sub")}
           </p>
@@ -203,10 +203,10 @@ export default function Home() {
           </form>
           <div className="proof">{t("hero.proof")}</div>
           <div className="trial-note">{t("hero.trialNote")}</div>
-          <a className="trial-note" href="/demo" style={{ display: "block", textDecoration: "underline" }}>{t("hero.demoLink")}</a>
+          <a className="trial-note hero-demo-link" href="/demo">{t("hero.demoLink")}</a>
         </div>
 
-        {/* L'île 3D (vitrine) fait maintenant partie du hero, avec ses trois étapes. */}
+        {/* L'île 3D (vitrine) fait maintenant partie du hero, avec ses trois étapes (masquées sur téléphone, voir app/gen-end.css). */}
         <div className="hero-island">
           <div className="island-scene">
             <BrickyIsland
@@ -240,32 +240,33 @@ export default function Home() {
 
       <ReviewsBoard />
 
-      <section className="highlight-band">
+      {/* Titres sans animation d'apparition dans cette section (data-no-blur, voir BlurReveal). */}
+      <section className="highlight-band" data-no-blur>
         <div className="highlight-intro">
           <span className="eyebrow">{t("highlight1.eyebrow")}</span>
           <h2>{t("highlight1.title")}</h2>
         </div>
         <div className="highlight-grid">
           <div className="highlight-item">
-            <div className="highlight-item-top"><span className="highlight-icon">01</span><span className="highlight-tag">{t("highlight1.1.tag")}</span></div>
+            <div className="highlight-item-top"><span className="highlight-icon">1</span><span className="highlight-tag">{t("highlight1.1.tag")}</span></div>
             <h3>{t("highlight1.1.title")}</h3>
             <p>{t("highlight1.1.desc")}</p>
             <div className="highlight-stat">{t("highlight1.1.stat")}</div>
           </div>
           <div className="highlight-item">
-            <div className="highlight-item-top"><span className="highlight-icon">02</span><span className="highlight-tag">{t("highlight1.2.tag")}</span></div>
+            <div className="highlight-item-top"><span className="highlight-icon">2</span><span className="highlight-tag">{t("highlight1.2.tag")}</span></div>
             <h3>{t("highlight1.2.title")}</h3>
             <p>{t("highlight1.2.desc")}</p>
             <div className="highlight-stat">{t("highlight1.2.stat")}</div>
           </div>
           <div className="highlight-item">
-            <div className="highlight-item-top"><span className="highlight-icon">03</span><span className="highlight-tag">{t("highlight1.3.tag")}</span></div>
+            <div className="highlight-item-top"><span className="highlight-icon">3</span><span className="highlight-tag">{t("highlight1.3.tag")}</span></div>
             <h3>{t("highlight1.3.title")}</h3>
             <p>{t("highlight1.3.desc")}</p>
             <div className="highlight-stat">{t("highlight1.3.stat")}</div>
           </div>
           <div className="highlight-item">
-            <div className="highlight-item-top"><span className="highlight-icon">04</span><span className="highlight-tag">{t("highlight1.4.tag")}</span></div>
+            <div className="highlight-item-top"><span className="highlight-icon">4</span><span className="highlight-tag">{t("highlight1.4.tag")}</span></div>
             <h3>{t("highlight1.4.title")}</h3>
             <p>{t("highlight1.4.desc")}</p>
             <div className="highlight-stat">{t("highlight1.4.stat")}</div>
@@ -283,7 +284,7 @@ export default function Home() {
         <div className="highlight-grid">
           {(["1", "2", "3", "4"] as const).map((n) => (
             <div className="highlight-item" key={n}>
-              <div className="highlight-item-top"><span className="highlight-icon">0{n}</span><span className="highlight-tag">{t(`highlight2.${n}.tag`)}</span></div>
+              <div className="highlight-item-top"><span className="highlight-icon">{n}</span><span className="highlight-tag">{t(`highlight2.${n}.tag`)}</span></div>
               <h3>{t(`highlight2.${n}.title`)}</h3>
               <p>{t(`highlight2.${n}.desc`)}</p>
               {n === "3" ? (

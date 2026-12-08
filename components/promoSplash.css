@@ -31,7 +31,7 @@
 .ps-mascot-main { width: 52%; left: 24%; top: 13%; --r: -6deg; --dy: -14px; --t: 5.5s; }
 .ps-key { width: 34%; left: 58%; top: 37%; --r: -28deg; --dy: -12px; --t: 4.6s; --d: .25s; filter: drop-shadow(0 14px 16px rgba(80,45,0,.45)); }
 .ps-key-far { width: 18%; left: 8%; top: 9%; --r: 22deg; --d: .4s; --t: 7s; filter: blur(2.5px) drop-shadow(0 10px 10px rgba(0,0,0,.25)); opacity: .85; }
-.ps-confetti i { position: absolute; top: -6%; left: calc(4% + var(--i) * 6.8%); width: 7px; height: 12px; border-radius: 2px; background: #ff5a1f; opacity: .9; animation: ps-fall calc(7s + var(--i) * .37s) linear calc(var(--i) * -.83s) infinite; }
+.ps-confetti i { position: absolute; top: -6%; left: calc(4% + var(--i) * 6.8%); width: 7px; height: 12px; border-radius: 2px; background: var(--orange); opacity: .9; animation: ps-fall calc(7s + var(--i) * .37s) linear calc(var(--i) * -.83s) infinite; }
 .ps-confetti i:nth-child(3n) { background: #f2c14e; width: 6px; height: 9px; }
 .ps-confetti i:nth-child(4n) { background: #fff; opacity: .7; }
 @keyframes ps-fall { from { transform: translateY(0) rotate(0); } to { transform: translateY(70vh) rotate(540deg); } }
@@ -41,7 +41,7 @@
 .ps-ct-2 { width: 38%; left: 60%; top: 9%; --r: 12deg; --dy: -9px; --t: 5.2s; --d: .15s; }
 .ps-ct-3 { width: 30%; left: 64%; top: 33%; --r: -4deg; --dy: -11px; --t: 7s; --d: .3s; filter: blur(1.5px) drop-shadow(0 16px 18px rgba(0,0,0,.3)); }
 .ps-ct-4 { width: 62%; left: -16%; top: 41%; --r: 16deg; --dy: -8px; --t: 8s; --d: .45s; filter: blur(5px) drop-shadow(0 30px 30px rgba(0,0,0,.4)); opacity: .9; }
-.ps-badge { left: 22%; top: 31%; padding: 9px 16px; border-radius: 14px; font-size: 26px; font-weight: 800; letter-spacing: -.03em; color: #fff; background: #ff5a1f; box-shadow: 0 18px 30px -12px rgba(255,90,31,.7), inset 0 1px 0 rgba(255,255,255,.35); --r: -8deg; --dy: -10px; --t: 4.4s; --d: .5s; filter: none; }
+.ps-badge { left: 22%; top: 31%; padding: 9px 16px; border-radius: 14px; font-size: 26px; font-weight: 800; letter-spacing: -.03em; color: #fff; background: var(--orange); box-shadow: 0 18px 30px -12px rgba(255,90,31,.7), inset 0 1px 0 rgba(255,255,255,.35); --r: -8deg; --dy: -10px; --t: 4.4s; --d: .5s; filter: none; }
 
 /* Annonce : mascotte + conteneur au loin */
 .ps-mascot-hello { width: 46%; left: 50%; top: 10%; --r: 8deg; --dy: -12px; --t: 5s; }
@@ -62,7 +62,7 @@
 .ps-swipe-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding-left: 40px; font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; pointer-events: none; }
 .ps-swipe-label svg { animation: ps-nudge 1.6s ease-in-out infinite; opacity: .8; }
 @keyframes ps-nudge { 50% { transform: translateX(4px); } }
-.ps-knob { position: relative; z-index: 2; margin-left: 6px; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; border: 0; cursor: grab; touch-action: none; color: #fff; background: #ff5a1f; box-shadow: 0 8px 20px -6px rgba(255,90,31,.8), inset 0 1px 0 rgba(255,255,255,.35); }
+.ps-knob { position: relative; z-index: 2; margin-left: 6px; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; border: 0; cursor: grab; touch-action: none; color: #fff; background: var(--orange); box-shadow: 0 8px 20px -6px rgba(255,90,31,.8), inset 0 1px 0 rgba(255,255,255,.35); }
 .ps-knob:active { cursor: grabbing; }
 .ps-swipe.is-done .ps-knob { background: #1f8a4c; box-shadow: 0 8px 20px -6px rgba(31,138,76,.8); }
 
