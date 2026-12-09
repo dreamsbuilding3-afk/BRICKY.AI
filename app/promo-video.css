@@ -30,6 +30,9 @@
 @keyframes pvPulse { 50% { transform: scale(.55); opacity: .5; } }
 
 .pv-ctrl { position: absolute; left: 18px; bottom: 20px; display: flex; gap: 10px; }
+/* Pendant la lecture, les boutons s'effacent ; ils reviennent au survol, au clavier ou en pause. */
+.pv-ctrl { opacity: 0; transition: opacity .35s ease; }
+.pv-player:hover .pv-ctrl, .pv-ctrl:focus-within, .pv-player.is-paused .pv-ctrl { opacity: 1; }
 .pv-ctrl button {
   width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
   background: rgba(17, 17, 17, .62); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
