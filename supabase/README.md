@@ -56,6 +56,15 @@ Mesure **anonyme** du parcours d'achat : page Tarifs vue, clic sur un forfait ou
   group by 1, 2 order by visites desc;
   ```
 
+## 20261209100000_photos_biens
+
+Photos des biens dans « Mes biens » :
+
+- **Stockage privé `property-photos`** : une photo par bien, rangée `<user>/<bien>.jpg`, 5 Mo maximum (JPEG, PNG ou WebP).
+- **Accès** : chaque client ne voit et ne supprime que ses photos, et n'envoie une photo que pour un bien qui lui appartient.
+- **Tous les plans** y ont accès.
+- **Avant la migration** : les cartes s'affichent avec l'illustration du bien, et l'envoi d'une photo affiche un message d'attente.
+
 ### Tester sans toucher à la production
 
 ```bash

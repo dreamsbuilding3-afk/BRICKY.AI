@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import { illustrationKind, ILLUSTRATION_LABELS, type IllustrationKind } from "../lib/illustrations/propertyIllustrations";
+import { supabase } from "../lib/supabase/client";
+import { loadPropertyPhotos, uploadPropertyPhoto, removePropertyPhoto } from "../lib/propertyPhotos";
 import "./biensCarousel.css";
 
-// « Mes biens » en cartes flottantes qui défilent. Un appui ouvre la fiche du bien :
+// « Mes biens » en cartes photo qui défilent (photo du bien choisie par le client,
+// sinon l'illustration Bricky). Un appui ouvre la fiche du bien :
 // la carte s'agrandit jusqu'à la fiche (View Transitions du navigateur, sinon simple
 // glissement). Tout en CSS / transform : pas de moteur 3D, rien qui tourne en boucle.
 
@@ -70,11 +73,38 @@ function shortEur(n: number, compact = true) {
 }
 const score = (v: unknown) => { const n = num(v); return n == null ? null : Math.round(n); };
 
+// « il y a 3 jours »
+function ago(iso: string) {
+  const d = Math.floor((Date.now() - +new Date(iso)) / 86_400_000);
+  if (d <= 0) return "aujourd’hui";
+  if (d === 1) return "hier";
+  if (d < 14) return `il y a ${d} jours`;
+  if (d < 60) return `il y a ${Math.round(d / 7)} semaines`;
+  if (d < 365) return `il y a ${Math.round(d / 30)} mois`;
+  const y = Math.round(d / 365);
+  return `il y a ${y} an${y > 1 ? "s" : ""}`;
+}
+const BADGE: Record<Filter, string> = { interesting: "Bon plan", check: "À vérifier", unattractive: "Peu intéressant", none: "Non évalué", all: "" };
+
+const Star = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.9 6.45.75-4.8 4.4 1.3 6.35L12 17l-5.7 3.2 1.3-6.35-4.8-4.4 6.45-.75z" /></svg>
+);
+const Camera = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10.5H4z" /><circle cx="12" cy="13.3" r="3.3" /></svg>
+);
+
 const Pin = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
 );
 
-function Media({ kind, big = false }: { kind: IllustrationKind; big?: boolean }) {
+function Media({ kind, big = false, photo }: { kind: IllustrationKind; big?: boolean; photo?: string }) {
+  // La photo, plus une copie floue qui apparaît en fondu vers le bas (flou progressif sous le texte)
+  if (photo) return (
+    <span className="bc-photo-wrap">
+      <img className="bc-photo" src={photo} alt="" decoding="async" loading={big ? "eager" : "lazy"} draggable={false} />
+      <img className="bc-photo bc-photo-blur" src={photo} alt="" aria-hidden="true" decoding="async" loading={big ? "eager" : "lazy"} draggable={false} />
+    </span>
+  );
   return (
     <span className={"bc-media bc-k-" + kind + (big ? " bc-media-big" : "")}>
       <img src={`/img/biens-3d/${kind}.webp`} alt="" width={336} height={264} decoding="async" loading={big ? "eager" : "lazy"} draggable={false} />
@@ -94,6 +124,49 @@ export function BiensCarousel({ rows, canCompare, selected, onToggleCompare }: {
   const [openId, setOpenId] = useState<string | null>(null);
   const [tab, setTab] = useState<"apercu" | "chiffres">("apercu");
   const trackRef = useRef<HTMLDivElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [userId, setUserId] = useState("");
+  const [photos, setPhotos] = useState<Record<string, string>>({});
+  const [photoFor, setPhotoFor] = useState<string | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [photoMsg, setPhotoMsg] = useState("");
+
+  // Photos des biens (liens privés temporaires)
+  useEffect(() => {
+    let cancelled = false;
+    supabase.auth.getSession().then(async ({ data }) => {
+      const uid = data.session?.user.id;
+      if (!uid || cancelled) return;
+      setUserId(uid);
+      const map = await loadPropertyPhotos(uid);
+      if (!cancelled) setPhotos(map);
+    });
+    return () => { cancelled = true; };
+  }, []);
+
+  function pickPhoto(id: string) {
+    setPhotoFor(id);
+    setPhotoMsg("");
+    fileRef.current?.click();
+  }
+  async function onFile(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    const id = photoFor;
+    if (!file || !id || !userId) return;
+    setBusy(id);
+    const res = await uploadPropertyPhoto(userId, id, file);
+    setBusy(null);
+    if (res.url) setPhotos((p) => ({ ...p, [id]: res.url! }));
+    else setPhotoMsg(res.error ?? "Impossible d’enregistrer la photo.");
+  }
+  async function dropPhoto(id: string) {
+    if (!userId) return;
+    setBusy(id);
+    const ok = await removePropertyPhoto(userId, id);
+    setBusy(null);
+    if (ok) setPhotos((p) => { const n = { ...p }; delete n[id]; return n; });
+  }
   const closeRef = useRef<HTMLButtonElement>(null);
 
   const items = useMemo(() => rows.map((b) => {
@@ -169,6 +242,9 @@ export function BiensCarousel({ rows, canCompare, selected, onToggleCompare }: {
         ))}
       </div>
 
+      <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={onFile} />
+      {photoMsg && <p className="bc-photo-msg" role="status">{photoMsg}</p>}
+
       {shown.length === 0 ? (
         <p className="bc-empty">Aucun bien ne correspond.</p>
       ) : (
@@ -179,27 +255,48 @@ export function BiensCarousel({ rows, canCompare, selected, onToggleCompare }: {
             const s = score(a?.overall_score);
             return (
               <article key={b.id} className={"bc-card" + (isSel ? " is-selected" : "")} style={{ "--i": Math.min(i, 6) } as CSSProperties}>
-                <button type="button" className={"bc-card-hit bc-k-" + kind} onClick={() => openCard(b.id)} aria-label={`Ouvrir ${title}`}>
-                  <span className="bc-card-media" style={named ? ({ viewTransitionName: "bien-media" } as CSSProperties) : undefined}>
-                    <Media kind={kind} />
+                <button type="button" className={"bc-card-hit bc-k-" + kind + (photos[b.id] ? " has-photo" : " no-photo")} onClick={() => openCard(b.id)} aria-label={`Ouvrir ${title}`}>
+                  <span className={"bc-card-media" + (photos[b.id] ? "" : " is-art")} style={named ? ({ viewTransitionName: "bien-media" } as CSSProperties) : undefined}>
+                    <Media kind={kind} photo={photos[b.id]} />
                   </span>
-                  <span className="bc-kind">{ILLUSTRATION_LABELS[kind]}</span>
+                  <span className="bc-shade" aria-hidden="true" />
+                  <span className={"bc-badge bc-tag-" + v.key}><Star />{BADGE[v.key]}</span>
                   <span className="bc-info" style={named ? ({ viewTransitionName: "bien-info" } as CSSProperties) : undefined}>
-                    <span className="bc-title-row">
-                      <b>{title}</b>
-                      {b.price != null && <span className="bc-price-pill">{shortEur(b.price)}</span>}
+                    <span className="bc-price">Prix : {b.price != null ? eur(b.price) : "non indiqué"}</span>
+                    <span className="bc-mid">
+                      <span className="bc-names">
+                        <span>{title}</span>
+                        <span>{[b.address, b.city].filter(Boolean).join(", ") || ILLUSTRATION_LABELS[kind]}</span>
+                      </span>
+                      <span className="bc-stats">
+                        <span>
+                          <i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5" /><path d="M9 15l6-6M10 9h5v5" /></svg>{b.surface_m2 ? `${Math.round(b.surface_m2)} m²` : "—"}</i>
+                          <small>Surface</small>
+                        </span>
+                        {num(a?.gross) != null ? (
+                          <span>
+                            <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8" /><path d="M15 7h5v5" /></svg>{pct(a?.gross)}</i>
+                            <small>Rendement</small>
+                          </span>
+                        ) : (
+                          <span>
+                            <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z" /><path d="M10 20v-5h4v5" /></svg>{s ?? "—"}</i>
+                            <small>Score</small>
+                          </span>
+                        )}
+                      </span>
                     </span>
-                    <span className="bc-desc">
-                      {[b.city || "Ville non renseignée", b.surface_m2 ? `${b.surface_m2} m²` : null].filter(Boolean).join(" · ")}
-                      {a ? ` · analysé le ${new Date(a.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}` : " · pas encore analysé"}
-                    </span>
-                    <span className="bc-tags">
-                      {s != null && <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" /></svg>{s}</span>}
-                      <span className={"bc-tag-v bc-tag-" + v.key}>{v.label}</span>
-                      {b.price != null && b.surface_m2 ? <span>{shortEur(b.price / b.surface_m2, false)}/m²</span> : null}
-                    </span>
-                    <span className="bc-btn">Voir le bien</span>
+                    <span className="bc-foot">Par <em>•</em> <u>Bricky</u> <time>{ago(a?.created_at ?? b.created_at)}</time></span>
                   </span>
+                </button>
+                <button
+                  type="button"
+                  className={"bc-photo-btn" + (busy === b.id ? " is-busy" : "")}
+                  onClick={() => pickPhoto(b.id)}
+                  aria-label={photos[b.id] ? "Changer la photo du bien" : "Ajouter une photo du bien"}
+                  title={photos[b.id] ? "Changer la photo" : "Ajouter une photo"}
+                >
+                  <Camera />
                 </button>
                 <button
                   type="button"
@@ -221,10 +318,13 @@ export function BiensCarousel({ rows, canCompare, selected, onToggleCompare }: {
       {open && (
         <div className="bc-sheet-wrap" onClick={closeCard}>
           <div className="bc-sheet" role="dialog" aria-modal="true" aria-label={open.title} onClick={(e) => e.stopPropagation()}>
-            <div className={"bc-sheet-media bc-k-" + open.kind} style={{ viewTransitionName: "bien-media" } as CSSProperties}>
-              <Media kind={open.kind} big />
+            <div className={"bc-sheet-media bc-k-" + open.kind + (photos[open.b.id] ? " has-photo" : "")} style={{ viewTransitionName: "bien-media" } as CSSProperties}>
+              <Media kind={open.kind} big photo={photos[open.b.id]} />
               <button type="button" className="bc-round bc-back" onClick={closeCard} ref={closeRef} aria-label="Fermer">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+              </button>
+              <button type="button" className={"bc-round bc-cam" + (busy === open.b.id ? " is-busy" : "")} onClick={() => pickPhoto(open.b.id)} aria-label={photos[open.b.id] ? "Changer la photo" : "Ajouter une photo"} title={photos[open.b.id] ? "Changer la photo" : "Ajouter une photo"}>
+                <Camera />
               </button>
               <a className="bc-round bc-dossier" href="/dossiers" aria-label="Voir dans Mes dossiers" title="Mes dossiers">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5" /></svg>
@@ -270,6 +370,12 @@ export function BiensCarousel({ rows, canCompare, selected, onToggleCompare }: {
                   <div><dt>Cash-flow</dt><dd className={(num(open.a?.cashflow) ?? 0) < 0 ? "bc-neg" : ""}>{num(open.a?.cashflow) == null ? "—" : `${eur(open.a?.cashflow)}/mois`}</dd></div>
                 </dl>
               )}
+
+              <div className="bc-photo-row">
+                <button type="button" onClick={() => pickPhoto(open.b.id)}><Camera />{photos[open.b.id] ? "Changer la photo" : "Ajouter une photo du bien"}</button>
+                {photos[open.b.id] && <button type="button" className="bc-photo-del" onClick={() => dropPhoto(open.b.id)}>Retirer</button>}
+              </div>
+              {photoMsg && <p className="bc-photo-msg" role="status">{photoMsg}</p>}
 
               <a className="bc-cta" href={`/analyze?property_id=${open.b.id}`}>
                 Ouvrir l&apos;analyse

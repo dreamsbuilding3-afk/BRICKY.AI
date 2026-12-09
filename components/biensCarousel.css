@@ -34,7 +34,7 @@
 
 /* Piste qui défile (accrochage carte par carte) */
 .bc-track {
-  --cw: 264px;
+  --cw: 336px;
   display: flex; gap: 18px; overflow-x: auto; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory; scroll-padding-inline: 4px;
   padding: 18px 4px 34px; margin: 0 -4px; scrollbar-width: none;
@@ -46,20 +46,21 @@
 
 /* Carte flottante : l'image se fond dans une couleur profonde, le texte est posé dessus */
 .bc-card {
-  position: relative; flex: 0 0 var(--cw); height: calc(var(--cw) * 1.5); scroll-snap-align: start;
+  position: relative; flex: 0 0 var(--cw); height: calc(var(--cw) * 1.36); scroll-snap-align: start;
   animation: bc-in .6s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 70ms) backwards;
 }
 .bc-card-hit {
   position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; text-align: left; color: #fff;
-  border-radius: 30px; overflow: hidden; cursor: pointer; background: var(--bc-deep);
+  border-radius: 26px; overflow: hidden; cursor: pointer; background: var(--bc-deep); isolation: isolate;
   box-shadow: inset 0 0 0 1px rgba(var(--glow), .3), 0 2px 6px rgba(17,17,17,.08), 0 30px 54px -24px rgba(17,17,17,.6), 0 18px 60px -18px rgba(var(--glow), .55);
   transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease;
 }
 .bc-card-hit:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px rgba(var(--glow), .32), 0 2px 6px rgba(17,17,17,.08), 0 40px 64px -24px rgba(17,17,17,.75), 0 0 40px -14px rgba(var(--glow), .45); }
 .bc-card-hit:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
 .bc-card.is-selected .bc-card-hit { box-shadow: 0 0 0 3px var(--accent), 0 30px 54px -24px rgba(17,17,17,.7); }
-.bc-card-media { position: absolute; left: 0; right: 0; top: 0; height: 66%; display: block; }
-.bc-card-media::after {
+.bc-card-media { position: absolute; inset: 0; display: block; }
+.bc-card-media.is-art { bottom: 34%; }
+.bc-card-media.is-art::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to bottom, rgba(30,24,22,0) 62%, var(--bc-deep) 98%);
 }
@@ -96,7 +97,7 @@
 }
 .bc-kind { top: 16px; right: 16px; height: 30px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 .bc-compare {
-  position: absolute; z-index: 3; top: 14px; left: 14px; width: 36px; height: 36px; border-radius: 50%;
+  position: absolute; z-index: 3; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%;
   display: grid; place-items: center; border: 1px solid rgba(255,255,255,.16); color: #fff;
   background: rgba(255,255,255,.1); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
@@ -104,26 +105,72 @@
 .bc-compare.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
 .bc-compare.is-locked { opacity: .75; }
 
-/* Texte posé directement sur la carte */
-.bc-info { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: 9px; padding: 0 16px 16px; }
-.bc-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.bc-title-row b { font-size: 18px; line-height: 1.22; letter-spacing: -.02em; text-shadow: 0 1px 12px rgba(0,0,0,.25);
-  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.bc-price-pill { flex: none; margin-top: 1px; padding: 5px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; white-space: nowrap;
-  background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.22); }
-.bc-desc { color: rgba(255,255,255,.78); font-size: 12.5px; line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.bc-tags { display: flex; flex-wrap: nowrap; gap: 6px; overflow: hidden; -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
-.bc-tags > span { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.18); white-space: nowrap; }
-.bc-tags svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
-.bc-tags .bc-tag-v::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dot, #fff); }
+/* Photo du bien, plein cadre */
+.bc-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.bc-card-hit:hover .bc-photo { transform: scale(1.045); }
+
+/* Bas de carte : la photo se floute en fondu (copie floue masquée) et s'assombrit sous le texte */
+.bc-photo-wrap { position: absolute; inset: 0; display: block; overflow: hidden; }
+.bc-photo-blur { filter: blur(18px) saturate(1.15); transform: scale(1.12);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 38%, rgba(0,0,0,.6) 56%, #000 72%);
+  mask-image: linear-gradient(to bottom, transparent 38%, rgba(0,0,0,.6) 56%, #000 72%); }
+.bc-card-hit:hover .bc-photo-blur { transform: scale(1.16); }
+.bc-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(10, 8, 6, 0) 0%, rgba(10, 8, 6, .22) 40%, rgba(10, 8, 6, .6) 100%); }
+
+/* Pastille blanche en haut à gauche */
+.bc-badge { position: absolute; z-index: 2; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 6px;
+  height: 30px; padding: 0 12px 0 10px; border-radius: 999px; background: #fff; color: #111;
+  font-size: 12.5px; font-weight: 600; letter-spacing: -.01em; box-shadow: 0 6px 16px -8px rgba(0,0,0,.35); }
+.bc-badge svg { width: 14px; height: 14px; fill: var(--dot, #ffb020); }
+.bc-badge.bc-tag-interesting { --dot: #ffb020; }
+.bc-badge.bc-tag-check { --dot: #ff8a3d; }
+.bc-badge.bc-tag-unattractive { --dot: #e5484d; }
+.bc-badge.bc-tag-none { --dot: #b9b5ab; }
+
+/* Bouton photo (à gauche du bouton comparer) */
+.bc-photo-btn { position: absolute; z-index: 3; top: 14px; right: 58px; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; border: 1px solid rgba(255,255,255,.18); color: #fff; cursor: pointer;
+  background: rgba(255,255,255,.12); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  opacity: 0; transition: opacity .25s ease, background .2s ease; }
+.bc-card:hover .bc-photo-btn, .bc-photo-btn:focus-visible, .bc-photo-btn.is-busy { opacity: 1; }
+.bc-photo-btn:hover { background: rgba(255,255,255,.26); }
+.bc-photo-btn svg, .bc-cam svg, .bc-photo-row svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.bc-photo-btn.is-busy, .bc-cam.is-busy { animation: bc-pulse 1s ease-in-out infinite; }
+@media (hover: none) { .bc-photo-btn { opacity: 1; } }
+@keyframes bc-pulse { 50% { opacity: .45; } }
+
+/* Texte posé sur la photo */
+.bc-info { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; padding: 0 18px 16px; }
+.bc-price { font-size: 21px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; color: #fff; text-shadow: 0 1px 14px rgba(0,0,0,.25); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bc-mid { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.bc-names { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bc-names span { font-size: 14px; line-height: 1.38; color: rgba(255,255,255,.74); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bc-stats { flex: none; display: flex; align-items: stretch; }
+.bc-stats > span { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 9px; }
+.bc-stats > span + span { border-left: 1px solid rgba(255,255,255,.26); }
+.bc-stats > span:last-child { padding-right: 0; }
+.bc-stats i { display: inline-flex; align-items: center; gap: 5px; font-style: normal; font-size: 15px; font-weight: 600; color: #fff; white-space: nowrap; }
+.bc-stats i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bc-stats small { margin-top: 2px; font-size: 12px; color: rgba(255,255,255,.62); }
+.bc-foot { margin-top: 14px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.2); font-size: 12.5px; color: rgba(255,255,255,.62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bc-foot em { font-style: normal; margin: 0 2px; }
+.bc-foot u { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.bc-foot time { margin-left: 6px; }
+
 .bc-tag-interesting { --dot: #5ee08a; }
 .bc-tag-check { --dot: #ffc061; }
 .bc-tag-unattractive { --dot: #ff8a8a; }
 .bc-tag-none { --dot: rgba(255,255,255,.7); }
-.bc-btn { display: flex; align-items: center; justify-content: center; height: 44px; margin-top: 4px; border-radius: 999px;
-  background: #fff; color: #111; font-size: 14.5px; font-weight: 700; transition: transform .2s ease; }
-.bc-card-hit:hover .bc-btn { transform: scale(1.02); }
+
+/* Fiche : photo du bien */
+.bc-cam { right: 62px; cursor: pointer; }
+.bc-photo-row { display: flex; gap: 8px; margin-top: 18px; }
+.bc-photo-row button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface, #fff); color: var(--ink); font-size: 13.5px; font-weight: 600; }
+.bc-photo-row .bc-photo-del { color: var(--text-muted, #666); }
+.bc-photo-msg { margin: 10px 2px 0; font-size: 13px; color: #b4471b; }
 
 .bc-city { display: inline-flex; align-items: center; gap: 4px; min-width: 0; font-size: 12.5px; color: rgba(255,255,255,.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bc-city svg { width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; }
@@ -193,7 +240,7 @@
 
 /* Mobile : cartes plus larges, fiche plein écran */
 @media (max-width: 640px) {
-  .bc-track { --cw: 72vw; gap: 14px; }
+  .bc-track { --cw: 80vw; gap: 14px; }
   .bc-head h2 { font-size: 21px; }
   .bc-arrows { display: none; }
   .bc-sheet-wrap { padding: 0; place-items: end center; }
@@ -300,3 +347,26 @@
 .bc-card .bc-compare { box-shadow: inset 0 0 0 1px var(--bc-chip-edge, rgba(17,17,17,.1)), 0 6px 14px -8px rgba(17, 17, 17, .35); background: rgba(255, 255, 255, .78); color: #111; border: 0; }
 [data-theme="dark"] .bc-card .bc-compare { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); color: #f1efe8; }
 .bc-card .bc-compare.is-on { background: var(--accent); color: #fff; box-shadow: none; }
+
+/* =====================================================================
+   Cartes photo (« Mes biens ») : photo plein cadre, texte blanc.
+   Sans photo, l'illustration reste sur le verre et le bas s'assombrit pour le texte.
+   ===================================================================== */
+.bc-card-hit { color: #fff; }
+.bc-card-hit.has-photo { background: #1e1816; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.bc-card-hit.has-photo::before { display: none; }
+.bc-card-hit.no-photo .bc-shade { height: 66%;
+  background: linear-gradient(to bottom, rgba(24, 19, 15, 0) 0%, rgba(24, 19, 15, .55) 30%, rgba(24, 19, 15, .9) 62%, rgba(24, 19, 15, .96) 100%); }
+.bc-card-hit.no-photo .bc-card-media.is-art { bottom: 30%; }
+
+/* Fiche ouverte avec photo : photo plein cadre, texte blanc sur fondu sombre */
+.bc-sheet-media.has-photo { background: #1e1816; }
+.bc-sheet-media.has-photo::before { display: none; }
+.bc-sheet-media.has-photo::after { display: block; z-index: 1;
+  background: linear-gradient(to bottom, rgba(10, 8, 6, 0) 40%, rgba(10, 8, 6, .55) 68%, rgba(10, 8, 6, .82) 100%); }
+.bc-sheet-media.has-photo .bc-photo-wrap { z-index: 0; }
+.bc-sheet-media.has-photo .bc-head-info { color: #fff; }
+.bc-sheet-media.has-photo .bc-head-info .bc-city, .bc-sheet-media.has-photo .bc-head-stats > span { color: rgba(255, 255, 255, .7); }
+.bc-sheet-media.has-photo .bc-head-stats b { color: #fff; }
+.bc-sheet-media.has-photo .bc-head-stats, .bc-sheet-media.has-photo .bc-head-stats > span + span { border-color: rgba(255, 255, 255, .2); }
+.bc-sheet-media.has-photo .bc-photo-blur { -webkit-mask-image: linear-gradient(to bottom, transparent 45%, #000 78%); mask-image: linear-gradient(to bottom, transparent 45%, #000 78%); }

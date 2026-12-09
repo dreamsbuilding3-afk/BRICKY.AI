@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase/client";
+import { deleteAllPropertyPhotos } from "../../lib/propertyPhotos";
 import { AppNav } from "../../components/AppNav";
 
 export default function AccountPage() {
@@ -80,6 +81,7 @@ export default function AccountPage() {
         const paths = (files ?? []).map((f) => `${uid}/${folder.name}/${f.name}`);
         if (paths.length) await bucket.remove(paths);
       }
+      await deleteAllPropertyPhotos(uid);
     } catch {
       // Stockage indisponible : on supprime quand même le compte.
     }
