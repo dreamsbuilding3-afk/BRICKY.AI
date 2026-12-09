@@ -29,29 +29,118 @@
 .pv-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pvPulse 1.6s ease-in-out infinite; }
 @keyframes pvPulse { 50% { transform: scale(.55); opacity: .5; } }
 
-.pv-ctrl { position: absolute; left: 18px; bottom: 20px; display: flex; gap: 10px; }
-/* Pendant la lecture, les boutons s'effacent ; ils reviennent au survol, au clavier ou en pause. */
+/* ===== Commandes en verre ===== */
+.pv-ctrl { position: absolute; bottom: 18px; display: flex; align-items: center; gap: 9px; z-index: 2; }
+.pv-ctrl-l { left: 18px; }
+.pv-ctrl-r { right: 18px; }
+/* Pendant la lecture, les commandes s'effacent ; elles reviennent au survol, au clavier ou en pause.
+   Tant que le son n'a jamais été activé, la glissière reste visible (elle sert d'« Activer le son »). */
 .pv-ctrl { opacity: 0; transition: opacity .35s ease; }
 .pv-player:hover .pv-ctrl, .pv-ctrl:focus-within, .pv-player.is-paused .pv-ctrl { opacity: 1; }
-.pv-ctrl button {
-  width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
-  background: rgba(17, 17, 17, .62); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+.pv-player.is-silent .pv-ctrl-r { opacity: 1; }
+.pv-player.is-silent .pv-full { opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.pv-player.is-silent:hover .pv-full, .pv-player.is-silent.is-paused .pv-full, .pv-player.is-silent .pv-ctrl-r:focus-within .pv-full { opacity: 1; pointer-events: auto; }
+
+/* Lecture / pause : interrupteur ON / OFF, bouton en verre et lueur orange */
+.pv-switch {
+  --w: 164px; --h: 42px; --kw: 94px;
+  position: relative; width: var(--w); height: var(--h); padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(180deg, #2a2a2d, #141416 70%);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, .7), inset 0 0 0 1.5px rgba(255, 255, 255, .07), inset 0 -1px 0 rgba(255, 255, 255, .06),
+    0 16px 34px -14px rgba(0, 0, 0, .65);
+  -webkit-tap-highlight-color: transparent;
+}
+.pv-switch:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.pv-sw-lbl {
+  position: absolute; top: 50%; transform: translateY(-50%); font: 600 14px/1 Inter, sans-serif; letter-spacing: .03em;
+  color: #ececee; transition: opacity .3s ease;
+}
+.pv-sw-on { left: 18px; opacity: 0; }
+.pv-sw-off { right: 20px; opacity: 1; color: #9a9aa0; }
+.pv-switch.is-on .pv-sw-on { opacity: 1; }
+.pv-switch.is-on .pv-sw-off { opacity: 0; }
+.pv-sw-knob {
+  position: absolute; top: 3px; bottom: 3px; left: 3px; width: var(--kw); border-radius: 999px;
+  background: linear-gradient(100deg, rgba(150, 150, 158, .38), rgba(255, 255, 255, .16) 55%, rgba(255, 255, 255, .1));
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), inset 0 -2px 4px rgba(0, 0, 0, .18), inset 0 0 0 1px rgba(255, 255, 255, .2),
+    0 6px 14px -6px rgba(0, 0, 0, .55);
+  transition: left .5s cubic-bezier(.45, 1.45, .4, 1), background .4s ease;
+}
+/* la boule orange lumineuse derrière le bord gauche du bouton */
+.pv-sw-knob::before {
+  content: ""; position: absolute; z-index: -1; left: calc(var(--h) * -.36); top: 50%; width: calc(var(--h) * .8); height: calc(var(--h) * .8);
+  border-radius: 50%; transform: translateY(-50%) scale(.6); opacity: 0;
+  background: radial-gradient(circle at 45% 45%, #ffb072, #ff6a1f 45%, #ff4d0f 70%);
+  box-shadow: 0 0 22px 6px rgba(255, 98, 26, .7), 0 0 50px 12px rgba(255, 90, 31, .35);
+  transition: opacity .4s ease, transform .5s cubic-bezier(.45, 1.45, .4, 1);
+}
+.pv-switch.is-on .pv-sw-knob {
+  left: calc(var(--w) - var(--kw) - 3px);
+  background: linear-gradient(100deg, rgba(255, 112, 38, .78), rgba(255, 150, 100, .42) 38%, rgba(255, 255, 255, .2) 72%, rgba(255, 255, 255, .14));
+}
+.pv-switch.is-on .pv-sw-knob::before { opacity: 1; transform: translateY(-50%) scale(1); }
+/* petits picots 5 × 3 */
+.pv-sw-dots {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  display: grid; grid-template-columns: repeat(5, 3px); gap: 3.5px 4.5px;
+}
+.pv-sw-dots i {
+  width: 3px; height: 3px; border-radius: 50%; background: rgba(255, 255, 255, .7);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .25), inset 0 -1px 0 rgba(0, 0, 0, .15);
+}
+/* capuchon rond strié */
+.pv-sw-cap {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: calc(var(--h) - 14px); height: calc(var(--h) - 14px); border-radius: 50%;
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .2) 0 2px, transparent 2px 5px),
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .55), rgba(255, 255, 255, .14) 55%, rgba(255, 255, 255, .06));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4), inset 0 -2px 4px rgba(0, 0, 0, .12), 0 2px 6px rgba(0, 0, 0, .2);
+}
+
+/* Volume : grande capsule de verre fumé, le remplissage (verre plus clair) suit le niveau */
+.pv-vol {
+  --v: .7; --h: 42px; --min: 78px;
+  position: relative; width: 178px; height: var(--h); border-radius: 999px; cursor: pointer; touch-action: none;
+  background: linear-gradient(180deg, rgba(34, 34, 38, .62), rgba(16, 16, 18, .7));
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), inset 0 0 0 1px rgba(255, 255, 255, .2), 0 16px 34px -14px rgba(0, 0, 0, .55);
+  -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.pv-vol:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.pv-vol-fill {
+  position: absolute; left: 4px; top: 4px; bottom: 4px; border-radius: 999px;
+  width: calc(var(--min) + (100% - 8px - var(--min)) * var(--v));
+  display: flex; align-items: center; gap: 7px; padding-left: 13px; overflow: hidden;
+  color: #fff; font: 600 15px/1 Inter, sans-serif; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 0 0 1px rgba(255, 255, 255, .22), 0 4px 12px -4px rgba(0, 0, 0, .35);
+  transition: width .18s ease;
+}
+.pv-vol-fill svg { width: 17px; height: 17px; flex: none; }
+.pv-vol-fill b { font-weight: 600; }
+/* reflet lumineux au bout du remplissage, comme une bille de verre */
+.pv-vol-shine {
+  position: absolute; right: 6px; top: 50%; width: 22px; height: 22px; transform: translate(0, -50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, .95), rgba(220, 230, 255, .45) 30%, rgba(255, 255, 255, 0) 68%);
+  filter: blur(1px);
+}
+.pv-vol:hover .pv-vol-fill { background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .11)); }
+/* avant la première activation : la capsule entière dit « Activer le son », avec une lueur orange */
+.pv-vol.is-cta .pv-vol-fill { background: linear-gradient(100deg, rgba(255, 106, 31, .7), rgba(255, 150, 100, .35) 55%, rgba(255, 255, 255, .12)); }
+.pv-vol.is-cta .pv-vol-fill b { font-size: 13px; }
+
+.pv-full {
+  width: 42px; height: 42px; border: 0; border-radius: 15px; cursor: pointer; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(180deg, rgba(34, 34, 38, .62), rgba(16, 16, 18, .7));
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), inset 0 0 0 1px rgba(255, 255, 255, .2), 0 16px 34px -14px rgba(0, 0, 0, .55);
   transition: transform .2s ease, background .2s ease;
 }
-.pv-ctrl button:hover { transform: scale(1.06); background: var(--accent); }
-.pv-ctrl button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.pv-ctrl svg { width: 20px; height: 20px; }
-/* « Activer le son » : pilule visible tant que la vidéo est muette */
-.pv-sound {
-  position: absolute; right: 18px; bottom: 20px; display: inline-flex; align-items: center; gap: 9px;
-  padding: 11px 18px 11px 14px; border: 0; border-radius: 999px; cursor: pointer;
-  background: rgba(17, 17, 17, .62); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  font: 700 14px/1 Inter, sans-serif; letter-spacing: -.01em; white-space: nowrap;
-  transition: transform .2s ease, background .2s ease;
-}
-.pv-sound:hover { transform: scale(1.04); background: var(--accent); }
-.pv-sound:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.pv-sound svg { width: 19px; height: 19px; }
+.pv-full:hover { transform: scale(1.05); background: linear-gradient(180deg, rgba(255, 106, 31, .75), rgba(255, 90, 31, .6)); }
+.pv-full:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.pv-full svg { width: 17px; height: 17px; }
+
 .pv-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(17, 17, 17, .08); }
 .pv-progress span { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
 
@@ -63,11 +152,26 @@
   .pv { padding: 22px 14px 56px; }
   .pv-player { border-radius: 20px; }
   .pv-badge { top: 10px; right: 10px; padding: 7px 11px; font-size: 12px; }
-  .pv-ctrl { left: 10px; bottom: 12px; gap: 8px; }
-  .pv-ctrl button { width: 36px; height: 36px; }
-  .pv-ctrl svg { width: 16px; height: 16px; }
-  .pv-sound { right: 10px; bottom: 12px; padding: 8px 12px 8px 10px; font-size: 12px; gap: 6px; }
-  .pv-sound svg { width: 15px; height: 15px; }
+  .pv-ctrl { bottom: 9px; gap: 5px; }
+  .pv-ctrl-l { left: 10px; }
+  .pv-ctrl-r { right: 10px; }
+  .pv-switch { --w: 100px; --h: 28px; --kw: 58px; }
+  .pv-sw-lbl { font-size: 9.5px; }
+  .pv-sw-on { left: 11px; }
+  .pv-sw-off { right: 11px; }
+  .pv-sw-knob { top: 2px; bottom: 2px; left: 2px; }
+  .pv-switch.is-on .pv-sw-knob { left: calc(var(--w) - var(--kw) - 2px); }
+  .pv-sw-cap { width: calc(var(--h) - 9px); height: calc(var(--h) - 9px); }
+  .pv-sw-dots { left: 7px; grid-template-columns: repeat(5, 2px); gap: 2px 3px; }
+  .pv-sw-dots i { width: 2px; height: 2px; }
+  .pv-sw-cap { right: 3px; }
+  .pv-vol { --h: 28px; --min: 50px; width: 108px; }
+  .pv-vol-fill { left: 3px; top: 3px; bottom: 3px; padding-left: 8px; gap: 4px; font-size: 11px; width: calc(var(--min) + (100% - 6px - var(--min)) * var(--v)); }
+  .pv-vol-fill svg { width: 13px; height: 13px; }
+  .pv-vol.is-cta .pv-vol-fill b { font-size: 9.5px; }
+  .pv-vol-shine { width: 14px; height: 14px; right: 3px; }
+  .pv-full { width: 28px; height: 28px; border-radius: 10px; }
+  .pv-full svg { width: 13px; height: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) { .pv-badge i { animation: none; } }
