@@ -36,9 +36,4 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-
-  /* Petit fantôme qui flotte derrière la page : le halo en mode sombre était un filtre
-     recalculé à chaque image de son animation. On garde le fantôme, sans le halo. */
-  [data-theme="dark"] .bricky-ghost { filter: none; }
-  .bricky-ghost { contain: strict; }
 }

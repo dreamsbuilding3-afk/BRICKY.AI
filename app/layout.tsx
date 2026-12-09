@@ -11,7 +11,6 @@ import "./mobile-fluide.css";
 import SplashScreen from "../components/SplashScreen";
 import { LocaleProvider } from "../components/LocaleProvider";
 import { SiteTools } from "../components/SiteTools";
-import { BrickyGhost } from "../components/BrickyGhost";
 import { PauseOffscreen } from "../components/PauseOffscreen";
 import { BlurReveal } from "../components/BlurReveal";
 
@@ -75,7 +74,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <LocaleProvider>
           <SplashScreen />
-          <BrickyGhost />
           <SiteTools />
           {children}
         </LocaleProvider>

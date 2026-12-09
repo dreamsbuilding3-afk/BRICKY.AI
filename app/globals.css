@@ -19,6 +19,7 @@ a.navlink:hover { color: var(--ink); }
 .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; }
 h1 { margin: 24px auto 18px; max-width: 850px; font-size: clamp(48px, 7vw, 88px); line-height: .96; letter-spacing: -.065em; font-weight: 800; }
 h1 .accent { color: var(--accent); }
+h1 .nowrap { white-space: nowrap; }
 h1 .stroke { color: transparent; -webkit-text-stroke: 2px var(--ink); text-stroke: 2px var(--ink); }
 .sub { max-width: 650px; margin: 0 auto 38px; color: #666; font-size: 18px; line-height: 1.55; }
 .analyzer { max-width: 760px; margin: 0 auto; padding: 8px; border: 1.5px solid rgba(17,17,17,.12); background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.8)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 18px; box-shadow: 0 1px 1px rgba(17,17,17,.04), 0 14px 32px -12px rgba(17,17,17,.22); display: flex; gap: 8px; }
@@ -1693,59 +1694,6 @@ body::before {
 }
 
 
-/* Éléments flottants verre dépoli 3D dans le hero (rotation lente et nette) */
-.hero-floaters { position: absolute; top: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%); pointer-events: none; z-index: -1; overflow: visible; perspective: 1600px; transform-style: preserve-3d; }
-.hero-float { position: absolute; overflow: hidden; display: flex; align-items: center; justify-content: center; min-width: 160px; min-height: 82px; padding: 18px 28px; border-radius: 20px; background: linear-gradient(150deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,.2) 45%, rgba(255,255,255,.42) 100%); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); border: 1px solid rgba(255,255,255,.55); box-shadow: 0 22px 40px rgba(17,17,17,.16), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(17,17,17,.08), inset 0 -14px 18px rgba(255,255,255,.1); font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); text-align: center; white-space: nowrap; transform-style: preserve-3d; will-change: transform; }
-.hero-float-shine { position: absolute; top: -80%; left: -50%; width: 45%; height: 260%; background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.75) 45%, rgba(255,255,255,0) 65%); transform: rotate(18deg); pointer-events: none; }
-.hero-float-dot { position: absolute; top: 12px; right: 14px; width: 6px; height: 6px; border-radius: 50%; opacity: .8; }
-.hero-float-accent .hero-float-dot { background: var(--accent); }
-.hero-float-blue .hero-float-dot { background: #2563eb; }
-.hero-float-green .hero-float-dot { background: #16a34a; }
-.hero-float-amber .hero-float-dot { background: #d97706; }
-.hero-float-1 { animation: heroFloat3D-1 7.5s ease-in-out infinite; }
-.hero-float-2 { animation: heroFloat3D-2 8.5s ease-in-out infinite; animation-delay: -2s; }
-.hero-float-3 { animation: heroFloat3D-3 7s ease-in-out infinite; animation-delay: -3.5s; }
-.hero-float-4 { animation: heroFloat3D-4 9s ease-in-out infinite; animation-delay: -5s; }
-@keyframes heroFloat3D-1 {
-  0%, 100% { transform: rotate(-2deg) perspective(1100px) rotateX(7deg) rotateY(-38deg) translate3d(0, 4px, 0); }
-  50% { transform: rotate(-2deg) perspective(1100px) rotateX(-6deg) rotateY(36deg) translate3d(0, -26px, 44px); }
-}
-@keyframes heroFloat3D-2 {
-  0%, 100% { transform: rotate(2deg) perspective(1100px) rotateX(-7deg) rotateY(37deg) translate3d(0, -4px, 0); }
-  50% { transform: rotate(2deg) perspective(1100px) rotateX(6deg) rotateY(-35deg) translate3d(0, -30px, -40px); }
-}
-@keyframes heroFloat3D-3 {
-  0%, 100% { transform: rotate(-1.6deg) perspective(1100px) rotateX(6deg) rotateY(-36deg) translate3d(0, 3px, 0); }
-  50% { transform: rotate(-1.6deg) perspective(1100px) rotateX(-7deg) rotateY(38deg) translate3d(0, -22px, 38px); }
-}
-@keyframes heroFloat3D-4 {
-  0%, 100% { transform: rotate(1.6deg) perspective(1100px) rotateX(-6deg) rotateY(39deg) translate3d(0, -3px, 0); }
-  50% { transform: rotate(1.6deg) perspective(1100px) rotateX(7deg) rotateY(-37deg) translate3d(0, -28px, -34px); }
-}
-/* Entrée à l'ouverture : les cartes sortent de derrière le titre (--fx/--fy, calculés une fois
-   en JS) puis se posent à leur place. Une seule animation, transform + opacity uniquement. */
-.hero-float-slot { position: absolute; }
-.hero-float-slot > .hero-float { position: relative; }
-.hero-floaters-wait .hero-float-slot { opacity: 0; }
-.hero-floaters-enter .hero-float-slot {
-  animation: heroFloatEnter 1.15s cubic-bezier(.2, 1.25, .35, 1) both;
-  animation-delay: calc(var(--i, 0) * 110ms);
-  will-change: transform, opacity;
-}
-@keyframes heroFloatEnter {
-  0% { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 0)) scale(.3); }
-  30% { opacity: 1; }
-  100% { opacity: 1; transform: none; }
-}
-@media (max-width: 1100px) {
-  .hero-floaters { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-float-1, .hero-float-2, .hero-float-3, .hero-float-4 { animation: none; }
-  .hero-floaters-wait .hero-float-slot { opacity: 1; }
-  .hero-floaters-enter .hero-float-slot { animation: none; }
-}
-
 /* ===== Bandeau exemple / demo (page /demo) ===== */
 .demo-disclaimer { display: flex; align-items: center; gap: 12px; background: rgba(255,90,31,.08); border: 1px solid rgba(255,90,31,.28); border-radius: 14px; padding: 14px 18px; margin-bottom: 20px; font-size: 13.5px; color: #6b3a1f; line-height: 1.5; }
 .demo-disclaimer b { color: var(--accent-dark); }
@@ -2777,49 +2725,6 @@ label.auto-filled input, label.auto-filled select { border-color: rgba(22,163,74
 [data-theme="dark"] .compare-brick-slot { border-color: rgba(255,255,255,.22); }
 [data-theme="dark"] .compare-brick-go:disabled { background: #2a2a2a; color: #77746c; }
 
-/* ---- Mascotte fantôme orange qui erre en fond (mobile uniquement) ---- */
-.bricky-ghost { display: none; }
-@media (max-width: 720px) {
-  .bricky-ghost {
-    display: block; position: fixed; left: 0; top: 0; z-index: -1; pointer-events: none;
-    width: 112px; height: 112px; opacity: 0;
-    animation: bricky-ghost-wander 34s ease-in-out infinite;
-    will-change: transform, opacity;
-  }
-  .bricky-ghost-face { width: 100%; height: 100%; animation: bricky-ghost-face 34s linear infinite; }
-  .bricky-ghost img {
-    display: block; width: 100%; height: 100%;
-    -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 90%); mask-image: linear-gradient(180deg, #000 58%, transparent 90%);
-    animation: bricky-ghost-bob 3.2s ease-in-out infinite;
-  }
-}
-@keyframes bricky-ghost-wander {
-  0%   { transform: translate(-110px, 70vh); opacity: 0; }
-  6%   { opacity: .34; }
-  16%  { transform: translate(30vw, 52vh); }
-  30%  { transform: translate(64vw, 22vh); }
-  40%  { transform: translate(72vw, 14vh); }
-  52%  { transform: translate(38vw, 44vh); }
-  64%  { transform: translate(4vw, 26vh); }
-  76%  { transform: translate(26vw, 74vh); opacity: .34; }
-  90%  { transform: translate(70vw, 58vh); opacity: .34; }
-  100% { transform: translate(calc(100vw + 20px), 40vh); opacity: 0; }
-}
-/* Regarde dans le sens de la marche : à droite, puis à gauche entre 40 % et 64 %. */
-@keyframes bricky-ghost-face {
-  0%, 40%   { transform: scaleX(1); }
-  43%, 63%  { transform: scaleX(-1); }
-  66%, 100% { transform: scaleX(1); }
-}
-@keyframes bricky-ghost-bob {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50%      { transform: translateY(-10px) rotate(3deg); }
-}
-[data-theme="dark"] .bricky-ghost { filter: drop-shadow(0 0 18px rgba(255,90,31,.45)); }
-@media (prefers-reduced-motion: reduce) {
-  .bricky-ghost, .bricky-ghost-face, .bricky-ghost img { animation: none !important; }
-  .bricky-ghost { opacity: .12; transform: translate(70vw, 70vh); }
-}
 
 /* =====================================================================
    Île 3D Bricky (accueil « Comment ça marche » + haut de « Mes biens »)
@@ -3657,9 +3562,13 @@ label.auto-filled input, label.auto-filled select { border-color: rgba(22,163,74
   .lm-group { flex-wrap: wrap; justify-content: center; row-gap: 14px; }
 }
 [data-theme="dark"] .lm-title { color: var(--text-muted); }
-/* Thème sombre : les logos foncés (Foncia, Laforêt…) disparaîtraient ; pastille claire derrière chacun */
-[data-theme="dark"] .lm-logo { box-sizing: border-box; height: 54px; margin: 0 8px; padding: 0 16px; border-radius: 12px; background: #f4f2ec; }
-@media (max-width: 640px) { [data-theme="dark"] .lm-logo { height: 46px; padding: 0 13px; } }
+/* Sombre : une seule teinte claire pour tous les logos (version blanche en masque). */
+.lm-mono { display: none; }
+[data-theme="dark"] .lm-logo { opacity: .78; }
+[data-theme="dark"] .lm-logo img { display: none; }
+[data-theme="dark"] .lm-mono { display: block; flex: none; width: var(--w); height: var(--h); background: #ece8df; -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; }
+[data-theme="dark"] .lm-logo b { color: #ece8df; }
+@media (max-width: 640px) { [data-theme="dark"] .lm-mono { width: calc(var(--w) * .82); height: calc(var(--h) * .82); } }
 
 /* ---- Dossier complet : pièces lues et pièces à réclamer ---- */
 .dossier-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: #fbfaf8; }
