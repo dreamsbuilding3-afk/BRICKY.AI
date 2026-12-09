@@ -3626,44 +3626,40 @@ label.auto-filled input, label.auto-filled select { border-color: rgba(22,163,74
 [data-theme="dark"] .ty-stamp { color: #6fdc9d; }
 
 /* =====================================================================
-   Bande des sources sous le texte d'accueil (noms en texte, pas de logos)
+   Bande des sources sous le texte d'accueil : logos des sites en couleurs d'origine, une seule
+   ligne qui défile (components/SourcesMarquee.tsx).
    ===================================================================== */
 .lm-section { position: relative; width: 100%; max-width: 900px; margin: 10px auto 56px; padding: 0; }
 .lm-title { margin: 0 0 18px; padding: 0 20px; text-align: center; font-size: 13.5px; font-weight: 500; color: #8d897f; }
 .lm-rows {
-  display: grid; gap: 14px; overflow: hidden;
+  overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
 }
-/* Deux rangées en sens contraires. Pas de pause au survol : sur téléphone, un toucher laissait
-   la bande figée (survol « collé »), et la bande paraissait ne jamais défiler. */
-.lm-track { display: flex; width: max-content; animation: lm-scroll 34s linear infinite; will-change: transform; }
-.lm-track-reverse { animation-direction: reverse; animation-duration: 30s; }
-.lm-group { display: flex; align-items: center; flex: none; }
-.lm-item {
-  display: inline-flex; align-items: center; gap: 8px; padding: 0 26px; white-space: nowrap;
-  font-family: var(--font-display), Arial, sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.02em;
-  color: #a9a59c; transition: color .25s ease;
-}
-.lm-item:hover { color: var(--ink); }
-.lm-item-file { font-family: inherit; font-size: 15.5px; font-weight: 600; letter-spacing: 0; }
-.lm-item-file svg { color: var(--accent); }
+/* Pas de pause au survol : sur téléphone, un toucher laissait la bande figée (survol « collé »). */
+.lm-track { display: flex; width: max-content; animation: lm-scroll 40s linear infinite; will-change: transform; }
+.lm-group { display: flex; align-items: center; flex: none; min-height: 48px; padding: 4px 0; }
+.lm-logo { display: inline-flex; align-items: center; gap: 7px; margin: 0 26px; }
+.lm-logo img { display: block; flex: none; width: var(--w); height: var(--h); }
+.lm-logo b { font-family: var(--font-display), Arial, sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; color: #2b2b2b; }
 @keyframes lm-scroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 @media (max-width: 640px) {
   .lm-section { margin: 0 auto 40px; }
-  .lm-item { padding: 0 18px; font-size: 17px; }
-  .lm-rows { gap: 10px; }
-  .lm-track { animation-duration: 26s; }
-  .lm-track-reverse { animation-duration: 23s; }
+  .lm-group { min-height: 40px; }
+  .lm-logo { margin: 0 18px; }
+  .lm-logo img { width: calc(var(--w) * .82); height: calc(var(--h) * .82); }
+  .lm-logo b { font-size: 17px; }
+  .lm-track { animation-duration: 32s; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lm-track { animation: none; width: auto; }
   .lm-group[aria-hidden="true"] { display: none; }
-  .lm-group { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
+  .lm-group { flex-wrap: wrap; justify-content: center; row-gap: 14px; }
 }
 [data-theme="dark"] .lm-title { color: var(--text-muted); }
-[data-theme="dark"] .lm-item { color: #77736b; }
-[data-theme="dark"] .lm-item:hover { color: var(--ink); }
+/* Thème sombre : les logos foncés (Foncia, Laforêt…) disparaîtraient ; pastille claire derrière chacun */
+[data-theme="dark"] .lm-logo { box-sizing: border-box; height: 54px; margin: 0 8px; padding: 0 16px; border-radius: 12px; background: #f4f2ec; }
+@media (max-width: 640px) { [data-theme="dark"] .lm-logo { height: 46px; padding: 0 13px; } }
 
 /* ---- Dossier complet : pièces lues et pièces à réclamer ---- */
 .dossier-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: #fbfaf8; }
