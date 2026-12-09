@@ -29,6 +29,7 @@ h1 .stroke { color: transparent; -webkit-text-stroke: 2px var(--ink); text-strok
 .secondary-button { border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); padding: 0 24px; font-weight: 700; transition: background .15s ease, color .15s ease; }
 .secondary-button:hover { background: var(--ink); color: #fff; }
 .proof { margin-top: 16px; color: #888; font-size: 12px; }
+.proof b { color: var(--accent); font-weight: 700; }
 .features { max-width: 1120px; margin: 0 auto; padding: 0 24px 90px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; min-height: 180px; }
 .card h2 { margin: 0 0 10px; font-size: 18px; letter-spacing: -.03em; } .card p { margin: 0; color: #70706d; line-height: 1.55; font-size: 14px; }
@@ -1917,13 +1918,13 @@ body::before {
   }
 }
 /* Android : le même orange y paraît plus fluo que sur iPhone (beaucoup d'écrans, Xiaomi/Redmi en tête,
-   affichent les couleurs en mode « vives » sans les corriger). Un cran moins saturé et moins clair ;
+   affichent les couleurs en mode « vives » sans les corriger). Deux crans moins saturé et moins clair (retour Redmi : encore trop fluo) ;
    iPhone et ordinateur ne changent pas. data-os est posé au chargement (app/layout.tsx). */
 :root[data-os="android"] {
-  --accent: #e95620; --accent-light: #ed854f;
-  --orange: #e95620; --orange-2: #ed854f; --orange-3: #f0a866; --orange-hi: #eb6737;
+  --accent: #da5727; --accent-light: #e18352;
+  --orange: #da5727; --orange-2: #e18352; --orange-3: #e5a367; --orange-hi: #dd673c;
 }
-:root[data-os="android"][data-theme="dark"] { --accent: #eb6737; --accent-dark: #e95620; }
+:root[data-os="android"][data-theme="dark"] { --accent: #dd673c; --accent-dark: #da5727; }
 
 /* Surfaces "verre" (cartes translucides) */
 [data-theme="dark"] .analyzer, [data-theme="dark"] .url-import, [data-theme="dark"] .property-form,
@@ -3639,9 +3640,9 @@ label.auto-filled input, label.auto-filled select { border-color: rgba(22,163,74
 /* Mascotte : l'inspecteur Bricky jette un œil par-dessus les barres principales
    (accueil, lien de l'annonce en achat et en location). Il se pose sur le bord haut. */
 .analyzer, .url-import.has-mascot { position: relative; }
-.mascot-peek { position: absolute; left: 72px; bottom: 100%; margin-bottom: -5px; width: 96px; height: auto; z-index: 2; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.mascot-peek { position: absolute; left: 26px; bottom: 100%; margin-bottom: -5px; width: 96px; height: auto; z-index: 2; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .url-import .mascot-peek { left: 28px; }
-@media (max-width: 720px) { .mascot-peek, .url-import .mascot-peek { left: 22px; width: 80px; margin-bottom: -4px; } }
+@media (max-width: 720px) { .mascot-peek, .url-import .mascot-peek { left: 14px; width: 80px; margin-bottom: -4px; } }
 
 /* ---- Mobile : « Bricky en chiffres » + « Reprendre » plus fins ---- */
 @media (max-width: 640px) {

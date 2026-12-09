@@ -139,7 +139,8 @@ export default function Home() {
             <input name="url" placeholder={t("hero.inputPlaceholder")} aria-label={t("hero.inputAriaLabel")} />
             <button type="submit">{t("hero.submit")}</button>
           </form>
-          <div className="proof">{t("hero.proof")}</div>
+          {/* « … · |dernier mot » : le dernier mot (après |) ressort en orange. */}
+          <div className="proof">{t("hero.proof").split("|")[0]}<b>{t("hero.proof").split("|")[1]}</b></div>
           <div className="trial-note">{t("hero.trialNote")}</div>
           <a className="trial-note hero-demo-link" href="/demo">{t("hero.demoLink")}</a>
         </div>
