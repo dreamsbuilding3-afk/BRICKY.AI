@@ -126,8 +126,12 @@ onAnimationEnd={i === HERO_FLOAT_ITEMS.length - 1 ? (e) => { if (e.target === e.
 
 export default function Home() {
   const { t } = useLocale();
-  // « cache-t-il » ne doit pas se couper au trait d'union.
+  // Coupure du titre après la virgule : « Le bon bien, » / « au bon prix. »
+  // (la fin du morceau du milieu reste collée à la partie en orange).
   const headlineMid = t("hero.headlineMid");
+  const midSplit = headlineMid.indexOf(" ");
+  const midHead = midSplit < 0 ? headlineMid : headlineMid.slice(0, midSplit);
+  const midTail = midSplit < 0 ? "" : headlineMid.slice(midSplit + 1).trim();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -193,7 +197,7 @@ export default function Home() {
         <div className="hero-top">
           <HeroFloaters />
           <span className="eyebrow">{t("hero.eyebrow")}</span>
-          <h1>{t("hero.headlinePre")}<span className="stroke">{t("hero.headlineStroke")}</span>{headlineMid.startsWith(" ") && " "}<span className="nowrap">{headlineMid.trim()}</span>{headlineMid.endsWith(" ") && " "}<span className="accent">{t("hero.headlineAccent")}</span>{t("hero.headlinePost")}</h1>
+          <h1>{t("hero.headlinePre")}<span className="stroke">{t("hero.headlineStroke")}</span>{midHead}{midSplit >= 0 && " "}<span className="nowrap">{midTail && `${midTail} `}<span className="accent">{t("hero.headlineAccent")}</span>{t("hero.headlinePost")}</span></h1>
           <p className="sub">
             {t("hero.sub")}
           </p>

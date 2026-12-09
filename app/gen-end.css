@@ -170,7 +170,7 @@
    Ni texte sous la barre, ni île, ni étapes (rien de l'île ne se charge : image en chargement
    différé, boucle vidéo lancée seulement quand l'île arrive à l'écran). */
 @media (max-width: 720px) {
-  /* « quelque chose ? » tient sur une ligne dès 360 px (titre en 3 lignes) */
+  /* Titre d'accueil un peu plus petit sur téléphone : 3 lignes au plus dès 360 px */
   .hero .hero-top h1 { font-size: clamp(40px, 11.4vw, 48px); }
   .hero .hero-top .sub { font-size: 16px; line-height: 1.5; margin-bottom: 58px; }
   .hero-top .proof, .hero-top .trial-note { display: none; }
