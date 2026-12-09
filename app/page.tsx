@@ -12,6 +12,7 @@ import { SourcesMarquee } from "../components/SourcesMarquee";
 import { SignupNudge } from "../components/SignupNudge";
 import { MascotPeek } from "../components/MascotPeek";
 import { HeroHangers } from "../components/HeroHangers";
+import { PromoVideo } from "../components/PromoVideo";
 
 const CAPABILITY_ROW_1 = [
   { key: "cap.rendement", color: "accent" },
@@ -165,6 +166,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* La vidéo Bricky (35 s) et les cartes animées des autres fonctions */}
+      <PromoVideo />
 
       {/* Bandeaux juste sous l'île : sites lus par Bricky + fonctionnalités */}
       <SourcesMarquee />
