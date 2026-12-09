@@ -398,25 +398,38 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 
 .ph-stage { position: relative; width: 660px; max-width: 100%; height: 330px; margin: 0 auto; }
 
-/* dossier en verre fumé */
+/* dossier en métal noir brossé */
 .ph-card {
   position: absolute; left: 40px; top: 96px; width: 320px; height: 188px; padding: 18px 20px;
   border-radius: 18px; text-align: left; color: #e9e6e3;
-  background: linear-gradient(140deg, rgba(58, 54, 52, .92) 0%, rgba(22, 20, 19, .94) 55%, rgba(10, 9, 9, .96) 100%);
-  border: 1px solid rgba(255, 255, 255, .16);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 -20px 40px rgba(0, 0, 0, .35), 0 34px 60px -24px rgba(0, 0, 0, .8), 0 0 0 1px rgba(0, 0, 0, .4);
+  background:
+    linear-gradient(112deg, rgba(255, 255, 255, .17) 0%, rgba(255, 255, 255, .03) 26%, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, .07) 64%, rgba(255, 255, 255, 0) 76%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.003 0.95' numOctaves='2' seed='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(70% 90% at 88% 110%, rgba(255, 106, 31, .2), transparent 60%),
+    linear-gradient(145deg, #3b3c42 0%, #1d1e22 36%, #2b2c31 54%, #141518 78%, #0b0b0d 100%);
+  background-size: auto, 100% 100%, auto, auto;
+  background-blend-mode: normal, soft-light, normal, normal;
+  border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .34), inset 1px 0 0 rgba(255, 255, 255, .1), inset 0 -1px 0 rgba(0, 0, 0, .7), inset -1px 0 0 rgba(0, 0, 0, .45),
+    inset 0 -24px 40px rgba(0, 0, 0, .35), 0 34px 60px -24px rgba(0, 0, 0, .85), 0 0 0 1px rgba(0, 0, 0, .5);
   transform: rotate(-15deg); transform-origin: 50% 50%;
 }
-.ph-card::before { /* reflet sur le verre */
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(115deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, 0) 38%);
+.ph-card::before { /* chanfrein lumineux sur l'arête haute */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1.5px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .05) 30%, rgba(255, 255, 255, 0) 60%, rgba(255, 170, 120, .35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
+/* inscriptions gravées dans le métal */
+.ph-card-label, .ph-card-score span, .ph-card-foot { text-shadow: 0 -1px 0 rgba(0, 0, 0, .7), 0 1px 0 rgba(255, 255, 255, .1); }
+.ph-card-score strong { text-shadow: 0 -1px 0 rgba(0, 0, 0, .6), 0 1px 0 rgba(255, 255, 255, .12); background: linear-gradient(180deg, #ffffff, #c9cbd2 55%, #f2f2f5); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ph-card-top { display: flex; align-items: center; gap: 10px; }
 .ph-card-mark {
   width: 34px; height: 26px; border-radius: 6px; display: grid; place-items: center;
   font: 800 14px/1 var(--font-display, "Arial Black"), Arial, sans-serif; color: #fff;
   background: linear-gradient(160deg, var(--orange-2), var(--orange) 55%, #b33c0c);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(0, 0, 0, .35), 0 2px 4px rgba(0, 0, 0, .45);
 }
 .ph-card-label { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .72); }
 .ph-card-score { margin-top: 18px; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; row-gap: 8px; }
