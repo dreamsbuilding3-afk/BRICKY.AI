@@ -170,6 +170,8 @@
    Ni texte sous la barre, ni île, ni étapes (rien de l'île ne se charge : image en chargement
    différé, boucle vidéo lancée seulement quand l'île arrive à l'écran). */
 @media (max-width: 720px) {
+  /* Titre d'accueil un peu plus petit sur téléphone : 3 lignes au plus dès 360 px */
+  .hero .hero-top h1 { font-size: clamp(40px, 11.4vw, 48px); }
   .hero .hero-top .sub { font-size: 16px; line-height: 1.5; margin-bottom: 58px; }
   .hero-top .proof, .hero-top .trial-note { display: none; }
   .hero-island { display: none; }
@@ -315,44 +317,63 @@
 .highlight-stat-link:hover { color: var(--accent-dark); }
 
 /* =====================================================================
-   Titre d'accueil façon affiche : capitales condensées (Anton) et rubans
-   de chantier jaunes posés en travers (app/page.tsx, HERO_TAPES).
+   Côtés du haut de l'accueil (bureau) : fil, fiches et étiquettes
+   accrochées par des trombones (components/HeroHangers.tsx).
    ===================================================================== */
-.hero-title { position: relative; display: inline-block; max-width: 100%; margin: 26px auto 34px; }
-.hero .hero-top h1.hero-poster {
-  margin: 0; max-width: none;
-  font-family: var(--font-poster), "Arial Narrow", Impact, sans-serif; font-weight: 400;
-  font-size: clamp(64px, 10.4vw, 132px); line-height: .9; letter-spacing: .004em; text-transform: uppercase;
+.hero-hangers { display: none; }
+@media (min-width: 1240px) {
+  .hero-hangers {
+    display: block; position: absolute; z-index: -1; top: -120px; left: 50%;
+    width: 100vw; height: calc(100% + 120px); transform: translateX(-50%);
+    overflow: hidden; pointer-events: none;
+  }
 }
-.hero-poster .hl { display: block; }
-.hero-poster .stroke { -webkit-text-stroke-width: 2.5px; }
-.hero-tapes { position: absolute; inset: 0; pointer-events: none; }
-.hero-tape {
-  position: absolute; z-index: 1; white-space: nowrap;
-  padding: .42em .9em .36em; background: #ffd60a; color: #111;
-  font-family: var(--font-poster), "Arial Narrow", Impact, sans-serif; font-size: clamp(13px, 1.35vw, 18px); line-height: 1; letter-spacing: .07em; text-transform: uppercase;
-  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 10px 18px -10px rgba(17,17,17,.55);
-  /* bouts légèrement déchirés */
-  clip-path: polygon(0 6%, 3% 0, 97% 4%, 100% 0, 98.5% 50%, 100% 100%, 96% 95%, 2% 100%, 1.2% 50%);
-  transform: rotate(var(--r));
-  animation: hero-tape-in .5s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(.25s + var(--d) * 90ms);
+.hh-group { position: absolute; top: 110px; width: 320px; height: 560px; animation: hh-in .9s ease .2s both; }
+.hh-left { left: max(0px, calc(50vw - 660px)); transform-origin: 0 0; }
+.hh-right { right: max(0px, calc(50vw - 660px)); transform-origin: 100% 0; }
+@keyframes hh-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 1359px) { .hh-left, .hh-right { transform: scale(.84); } }
+@media (min-width: 1600px) { .hh-left, .hh-right { transform: scale(1.12); } }
+
+.hh-wire { position: absolute; left: 0; top: 0; width: 320px; height: 140px; overflow: visible; }
+.hh-wire path { fill: none; stroke: rgba(17,17,17,.42); stroke-width: 1.3; }
+.hh-nail { fill: #8a877f; stroke: rgba(255,255,255,.7); stroke-width: 1.2; }
+.hh-right .hh-wire { transform: scaleX(-1); }
+[data-theme="dark"] .hh-wire path { stroke: rgba(255,255,255,.34); }
+[data-theme="dark"] .hh-nail { fill: #c9c5bb; stroke: rgba(0,0,0,.4); }
+
+/* Chaque pièce pend à son trombone et se balance doucement autour de lui. */
+.hh-hang { position: absolute; transform-origin: 50% 12px; animation: hh-sway 7s ease-in-out infinite alternate; }
+.hh-clip { position: absolute; z-index: 2; top: 0; left: 50%; width: 20px; height: 47px; margin-left: -10px; overflow: visible; filter: drop-shadow(0 2px 1.5px rgba(0,0,0,.28)); }
+.hh-clip path { fill: none; stroke: var(--orange); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes hh-sway { from { transform: rotate(var(--from, -3deg)); } to { transform: rotate(var(--to, 2deg)); } }
+
+.hh-card {
+  position: relative; box-sizing: border-box; width: 172px; height: 172px; margin-top: 26px; padding: 20px 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  border-radius: 10px; background-color: #fbfaf6;
+  background-image: linear-gradient(rgba(17,17,17,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,.07) 1px, transparent 1px);
+  background-size: 14px 14px; background-position: -1px -1px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 4px rgba(17,17,17,.06), 0 26px 38px -16px rgba(17,17,17,.4);
 }
-.hero-tape-1 { --r: -9deg; --d: 0; top: 2%; left: -6%; }
-.hero-tape-2 { --r: 7deg; --d: 1; top: 12%; right: -13%; }
-.hero-tape-3 { --r: -4deg; --d: 2; top: 56%; left: -9%; }
-.hero-tape-4 { --r: -6deg; --d: 3; bottom: -9%; right: 9%; }
-@keyframes hero-tape-in {
-  from { opacity: 0; transform: rotate(calc(var(--r) * 2.2)) scale(1.35); }
-  to { opacity: 1; transform: rotate(var(--r)) scale(1); }
+.hh-card b { font-family: var(--font-display), Arial, sans-serif; font-weight: 800; font-size: 52px; line-height: .9; letter-spacing: -.05em; color: var(--orange); white-space: nowrap; }
+.hh-card span { margin-top: 8px; font-family: var(--font-display), Arial, sans-serif; font-weight: 800; font-size: 16px; line-height: 1.05; letter-spacing: -.01em; text-transform: uppercase; color: #1b1b1b; }
+
+.hh-tag {
+  position: relative; box-sizing: border-box; width: 150px; min-height: 62px; margin-top: 26px; padding: 17px 26px 13px 14px;
+  border-radius: 8px; background: #1c1b18; border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 20px 30px -14px rgba(0,0,0,.55);
+  color: #f3f1ea; font-family: var(--font-accent), Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.05; text-align: left;
 }
-@media (max-width: 720px) {
-  .hero-title { margin: 22px auto 26px; }
-  .hero .hero-top h1.hero-poster { font-size: clamp(50px, 18vw, 80px); }
-  .hero-poster .stroke { -webkit-text-stroke-width: 2px; }
-  .hero-tape { font-size: 12px; }
-  .hero-tape-1 { top: -11%; left: -4%; }
-  .hero-tape-2 { top: -12%; right: -5%; }
-  .hero-tape-3 { display: none; }
-  .hero-tape-4 { bottom: -15%; right: 6%; }
-}
-@media (prefers-reduced-motion: reduce) { .hero-tape { animation: none; } }
+.hh-eyelet { position: absolute; top: 9px; right: 10px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid #f3f1ea; opacity: .85; }
+[data-theme="dark"] .hh-tag { background: #2a2924; border-color: rgba(255,255,255,.14); }
+
+/* Positions (le trombone tombe sur le fil) : groupe de gauche, puis miroir à droite. */
+.hh-left .hh-a { left: 12px; top: 27px; width: 172px; --from: -4deg; --to: 1.5deg; }
+.hh-left .hh-b { left: 148px; top: 35px; width: 150px; z-index: 1; --from: 5deg; --to: -1deg; animation-duration: 5.5s; }
+.hh-right .hh-a { left: 136px; top: 27px; width: 172px; --from: 3deg; --to: -2deg; animation-duration: 6.4s; }
+.hh-right .hh-b { left: 22px; top: 35px; width: 150px; z-index: 1; --from: -5deg; --to: 1deg; animation-duration: 5.8s; }
+/* Fiche floue au premier plan, en bas à gauche (profondeur). */
+.hh-left .hh-fg { left: -60px; top: 240px; width: 172px; animation: none; transform: rotate(15deg) scale(1.1); filter: blur(5px); opacity: .95; }
+
+@media (prefers-reduced-motion: reduce) { .hh-group, .hh-hang { animation: none; } }

@@ -11,6 +11,7 @@ import { ContainerShowcase } from "../components/ContainerShowcase";
 import { SourcesMarquee } from "../components/SourcesMarquee";
 import { SignupNudge } from "../components/SignupNudge";
 import { MascotPeek } from "../components/MascotPeek";
+import { HeroHangers } from "../components/HeroHangers";
 
 const CAPABILITY_ROW_1 = [
   { key: "cap.rendement", color: "accent" },
@@ -54,10 +55,6 @@ function CapabilityMarquee() {
     </section>
   );
 }
-
-// Bandes « ruban de chantier » posées en travers du titre d'accueil (style affiche).
-// Positions et angles dans app/gen-end.css (.hero-tape-1 à 4).
-const HERO_TAPES = ["hero.tape1", "hero.tape2", "hero.tape3", "hero.tape4"];
 
 export default function Home() {
   const { t } = useLocale();
@@ -130,13 +127,9 @@ export default function Home() {
 
       <section className="hero hero-with-island">
         <div className="hero-top">
+          <HeroHangers />
           <span className="eyebrow">{t("hero.eyebrow")}</span>
-          <div className="hero-title">
-            <h1 className="hero-poster"><span className="hl">{t("hero.headlinePre")}<span className="stroke">{t("hero.headlineStroke")}</span>{midHead}</span>{midSplit >= 0 && " "}<span className="hl nowrap">{midTail && `${midTail} `}<span className="accent">{t("hero.headlineAccent")}</span>{t("hero.headlinePost")}</span></h1>
-            <div className="hero-tapes" aria-hidden="true">
-              {HERO_TAPES.map((key, i) => <span key={key} className={`hero-tape hero-tape-${i + 1}`}>{t(key)}</span>)}
-            </div>
-          </div>
+          <h1>{t("hero.headlinePre")}<span className="stroke">{t("hero.headlineStroke")}</span>{midHead}{midSplit >= 0 && " "}<span className="nowrap">{midTail && `${midTail} `}<span className="accent">{t("hero.headlineAccent")}</span>{t("hero.headlinePost")}</span></h1>
           <p className="sub">
             {t("hero.sub")}
           </p>
