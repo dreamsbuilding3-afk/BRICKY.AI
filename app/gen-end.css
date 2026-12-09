@@ -164,13 +164,13 @@
 .hero-island .island-scene { margin-top: 0; }
 .hero-demo-link { display: block; text-decoration: underline; }
 /* Sous-titre plus discret : le titre porte le message */
-.hero .hero-top .sub { color: #807c74; }
+.hero .hero-top .sub { color: #807c74; margin-bottom: 68px; } /* place pour l'inspecteur posé sur la barre */
 [data-theme="dark"] .hero .hero-top .sub { color: #9a978b; }
 /* Téléphone : titre, sous-titre en quatre lignes, barre de recherche, et c'est tout.
    Ni texte sous la barre, ni île, ni étapes (rien de l'île ne se charge : image en chargement
    différé, boucle vidéo lancée seulement quand l'île arrive à l'écran). */
 @media (max-width: 720px) {
-  .hero .hero-top .sub { font-size: 16px; line-height: 1.5; }
+  .hero .hero-top .sub { font-size: 16px; line-height: 1.5; margin-bottom: 58px; }
   .hero-top .proof, .hero-top .trial-note { display: none; }
   .hero-island { display: none; }
 }
