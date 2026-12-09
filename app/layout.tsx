@@ -8,6 +8,7 @@ import "./gen-end.css";
 import "./titres-flou.css";
 import "./titre-fissure.css";
 import "./mobile-fluide.css";
+import "./promo-video.css";
 import SplashScreen from "../components/SplashScreen";
 import { LocaleProvider } from "../components/LocaleProvider";
 import { SiteTools } from "../components/SiteTools";
