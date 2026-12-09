@@ -106,6 +106,8 @@ const fr: Dict = {
   "pv.pause": "Mettre en pause",
   "pv.play": "Lire la vidéo",
   "pv.full": "Plein écran",
+  "pv.soundOn": "Activer le son",
+  "pv.mute": "Couper le son",
 
   "steps.eyebrow": "Comment ça marche",
   "sources.title": "Bricky lit les annonces de tous les grands sites, et vos dossiers aussi",
@@ -559,6 +561,8 @@ const en: Dict = {
   "pv.pause": "Pause",
   "pv.play": "Play the video",
   "pv.full": "Full screen",
+  "pv.soundOn": "Turn sound on",
+  "pv.mute": "Mute",
 
   "steps.eyebrow": "How it works",
   "sources.title": "Bricky reads listings from every major site, and your own files too",
@@ -1012,6 +1016,8 @@ const zh: Dict = {
   "pv.pause": "暂停",
   "pv.play": "播放视频",
   "pv.full": "全屏",
+  "pv.soundOn": "开启声音",
+  "pv.mute": "静音",
 
   "steps.eyebrow": "使用流程",
   "sources.title": "Bricky 可读取各大网站的房源,也能读取你的资料文件",
