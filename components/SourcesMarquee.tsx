@@ -1,30 +1,43 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { useLocale } from "./LocaleProvider";
 
-// Noms écrits en texte (pas de logos officiels) : on montre qu'on lit ces annonces,
-// sans laisser croire à un partenariat.
-const ROW_1 = ["Leboncoin", "SeLoger", "PAP", "Bien'ici", "Logic-Immo", "Figaro Immobilier", "Green-Acres", "Immobilier Notaires"];
-const ROW_2 = ["Orpi", "Century 21", "Laforêt", "Guy Hoquet", "Foncia", "Nestenn", "IAD", "sources.pdf", "sources.screenshot"];
+// Logos des grands sites d'annonces, en couleurs d'origine, sur une seule ligne qui défile
+// (public/img/sites/*.webp, fond transparent ; en thème sombre, posés sur une pastille claire).
+// `ratio` = largeur / hauteur de l'image.
+const SITES: { slug: string; name: string; ratio: number; text?: string }[] = [
+  { slug: "leboncoin", name: "Leboncoin", ratio: 5.308 },
+  { slug: "seloger", name: "SeLoger", ratio: 4.083 },
+  { slug: "bienici", name: "Bien'ici", ratio: 0.883, text: "bien'ici" },
+  { slug: "figaro-immo", name: "Figaro Immobilier", ratio: 2.767 },
+  { slug: "green-acres", name: "Green-Acres", ratio: 6.575 },
+  { slug: "immobilier-notaires", name: "Immobilier.notaires", ratio: 1.533 },
+  { slug: "century-21", name: "Century 21", ratio: 0.783 },
+  { slug: "laforet", name: "Laforêt", ratio: 4.483 },
+  { slug: "guy-hoquet", name: "Guy Hoquet", ratio: 2.442 },
+  { slug: "foncia", name: "Foncia", ratio: 3.333 },
+  { slug: "nestenn", name: "Nestenn", ratio: 2.483 },
+  { slug: "iad", name: "iad immobilier", ratio: 1.442 },
+];
 
-function Track({ items, reverse }: { items: string[]; reverse?: boolean }) {
-  const { t } = useLocale();
-  const label = (s: string) => (s.startsWith("sources.") ? t(s) : s);
-  const row = items.map((s, i) => (
-    <span key={i} className={"lm-item" + (s.startsWith("sources.") ? " lm-item-file" : "")}>
-      {s === "sources.pdf" && (
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5" /></svg>
-      )}
-      {s === "sources.screenshot" && (
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="11" r="2" /><path d="M21 16l-5-5-8 8" /></svg>
-      )}
-      {label(s)}
-    </span>
-  ));
+// Même poids visuel pour tous : hauteur choisie pour une surface à peu près égale,
+// entre 22 et 40 px (les marques carrées montent, les longs mots descendent).
+const heightOf = (ratio: number) => Math.round(Math.min(40, Math.max(22, Math.sqrt(2704 / ratio))));
+
+function Row({ hidden }: { hidden?: boolean }) {
   return (
-    <div className={"lm-track" + (reverse ? " lm-track-reverse" : "")}>
-      <div className="lm-group">{row}</div>
-      <div className="lm-group" aria-hidden="true">{row}</div>
+    <div className="lm-group" aria-hidden={hidden || undefined}>
+      {SITES.map((s) => {
+        const h = heightOf(s.ratio);
+        const style = { "--h": `${h}px`, "--w": `${Math.round(h * s.ratio)}px` } as CSSProperties;
+        return (
+          <span key={s.slug} className="lm-logo">
+            <img src={`/img/sites/${s.slug}.webp`} alt={hidden ? "" : s.name} style={style} decoding="async" />
+            {s.text && <b aria-hidden="true">{s.text}</b>}
+          </span>
+        );
+      })}
     </div>
   );
 }
@@ -35,8 +48,10 @@ export function SourcesMarquee() {
     <section className="lm-section" aria-label={t("sources.title")}>
       <p className="lm-title">{t("sources.title")}</p>
       <div className="lm-rows">
-        <Track items={ROW_1} />
-        <Track items={ROW_2} reverse />
+        <div className="lm-track">
+          <Row />
+          <Row hidden />
+        </div>
       </div>
     </section>
   );
