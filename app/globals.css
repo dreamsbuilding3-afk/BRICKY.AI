@@ -1694,59 +1694,6 @@ body::before {
 }
 
 
-/* Éléments flottants verre dépoli 3D dans le hero (rotation lente et nette) */
-.hero-floaters { position: absolute; top: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%); pointer-events: none; z-index: -1; overflow: visible; perspective: 1600px; transform-style: preserve-3d; }
-.hero-float { position: absolute; overflow: hidden; display: flex; align-items: center; justify-content: center; min-width: 160px; min-height: 82px; padding: 18px 28px; border-radius: 20px; background: linear-gradient(150deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,.2) 45%, rgba(255,255,255,.42) 100%); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); border: 1px solid rgba(255,255,255,.55); box-shadow: 0 22px 40px rgba(17,17,17,.16), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(17,17,17,.08), inset 0 -14px 18px rgba(255,255,255,.1); font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); text-align: center; white-space: nowrap; transform-style: preserve-3d; will-change: transform; }
-.hero-float-shine { position: absolute; top: -80%; left: -50%; width: 45%; height: 260%; background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.75) 45%, rgba(255,255,255,0) 65%); transform: rotate(18deg); pointer-events: none; }
-.hero-float-dot { position: absolute; top: 12px; right: 14px; width: 6px; height: 6px; border-radius: 50%; opacity: .8; }
-.hero-float-accent .hero-float-dot { background: var(--accent); }
-.hero-float-blue .hero-float-dot { background: #2563eb; }
-.hero-float-green .hero-float-dot { background: #16a34a; }
-.hero-float-amber .hero-float-dot { background: #d97706; }
-.hero-float-1 { animation: heroFloat3D-1 7.5s ease-in-out infinite; }
-.hero-float-2 { animation: heroFloat3D-2 8.5s ease-in-out infinite; animation-delay: -2s; }
-.hero-float-3 { animation: heroFloat3D-3 7s ease-in-out infinite; animation-delay: -3.5s; }
-.hero-float-4 { animation: heroFloat3D-4 9s ease-in-out infinite; animation-delay: -5s; }
-@keyframes heroFloat3D-1 {
-  0%, 100% { transform: rotate(-2deg) perspective(1100px) rotateX(7deg) rotateY(-38deg) translate3d(0, 4px, 0); }
-  50% { transform: rotate(-2deg) perspective(1100px) rotateX(-6deg) rotateY(36deg) translate3d(0, -26px, 44px); }
-}
-@keyframes heroFloat3D-2 {
-  0%, 100% { transform: rotate(2deg) perspective(1100px) rotateX(-7deg) rotateY(37deg) translate3d(0, -4px, 0); }
-  50% { transform: rotate(2deg) perspective(1100px) rotateX(6deg) rotateY(-35deg) translate3d(0, -30px, -40px); }
-}
-@keyframes heroFloat3D-3 {
-  0%, 100% { transform: rotate(-1.6deg) perspective(1100px) rotateX(6deg) rotateY(-36deg) translate3d(0, 3px, 0); }
-  50% { transform: rotate(-1.6deg) perspective(1100px) rotateX(-7deg) rotateY(38deg) translate3d(0, -22px, 38px); }
-}
-@keyframes heroFloat3D-4 {
-  0%, 100% { transform: rotate(1.6deg) perspective(1100px) rotateX(-6deg) rotateY(39deg) translate3d(0, -3px, 0); }
-  50% { transform: rotate(1.6deg) perspective(1100px) rotateX(7deg) rotateY(-37deg) translate3d(0, -28px, -34px); }
-}
-/* Entrée à l'ouverture : les cartes sortent de derrière le titre (--fx/--fy, calculés une fois
-   en JS) puis se posent à leur place. Une seule animation, transform + opacity uniquement. */
-.hero-float-slot { position: absolute; }
-.hero-float-slot > .hero-float { position: relative; }
-.hero-floaters-wait .hero-float-slot { opacity: 0; }
-.hero-floaters-enter .hero-float-slot {
-  animation: heroFloatEnter 1.15s cubic-bezier(.2, 1.25, .35, 1) both;
-  animation-delay: calc(var(--i, 0) * 110ms);
-  will-change: transform, opacity;
-}
-@keyframes heroFloatEnter {
-  0% { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 0)) scale(.3); }
-  30% { opacity: 1; }
-  100% { opacity: 1; transform: none; }
-}
-@media (max-width: 1100px) {
-  .hero-floaters { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-float-1, .hero-float-2, .hero-float-3, .hero-float-4 { animation: none; }
-  .hero-floaters-wait .hero-float-slot { opacity: 1; }
-  .hero-floaters-enter .hero-float-slot { animation: none; }
-}
-
 /* ===== Bandeau exemple / demo (page /demo) ===== */
 .demo-disclaimer { display: flex; align-items: center; gap: 12px; background: rgba(255,90,31,.08); border: 1px solid rgba(255,90,31,.28); border-radius: 14px; padding: 14px 18px; margin-bottom: 20px; font-size: 13.5px; color: #6b3a1f; line-height: 1.5; }
 .demo-disclaimer b { color: var(--accent-dark); }

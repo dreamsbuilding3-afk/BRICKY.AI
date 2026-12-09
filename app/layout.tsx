@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Bungee, Inter, Instrument_Serif } from "next/font/google";
+import { Anton, Bricolage_Grotesque, Bungee, Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import "./finitions.css";
 import "./nav-verre.css";
@@ -55,6 +55,8 @@ const bodyFont = Inter({ subsets: ["latin"], display: "swap", variable: "--font-
 const accentFont = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", display: "swap", variable: "--font-accent" });
 // Lettrage fissuré des titres de l’analyse (app/titre-fissure.css) : blocs très gras, accents français compris.
 const fissureFont = Bungee({ subsets: ["latin", "latin-ext"], weight: "400", display: "swap", variable: "--font-fissure" });
+// Grand titre d'accueil, style affiche (capitales condensées) : app/gen-end.css (.hero-poster).
+const posterFont = Anton({ subsets: ["latin", "latin-ext"], weight: "400", display: "swap", variable: "--font-poster" });
 
 const THEME_BOOT_SCRIPT = `(function(){try{var t=localStorage.getItem('bricky_theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);if(/Android/i.test(navigator.userAgent))document.documentElement.setAttribute('data-os','android');}catch(e){}})();`;
 
@@ -66,7 +68,7 @@ const BLUR_BOOT_SCRIPT = `(function(){try{if(window.matchMedia('(prefers-reduced
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // data-theme, data-os et data-bx sont posés par les scripts de démarrage avant React : écart attendu.
-    <html lang="fr" suppressHydrationWarning className={`${displayFont.variable} ${bodyFont.variable} ${accentFont.variable} ${fissureFont.variable}`}>
+    <html lang="fr" suppressHydrationWarning className={`${displayFont.variable} ${bodyFont.variable} ${accentFont.variable} ${fissureFont.variable} ${posterFont.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: BLUR_BOOT_SCRIPT }} />

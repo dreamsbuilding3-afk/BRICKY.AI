@@ -10,7 +10,6 @@ const SELECTORS = [
   ".lm-track",
   ".island-steps",
   ".trust-grid",
-  ".hero-floaters",
   ".pf",
   ".why",
   ".gen-fan",

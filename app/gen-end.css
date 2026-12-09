@@ -170,8 +170,6 @@
    Ni texte sous la barre, ni île, ni étapes (rien de l'île ne se charge : image en chargement
    différé, boucle vidéo lancée seulement quand l'île arrive à l'écran). */
 @media (max-width: 720px) {
-  /* Titre d'accueil un peu plus petit sur téléphone : 3 lignes au plus dès 360 px */
-  .hero .hero-top h1 { font-size: clamp(40px, 11.4vw, 48px); }
   .hero .hero-top .sub { font-size: 16px; line-height: 1.5; margin-bottom: 58px; }
   .hero-top .proof, .hero-top .trial-note { display: none; }
   .hero-island { display: none; }
@@ -315,3 +313,46 @@
 
 .highlight-stat-link { display: block; text-decoration: none; }
 .highlight-stat-link:hover { color: var(--accent-dark); }
+
+/* =====================================================================
+   Titre d'accueil façon affiche : capitales condensées (Anton) et rubans
+   de chantier jaunes posés en travers (app/page.tsx, HERO_TAPES).
+   ===================================================================== */
+.hero-title { position: relative; display: inline-block; max-width: 100%; margin: 26px auto 34px; }
+.hero .hero-top h1.hero-poster {
+  margin: 0; max-width: none;
+  font-family: var(--font-poster), "Arial Narrow", Impact, sans-serif; font-weight: 400;
+  font-size: clamp(64px, 10.4vw, 132px); line-height: .9; letter-spacing: .004em; text-transform: uppercase;
+}
+.hero-poster .hl { display: block; }
+.hero-poster .stroke { -webkit-text-stroke-width: 2.5px; }
+.hero-tapes { position: absolute; inset: 0; pointer-events: none; }
+.hero-tape {
+  position: absolute; z-index: 1; white-space: nowrap;
+  padding: .42em .9em .36em; background: #ffd60a; color: #111;
+  font-family: var(--font-poster), "Arial Narrow", Impact, sans-serif; font-size: clamp(13px, 1.35vw, 18px); line-height: 1; letter-spacing: .07em; text-transform: uppercase;
+  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 10px 18px -10px rgba(17,17,17,.55);
+  /* bouts légèrement déchirés */
+  clip-path: polygon(0 6%, 3% 0, 97% 4%, 100% 0, 98.5% 50%, 100% 100%, 96% 95%, 2% 100%, 1.2% 50%);
+  transform: rotate(var(--r));
+  animation: hero-tape-in .5s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(.25s + var(--d) * 90ms);
+}
+.hero-tape-1 { --r: -9deg; --d: 0; top: 2%; left: -6%; }
+.hero-tape-2 { --r: 7deg; --d: 1; top: 12%; right: -13%; }
+.hero-tape-3 { --r: -4deg; --d: 2; top: 56%; left: -9%; }
+.hero-tape-4 { --r: -6deg; --d: 3; bottom: -9%; right: 9%; }
+@keyframes hero-tape-in {
+  from { opacity: 0; transform: rotate(calc(var(--r) * 2.2)) scale(1.35); }
+  to { opacity: 1; transform: rotate(var(--r)) scale(1); }
+}
+@media (max-width: 720px) {
+  .hero-title { margin: 22px auto 26px; }
+  .hero .hero-top h1.hero-poster { font-size: clamp(50px, 18vw, 80px); }
+  .hero-poster .stroke { -webkit-text-stroke-width: 2px; }
+  .hero-tape { font-size: 12px; }
+  .hero-tape-1 { top: -11%; left: -4%; }
+  .hero-tape-2 { top: -12%; right: -5%; }
+  .hero-tape-3 { display: none; }
+  .hero-tape-4 { bottom: -15%; right: 6%; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-tape { animation: none; } }
