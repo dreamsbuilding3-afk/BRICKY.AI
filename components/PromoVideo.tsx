@@ -63,7 +63,7 @@ export function PromoVideo() {
     <section ref={wrap} className="pv" aria-label={t("pv.label")}>
       <div className="pv-stage">
         <div className="pv-glow" aria-hidden="true" />
-        <div className="pv-player">
+        <div className={"pv-player" + (paused ? " is-paused" : "")}>
           <video
             ref={vid}
             muted
