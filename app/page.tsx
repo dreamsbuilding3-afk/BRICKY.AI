@@ -126,6 +126,8 @@ onAnimationEnd={i === HERO_FLOAT_ITEMS.length - 1 ? (e) => { if (e.target === e.
 
 export default function Home() {
   const { t } = useLocale();
+  // « cache-t-il » ne doit pas se couper au trait d'union.
+  const headlineMid = t("hero.headlineMid");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -191,7 +193,7 @@ export default function Home() {
         <div className="hero-top">
           <HeroFloaters />
           <span className="eyebrow">{t("hero.eyebrow")}</span>
-          <h1>{t("hero.headlinePre")}<span className="stroke">{t("hero.headlineStroke")}</span>{t("hero.headlineMid")}<span className="accent">{t("hero.headlineAccent")}</span>{t("hero.headlinePost")}</h1>
+          <h1>{t("hero.headlinePre")}<span className="stroke">{t("hero.headlineStroke")}</span>{headlineMid.startsWith(" ") && " "}<span className="nowrap">{headlineMid.trim()}</span>{headlineMid.endsWith(" ") && " "}<span className="accent">{t("hero.headlineAccent")}</span>{t("hero.headlinePost")}</h1>
           <p className="sub">
             {t("hero.sub")}
           </p>

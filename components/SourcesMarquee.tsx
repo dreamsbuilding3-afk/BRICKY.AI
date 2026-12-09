@@ -4,7 +4,8 @@ import type { CSSProperties } from "react";
 import { useLocale } from "./LocaleProvider";
 
 // Logos des grands sites d'annonces, en couleurs d'origine, sur une seule ligne qui défile
-// (public/img/sites/*.webp, fond transparent ; en thème sombre, posés sur une pastille claire).
+// (public/img/sites/*.webp, fond transparent). En thème sombre, la version monochrome
+// (*-mono.webp, blanche) sert de masque : tous les logos passent en une seule teinte claire.
 // `ratio` = largeur / hauteur de l'image.
 const SITES: { slug: string; name: string; ratio: number; text?: string }[] = [
   { slug: "leboncoin", name: "Leboncoin", ratio: 5.308 },
@@ -34,6 +35,7 @@ function Row({ hidden }: { hidden?: boolean }) {
         return (
           <span key={s.slug} className="lm-logo">
             <img src={`/img/sites/${s.slug}.webp`} alt={hidden ? "" : s.name} style={style} decoding="async" />
+            <i className="lm-mono" style={{ ...style, "--m": `url(/img/sites/${s.slug}-mono.webp)` } as CSSProperties} />
             {s.text && <b aria-hidden="true">{s.text}</b>}
           </span>
         );
