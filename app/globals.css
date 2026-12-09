@@ -2777,49 +2777,6 @@ label.auto-filled input, label.auto-filled select { border-color: rgba(22,163,74
 [data-theme="dark"] .compare-brick-slot { border-color: rgba(255,255,255,.22); }
 [data-theme="dark"] .compare-brick-go:disabled { background: #2a2a2a; color: #77746c; }
 
-/* ---- Mascotte fantôme orange qui erre en fond (mobile uniquement) ---- */
-.bricky-ghost { display: none; }
-@media (max-width: 720px) {
-  .bricky-ghost {
-    display: block; position: fixed; left: 0; top: 0; z-index: -1; pointer-events: none;
-    width: 112px; height: 112px; opacity: 0;
-    animation: bricky-ghost-wander 34s ease-in-out infinite;
-    will-change: transform, opacity;
-  }
-  .bricky-ghost-face { width: 100%; height: 100%; animation: bricky-ghost-face 34s linear infinite; }
-  .bricky-ghost img {
-    display: block; width: 100%; height: 100%;
-    -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 90%); mask-image: linear-gradient(180deg, #000 58%, transparent 90%);
-    animation: bricky-ghost-bob 3.2s ease-in-out infinite;
-  }
-}
-@keyframes bricky-ghost-wander {
-  0%   { transform: translate(-110px, 70vh); opacity: 0; }
-  6%   { opacity: .34; }
-  16%  { transform: translate(30vw, 52vh); }
-  30%  { transform: translate(64vw, 22vh); }
-  40%  { transform: translate(72vw, 14vh); }
-  52%  { transform: translate(38vw, 44vh); }
-  64%  { transform: translate(4vw, 26vh); }
-  76%  { transform: translate(26vw, 74vh); opacity: .34; }
-  90%  { transform: translate(70vw, 58vh); opacity: .34; }
-  100% { transform: translate(calc(100vw + 20px), 40vh); opacity: 0; }
-}
-/* Regarde dans le sens de la marche : à droite, puis à gauche entre 40 % et 64 %. */
-@keyframes bricky-ghost-face {
-  0%, 40%   { transform: scaleX(1); }
-  43%, 63%  { transform: scaleX(-1); }
-  66%, 100% { transform: scaleX(1); }
-}
-@keyframes bricky-ghost-bob {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50%      { transform: translateY(-10px) rotate(3deg); }
-}
-[data-theme="dark"] .bricky-ghost { filter: drop-shadow(0 0 18px rgba(255,90,31,.45)); }
-@media (prefers-reduced-motion: reduce) {
-  .bricky-ghost, .bricky-ghost-face, .bricky-ghost img { animation: none !important; }
-  .bricky-ghost { opacity: .12; transform: translate(70vw, 70vh); }
-}
 
 /* =====================================================================
    Île 3D Bricky (accueil « Comment ça marche » + haut de « Mes biens »)
