@@ -21,6 +21,11 @@ export type IslandOptions = {
   dark: boolean;
   reducedMotion: boolean;
   compact: boolean;
+  /**
+   * Téléphone, île de l'utilisateur : rotation allégée pour ne pas faire ramer la page
+   * (moins de pixels, ombres plus simples recalculées par à-coups, 24 i/s, pause pendant le défilement).
+   */
+  lite?: boolean;
   /** Types dont le compteur a augmenté depuis la dernière visite : apparition mise en valeur. */
   fresh?: IslandKind[];
   labels: Record<IslandKind, { one: string; many: string }>;
@@ -1308,13 +1313,16 @@ const FOOTPRINT: Record<IslandKind, [number, number]> = {
 export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLElement, opts: IslandOptions): Promise<IslandHandle> {
   const rand = rng(20261029); // disposition (inchangée)
   const vr = rng(77031); // détails visuels
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.compact ? 1.6 : 2));
+  const lite = !!opts.lite;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: lite ? "low-power" : "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1.3 : opts.compact ? 1.6 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = lite ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+  // allégé : la carte d'ombres n'est recalculée que lorsque l'île a assez tourné (voir loop)
+  if (lite) renderer.shadowMap.autoUpdate = false;
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
@@ -1703,7 +1711,7 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
 
   await breathe();
   // Herbe
-  island.add(grassField(m, vr, opts.compact ? 7000 : 18000, 5.72, noGrass));
+  island.add(grassField(m, vr, lite ? 4500 : opts.compact ? 7000 : 18000, 5.72, noGrass));
 
   await breathe();
   // Nuages + îlots satellites (hors rotation de l'île)
@@ -1830,7 +1838,8 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
   let lastX = 0;
   let lastT = 0;
   const autoSpeed = opts.reducedMotion ? 0 : opts.loopSeconds ? (Math.PI * 2) / opts.loopSeconds : 0.11;
-  const still = opts.reducedMotion || !!opts.loopSeconds; // pas de flottement (la vidéo le fait en CSS)
+  // pas de flottement : la vidéo le fait en CSS ; en allégé, seule la rotation compte
+  const still = opts.reducedMotion || !!opts.loopSeconds || lite;
   function onDown(e: PointerEvent) {
     dragging = true;
     lastX = e.clientX;
@@ -1929,22 +1938,39 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
     updateBuild();
   }
 
+  // Allégé : ombres recalculées seulement après ~1,5° de rotation (ou en glissant), pas à chaque image.
+  let shadowAt = Number.NaN;
+  function shadowTick(force = false) {
+    if (!lite) return;
+    if (force || dragging || !(Math.abs(rotY - shadowAt) < 0.026)) {
+      renderer.shadowMap.needsUpdate = true;
+      shadowAt = rotY;
+    }
+  }
+  // Allégé : aucun rendu pendant que la page défile, pour un défilement parfaitement fluide.
+  let scrollAt = 0;
+  const onScroll = () => { scrollAt = performance.now(); };
+  if (lite) window.addEventListener("scroll", onScroll, { passive: true });
+
   function renderOnce() {
     if (!primed) return;
     updateBuild();
     island.rotation.y = rotY;
+    shadowTick(true);
     renderer.render(scene, camera);
     updateBadges();
   }
 
-  // Sur téléphone, 30 images par seconde suffisent pour une rotation lente : moitié moins de calcul.
-  const frameGap = opts.compact ? 1000 / 30 - 2 : 0;
+  // Sur téléphone, 30 images par seconde (24 en allégé) suffisent pour une rotation lente.
+  const frameGap = lite ? 1000 / 24 - 2 : opts.compact ? 1000 / 30 - 2 : 0;
   function loop(now: number) {
     if (!running) return;
+    if (lite && now - scrollAt < 180) { last = now; raf = requestAnimationFrame(loop); return; }
     if (frameGap && now - last < frameGap) { raf = requestAnimationFrame(loop); return; }
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     step(dt);
+    shadowTick();
     renderer.render(scene, camera);
     updateBadges();
     raf = requestAnimationFrame(loop);
@@ -1991,6 +2017,7 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
       running = false;
       cancelAnimationFrame(raf);
       ro.disconnect();
+      window.removeEventListener("scroll", onScroll);
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);
