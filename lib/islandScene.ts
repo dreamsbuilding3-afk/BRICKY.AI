@@ -1,6 +1,6 @@
 // Île flottante 3D de Bricky (three.js, rendu « réaliste »).
 // - Une parcelle par type de bien ; un badge flottant indique le nombre d'analyses.
-// - La maison de la mascotte (fantôme orange) occupe le centre.
+// - Une maison occupe le centre.
 // - Rendu transparent : le titre de la section reste visible derrière l'île.
 // - Matériaux physiques (PBR), ciel en reflet sur le verre et l'eau, textures procédurales
 //   (aucun fichier à télécharger), herbe en brins, feuillage en cartes, ombres douces.
@@ -29,7 +29,6 @@ export type IslandOptions = {
   /** Types dont le compteur a augmenté depuis la dernière visite : apparition mise en valeur. */
   fresh?: IslandKind[];
   labels: Record<IslandKind, { one: string; many: string }>;
-  mascotUrl: string;
   /**
    * Enregistrement de la boucle vidéo du mobile (scripts/capture-ile.mjs) : un tour complet en
    * `loopSeconds` et seules la rotation et la cascade bougent, pour une boucle sans raccord.
@@ -1172,31 +1171,6 @@ function makeCloud(mat: THREE.SpriteMaterial, rand: () => number, aspect: number
   return g;
 }
 
-/** Texture de la mascotte avec le bas fondu (effet fantôme). */
-function mascotTexture(url: string, onReady: () => void) {
-  const canvas = document.createElement("canvas");
-  canvas.width = 256;
-  canvas.height = 256;
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  const img = new Image();
-  img.onload = () => {
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    ctx.drawImage(img, 0, 0, 256, 256);
-    ctx.globalCompositeOperation = "destination-out";
-    const grad = ctx.createLinearGradient(0, 150, 0, 230);
-    grad.addColorStop(0, "rgba(0,0,0,0)");
-    grad.addColorStop(1, "rgba(0,0,0,1)");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 150, 256, 106);
-    tex.needsUpdate = true;
-    onReady();
-  };
-  img.src = url;
-  return tex;
-}
-
 /** Ciel en dégradé (+ soleil) converti en carte d'environnement : reflets du verre et de l'eau. */
 function skyEnvironment(renderer: THREE.WebGLRenderer, night: boolean) {
   const pm = new THREE.PMREMGenerator(renderer);
@@ -1551,7 +1525,7 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
   stream.receiveShadow = true;
   island.add(stream);
 
-  // Maison de la mascotte au centre + chemins
+  // Maison au centre + chemins
   const home = buildMascotHome(m, vr);
   bake(home);
   home.rotation.y = -0.25;
@@ -1560,15 +1534,6 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
   home.add(homeLight);
   island.add(contactShadow(m, 0, 0, 2.0, 1.8, -0.25));
 
-  let mascot: THREE.Sprite | null = null;
-  const mascotTex = mascotTexture(opts.mascotUrl, () => {
-    if (mascot) mascot.visible = true;
-  });
-  mascot = new THREE.Sprite(new THREE.SpriteMaterial({ map: mascotTex, transparent: true, depthWrite: false }));
-  mascot.scale.set(2.3, 2.3, 1);
-  mascot.position.set(0.2, 2.2, 0.4);
-  mascot.visible = false;
-  island.add(mascot);
 
   // Zones sans herbe
   const noGrass: { x: number; z: number; r: number }[] = [
@@ -1926,10 +1891,6 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
     }
     floater.position.y = Math.sin(elapsed * 0.8) * 0.12;
     floater.rotation.z = Math.sin(elapsed * 0.5) * 0.012;
-    if (mascot) {
-      mascot.position.y = 2.2 + Math.sin(elapsed * 1.9) * 0.14;
-      mascot.position.x = 0.2 + Math.sin(elapsed * 0.7) * 0.18;
-    }
     T.waterNormal.offset.set((T.waterNormal.offset.x + dt * 0.015) % 1, (T.waterNormal.offset.y + dt * 0.01) % 1);
     for (const c of clouds) {
       c.g.position.set(c.x + Math.sin(elapsed * c.speed + c.phase) * c.range, c.y + Math.sin(elapsed * 0.4 + c.phase) * 0.1, c.z);
@@ -2035,7 +1996,6 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
       T.list.forEach((t) => t.dispose());
       envDay.dispose();
       envNight?.dispose();
-      mascotTex.dispose();
       renderer.dispose();
     },
   };

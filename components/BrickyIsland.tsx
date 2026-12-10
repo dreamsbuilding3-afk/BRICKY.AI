@@ -191,7 +191,6 @@ export function BrickyIsland({ counts, mode, labelOverrides, className, ariaLabe
           lite,
           fresh,
           labels,
-          mascotUrl: "/mascot-icon.png",
         });
         if (disposed) {
           h.dispose();
