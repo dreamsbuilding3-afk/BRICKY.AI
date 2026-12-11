@@ -331,6 +331,7 @@
     display: block; position: absolute; z-index: -1; top: -120px; left: 50%;
     width: 100vw; height: calc(100% + 120px); transform: translateX(-50%);
     overflow: hidden; pointer-events: none;
+    opacity: .5; /* en retrait : on les devine, le titre reste au premier plan */
   }
   .hv { position: absolute; background: no-repeat 0 0 / 100% 100%; animation: hv-in 1s ease .25s both; }
   .hv-l {
