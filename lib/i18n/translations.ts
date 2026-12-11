@@ -235,14 +235,6 @@ const fr: Dict = {
   "ct.selected": "Type analysé",
   "ct.choose": "Choisir un type de bien",
 
-  "hang.l.big": "−7\u00a0%",
-  "hang.l.small": "sous le marché",
-  "hang.l.tag": "Cadastre vérifié",
-  "hang.r.big": "82",
-  "hang.r.small": "score Bricky",
-  "hang.r.tag": "Risques faibles",
-  "hang.fg.big": "PDF",
-  "hang.fg.small": "dossier prêt",
 
   "highlight1.eyebrow": "Dans chaque analyse",
   "highlight1.title": "Tout ce qu’il faut pour décider, au même endroit.",
@@ -690,14 +682,6 @@ const en: Dict = {
   "ct.selected": "Property type",
   "ct.choose": "Choose a property type",
 
-  "hang.l.big": "−7%",
-  "hang.l.small": "below market",
-  "hang.l.tag": "Land registry checked",
-  "hang.r.big": "82",
-  "hang.r.small": "Bricky score",
-  "hang.r.tag": "Low risks",
-  "hang.fg.big": "PDF",
-  "hang.fg.small": "report ready",
 
   "highlight1.eyebrow": "In every analysis",
   "highlight1.title": "Everything you need to decide, in one place.",
@@ -1145,14 +1129,6 @@ const zh: Dict = {
   "ct.selected": "房产类型",
   "ct.choose": "选择房产类型",
 
-  "hang.l.big": "−7%",
-  "hang.l.small": "低于市场价",
-  "hang.l.tag": "地籍已核实",
-  "hang.r.big": "82",
-  "hang.r.small": "Bricky 评分",
-  "hang.r.tag": "风险较低",
-  "hang.fg.big": "PDF",
-  "hang.fg.small": "报告已生成",
 
   "highlight1.eyebrow": "每份分析报告都包含",
   "highlight1.title": "做出决定所需的一切,尽在一处。",
