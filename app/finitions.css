@@ -689,3 +689,46 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
   html .pm-billing button { border-radius: 12px; corner-shape: superellipse(1.5); }
   html .blog-cta { border-radius: 27px; corner-shape: superellipse(1.5); }
 }
+
+/* ===== Page d'exemple (/demo) : accroche, score, fonctionnalités ===== */
+.demo-findings, .demo-extras { margin: 0 0 22px; padding: 26px; border: 1px solid #e5e5e1; border-radius: 22px; background: #fff; }
+.demo-extras { margin: 34px 0 0; }
+.demo-findings-head h2 { margin: 10px 0 4px; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.035em; }
+.demo-findings-head p { margin: 0; color: #77746c; font-size: 14px; }
+.demo-findings-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+.demo-finding { padding: 18px; border-radius: 16px; background: #faf9f6; border: 1px solid #efede8; }
+.demo-finding b { display: block; font-size: 30px; letter-spacing: -.045em; color: var(--accent-dark); font-variant-numeric: tabular-nums; line-height: 1.05; }
+.demo-finding span { display: block; margin-top: 8px; font-weight: 700; font-size: 14px; }
+.demo-finding small { display: block; margin-top: 4px; color: #8d897f; font-size: 12.5px; line-height: 1.45; }
+.demo-roi { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 16px; padding: 14px 18px; border-radius: 14px; background: #111; color: #f1efe8; font-size: 14px; }
+.demo-roi b { color: var(--orange-2); font-size: 18px; }
+.demo-roi i { font-style: normal; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: #8d897f; }
+.demo-score { display: inline-flex; align-items: baseline; gap: 2px; padding: 6px 12px; border-radius: 999px; border: 1px solid #e5e5e1; color: #8d897f; font-size: 13px; }
+.demo-score b { color: var(--ink); font-size: 19px; letter-spacing: -.03em; }
+.demo-extras-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+.demo-extra { padding: 18px; border-radius: 16px; border: 1px solid #e5e5e1; }
+.demo-extra span { font-size: 22px; }
+.demo-extra b { display: block; margin-top: 10px; font-size: 15px; letter-spacing: -.02em; }
+.demo-extra p { margin: 6px 0 0; color: #6b6860; font-size: 13px; line-height: 1.5; }
+@media (max-width: 900px) { .demo-findings-grid, .demo-extras-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) {
+  .demo-findings, .demo-extras { padding: 18px; border-radius: 18px; }
+  .demo-findings-grid { gap: 8px; }
+  .demo-finding { padding: 14px; }
+  .demo-finding b { font-size: 24px; }
+  .demo-extras-grid { grid-template-columns: 1fr; }
+  .demo-roi { gap: 8px 12px; font-size: 13px; }
+}
+[data-theme="dark"] .demo-findings, [data-theme="dark"] .demo-extras { background: #1a1a1a; border-color: rgba(255,255,255,.08); }
+[data-theme="dark"] .demo-finding { background: #141414; border-color: rgba(255,255,255,.07); }
+[data-theme="dark"] .demo-extra, [data-theme="dark"] .demo-score { border-color: rgba(255,255,255,.1); }
+[data-theme="dark"] .demo-extra p, [data-theme="dark"] .demo-findings-head p { color: var(--text-muted); }
+[data-theme="dark"] .demo-roi { background: #0c0c0c; border: 1px solid rgba(255,255,255,.08); }
+.demo-note { margin: 12px 2px 0; color: #77746c; font-size: 12.5px; }
+.demo-bars { height: 170px; }
+.copro-badge { white-space: nowrap; }
+@media (max-width: 520px) {
+  .demo-bars { height: 150px; gap: 6px; }
+  .demo-bars .scenario-bar-col b { font-size: 10.5px; }
+  .market-grid .metric b { font-size: 18px; }
+}
