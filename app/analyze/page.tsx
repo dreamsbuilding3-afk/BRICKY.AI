@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "../../lib/supabase/client";
 import { AppNav } from "../../components/AppNav";
 import { MascotPeek } from "../../components/MascotPeek";
+import { TrendChart } from "../../components/TrendChart";
 import { ModeChooser } from "./ModeChooser";
 import { RentalAnalyzer } from "./RentalAnalyzer";
 import { PROPERTY_TYPE_LABELS } from "../../lib/data/propertyTypeClassifier";
@@ -643,11 +644,6 @@ return <main className="page">
 </main>;
 }
 
-function BarChart({ items }: { items: { key: string; label: string; display: string; pct: number }[] }) {
-  return <div className="scenario-bars">
-    {items.map((it, i) => <div className="scenario-bar-col" key={it.key}><b>{it.display}</b><div className="scenario-bar-track"><div className="scenario-bar-fill" style={{ ["--h" as any]: `${Math.max(0, Math.min(100, it.pct))}%`, animationDelay: `${i * 90}ms` }} /></div><span>{it.label}</span></div>)}
-  </div>;
-}
 
 const PROPERTY_TYPE_ICONS: Record<string, string> = { hotel: "🏨", chateau: "🏰", immeuble: "🏢", penthouse: "🏙️", loft: "🧱", duplex: "🏘️", chalet: "🏔️", local_commercial: "🏬", terrain: "🌳", parking: "🅿️", studio: "🚪", maison: "🏡", appartement: "🏠" };
 
@@ -735,9 +731,6 @@ const marketReady = market.status === "ready";
 const priceHistory = (market.price_history || {}) as Record<string, any>;
 const historyYears = Array.isArray(priceHistory.years) ? priceHistory.years : [];
 const historyReady = priceHistory.status === "ready" && historyYears.length >= 2;
-const historyMax = historyYears.length ? Math.max(...historyYears.map((y: any) => Number(y.median_price_m2) || 0), 1) : 1;
-const historyMin = historyYears.length ? Math.min(...historyYears.map((y: any) => Number(y.median_price_m2) || 0)) : 0;
-const historyRange = historyMax - historyMin || historyMax || 1;
 // « Prix à proposer » : calculé par le serveur (/api/properties/offer), seulement si le plan l'inclut.
 const canOffer = plan.has("can_suggest_offer");
 const offerRequest = offerInput ? JSON.stringify({
@@ -809,7 +802,7 @@ return <section className="result-panel decision-dashboard"><div className="resu
 
 </div>
 
-<div className="dashboard-section market-card"><div className="section-heading"><div><h3>Valeur marché</h3><small>Transactions comparables · données disponibles</small></div><span className="market-badge">{marketReady ? `${market.confidence_score ?? 0}% confiance` : "Données insuffisantes"}</span></div>{marketReady ? <div className="market-grid"><Metric label="Prix du bien" value={market.property_price_m2} suffix=" €/m²" /><Metric label="Marché médian" value={market.market_price_m2_median} suffix=" €/m²" /><Metric label="Valeur estimée" value={market.market_value_estimate} suffix=" €" /><Metric label="Écart au marché" value={market.market_gap_pct} suffix=" %" /></div> : <p className="empty-note">Bricky ne dispose pas encore de suffisamment de transactions comparables pour produire une estimation fiable. Aucune valeur n'est inventée.</p>}</div><div className="dashboard-section price-history-card"><div className="section-heading"><div><h3>Évolution des prix (DVF)</h3><small>Prix médian au m² par année de transaction · biens comparables dans la commune</small></div>{historyReady && priceHistory.trend_pct_total != null ? <span className="market-badge">{priceHistory.trend_pct_total >= 0 ? "+" : ""}{priceHistory.trend_pct_total}% sur {historyYears.length} ans</span> : null}</div>{historyReady ? <><BarChart items={historyYears.map((y: any) => { const val = Number(y.median_price_m2) || 0; const pct = Math.max(8, Math.round(((val - historyMin) / historyRange) * 100)); return { key: String(y.year), label: String(y.year), display: `${Math.round(val).toLocaleString("fr-FR")} €`, pct }; })} />{priceHistory.trend_pct_annualized != null && <p className="extract-note">Soit environ {priceHistory.trend_pct_annualized >= 0 ? "+" : ""}{priceHistory.trend_pct_annualized}%/an en moyenne entre {priceHistory.first_year} et {priceHistory.last_year}, sur les transactions DVF comparables (même commune, surface proche).</p>}</> : <p className="empty-note">Pas encore assez de transactions DVF réparties sur plusieurs années pour tracer une tendance ici. Cela s'enrichit automatiquement à mesure que la base de comparables grandit.</p>}</div>
+<div className="dashboard-section market-card"><div className="section-heading"><div><h3>Valeur marché</h3><small>Transactions comparables · données disponibles</small></div><span className="market-badge">{marketReady ? `${market.confidence_score ?? 0}% confiance` : "Données insuffisantes"}</span></div>{marketReady ? <div className="market-grid"><Metric label="Prix du bien" value={market.property_price_m2} suffix=" €/m²" /><Metric label="Marché médian" value={market.market_price_m2_median} suffix=" €/m²" /><Metric label="Valeur estimée" value={market.market_value_estimate} suffix=" €" /><Metric label="Écart au marché" value={market.market_gap_pct} suffix=" %" /></div> : <p className="empty-note">Bricky ne dispose pas encore de suffisamment de transactions comparables pour produire une estimation fiable. Aucune valeur n'est inventée.</p>}</div><div className="dashboard-section price-history-card"><div className="section-heading"><div><h3>Évolution des prix (DVF)</h3><small>Prix médian en €/m² par année de transaction · biens comparables dans la commune</small></div>{historyReady && priceHistory.trend_pct_total != null ? <span className="market-badge">{priceHistory.trend_pct_total >= 0 ? "+" : ""}{priceHistory.trend_pct_total}% sur {historyYears.length} ans</span> : null}</div>{historyReady ? <><TrendChart unit=" €/m²" ariaLabel={`Prix médian au m² par année, de ${historyYears[0]?.year} à ${historyYears[historyYears.length - 1]?.year}`} points={historyYears.map((y: any) => { const val = Math.round(Number(y.median_price_m2) || 0); return { key: String(y.year), label: String(y.year), value: val, display: val.toLocaleString("fr-FR") }; })} />{priceHistory.trend_pct_annualized != null && <p className="extract-note">Soit environ {priceHistory.trend_pct_annualized >= 0 ? "+" : ""}{priceHistory.trend_pct_annualized}%/an en moyenne entre {priceHistory.first_year} et {priceHistory.last_year}, sur les transactions DVF comparables (même commune, surface proche).</p>}</> : <p className="empty-note">Pas encore assez de transactions DVF réparties sur plusieurs années pour tracer une tendance ici. Cela s'enrichit automatiquement à mesure que la base de comparables grandit.</p>}</div>
 {offer && offerInput && canOffer && <OfferCard offer={offer} price={offerInput.price} />}
 {offerInput && offerInput.price > 0 && !locked && !plan.loading && !canOffer && <LockedPanel feature="can_suggest_offer" title="Prix à proposer" teaser="Offre d'ouverture, prix visé, plafond à ne pas dépasser et arguments chiffrés à copier pour le vendeur." />}
 {rows.length > 0 && <div className="dashboard-section"><h3>Scénarios</h3><div className="scenario-grid">{rows.map((key) => <div className="scenario" key={key}><span>{key === "base" ? "Base" : key === "conservative" ? "Conservateur" : "Optimiste"}</span><b>{scenarios[key].net_yield ?? "—"} %</b><small>rendement net (sur prix)</small></div>)}</div></div>}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TrendChart } from "../../components/TrendChart";
 
 export const metadata = { title: "Exemple d'analyse — Bricky" };
 
@@ -17,8 +18,6 @@ const HISTORY = [
   { year: 2019, v: 2890 }, { year: 2020, v: 3010 }, { year: 2021, v: 3240 }, { year: 2022, v: 3420 },
   { year: 2023, v: 3380 }, { year: 2024, v: 3410 }, { year: 2025, v: 3450 },
 ];
-const hBase = 2600; // base de l'échelle des barres (€/m²)
-const hMax = Math.max(...HISTORY.map((h) => h.v));
 const offerPos = (v: number) => `${Math.max(2, Math.min(98, ((v - OFFER.opening * 0.97) / (PRICE - OFFER.opening * 0.97)) * 100))}%`;
 
 const FINDINGS = [
@@ -156,15 +155,7 @@ export default function DemoPage() {
               <div><h3>Évolution des prix (DVF)</h3><small>Prix médian en €/m² par année de transaction · biens comparables dans la commune</small></div>
               <span className="market-badge">+19 % sur 7 ans</span>
             </div>
-            <div className="scenario-bars demo-bars">
-              {HISTORY.map((h, i) => (
-                <div className="scenario-bar-col" key={h.year}>
-                  <b>{h.v.toLocaleString("fr-FR")}</b>
-                  <div className="scenario-bar-track"><div className="scenario-bar-fill" style={{ ["--h" as string]: `${Math.max(8, Math.round(((h.v - hBase) / (hMax - hBase)) * 100))}%`, animationDelay: `${i * 90}ms` }} /></div>
-                  <span>{h.year}</span>
-                </div>
-              ))}
-            </div>
+            <TrendChart unit=" €/m²" ariaLabel="Prix médian au m² par année, de 2019 à 2025 (exemple fictif)" points={HISTORY.map((h) => ({ key: String(h.year), label: String(h.year), value: h.v, display: h.v.toLocaleString("fr-FR") }))} />
             <p className="demo-note">Soit environ +2,9 %/an en moyenne entre 2019 et 2025, sur les ventes réelles comparables.</p>
           </div>
 
