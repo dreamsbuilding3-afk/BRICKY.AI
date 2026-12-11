@@ -318,35 +318,37 @@
 
 /* =====================================================================
    Côtés du haut de l'accueil (bureau) : deux trous déchirés sous vitre,
-   structure du bien à gauche, plan papier annoté à droite
-   (components/HeroVisuals.tsx, images dans public/hero/).
-   Tailles et positions de référence pour un écran de 1872 px, puis
-   réduites par --s (et la gauche décalée par --lx) pour que la loupe
-   ne touche ni le sous-titre ni l'inspecteur.
+   à la forme libre, qui débordent des bords de l'écran : structure du bien
+   à gauche, plan papier annoté à droite (components/HeroVisuals.tsx,
+   images dans public/hero/). Mesures de référence pour un écran de
+   1496 px (--s: 1), puis mises à l'échelle par --s pour que la loupe et
+   le crayon ne touchent ni le titre, ni le sous-titre, ni l'inspecteur.
    ===================================================================== */
 .hero-visuals { display: none; }
 @media (min-width: 1240px) {
   .hero-visuals {
-    --s: .56; --lx: 990px;
+    --s: .72;
     display: block; position: absolute; z-index: -1; top: -120px; left: 50%;
     width: 100vw; height: calc(100% + 120px); transform: translateX(-50%);
     overflow: hidden; pointer-events: none;
   }
   .hv { position: absolute; background: no-repeat 0 0 / 100% 100%; animation: hv-in 1s ease .25s both; }
   .hv-l {
-    width: 478px; height: 367px; background-image: url("/hero/structure.webp");
-    left: calc(50vw - var(--lx) * var(--s)); top: calc(120px + 39px * var(--s));
-    transform: scale(var(--s)); transform-origin: 0 0;
+    background-image: url("/hero/structure.webp");
+    width: calc(523.5px * var(--s)); height: calc(473px * var(--s));
+    left: calc(-109.5px * var(--s)); top: calc(120px - 62.5px * var(--s));
   }
   .hv-r {
-    width: 418px; height: 420px; background-image: url("/hero/plan.webp");
-    right: calc(50vw - 914px * var(--s)); top: calc(120px - 94px * var(--s));
-    transform: scale(var(--s)); transform-origin: 100% 0;
+    background-image: url("/hero/plan.webp");
+    width: calc(525.5px * var(--s)); height: calc(419px * var(--s));
+    right: calc(-118px * var(--s)); top: calc(120px - 72px * var(--s));
   }
 }
-@media (min-width: 1440px) { .hero-visuals { --s: .68; } }
-@media (min-width: 1600px) { .hero-visuals { --s: .78; } }
-@media (min-width: 1800px) { .hero-visuals { --s: 1; --lx: 896px; } }
-@media (min-width: 2200px) { .hero-visuals { --s: 1.12; } }
+@media (min-width: 1340px) { .hero-visuals { --s: .8; } }
+@media (min-width: 1420px) { .hero-visuals { --s: .9; } }
+@media (min-width: 1480px) { .hero-visuals { --s: 1; } }
+@media (min-width: 1640px) { .hero-visuals { --s: 1.08; } }
+@media (min-width: 1800px) { .hero-visuals { --s: 1.15; } }
+@media (min-width: 2100px) { .hero-visuals { --s: 1.25; } }
 @keyframes hv-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hv { animation: none; } }
