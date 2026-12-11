@@ -75,10 +75,10 @@ for (const theme of ["light", "dark"]) {
   await p.evaluate(async ({ dark, counts, loop }) => {
     const labels = Object.fromEntries(["appartement", "immeuble", "maison", "villa", "commerce", "terrain"].map((k) => [k, { one: k, many: k }]));
     window.h = await window.IslandScene.createIsland(document.getElementById("c"), document.getElementById("ov"), {
-      counts, mode: "demo", dark, reducedMotion: false, compact: false, labels, mascotUrl: "/mascot-icon.png", loopSeconds: loop,
+      counts, mode: "demo", dark, reducedMotion: false, compact: false, labels, loopSeconds: loop,
     });
   }, { dark: theme === "dark", counts: COUNTS, loop: LOOP });
-  await p.waitForTimeout(2500); // nuages et mascotte (images) chargés
+  await p.waitForTimeout(2500); // images des nuages chargées
   await p.evaluate(() => window.h.setActive(true));
   const step = 1000 / FPS;
   for (let i = 0; i < WARMUP * FPS; i++) await p.evaluate((ms) => window.tick(ms), step);

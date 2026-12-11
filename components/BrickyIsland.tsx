@@ -10,7 +10,8 @@ const STORAGE_KEY = "bricky_island_counts_v1";
 // Sur téléphone, la 3D en continu faisait ramer le défilement. La vitrine de l'accueil
 // (biens d'exemple, toujours les mêmes) y est une boucle vidéo enregistrée depuis la scène
 // elle-même (lib/islandLoopPlayer.ts), précédée de sa première image en image fixe ;
-// l'île d'un utilisateur reste en 3D mais sans animation (une seule image calculée).
+// l'île d'un utilisateur reste en 3D et tourne en mode allégé (lite : moins de pixels, ombres
+// recalculées par à-coups, 24 i/s, aucun rendu pendant le défilement).
 const STATIC_QUERY = "(max-width: 720px)";
 // Position des badges sur l'image fixe (en % du cadre 400×430), relevée lors de la capture.
 const STILL_BADGES: Partial<Record<IslandKind, { x: number; y: number }>> = {
@@ -152,7 +153,7 @@ export function BrickyIsland({ counts, mode, labelOverrides, className, ariaLabe
     }
 
     const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
-    const reduced = lite || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // Pendant l'écran de briques du premier chargement, la préparation de l'île (lourde) figerait
     // la page : l'écran durerait plus longtemps et l'apparition des titres saccaderait. On attend
@@ -187,9 +188,9 @@ export function BrickyIsland({ counts, mode, labelOverrides, className, ariaLabe
           dark: isDark(),
           reducedMotion: reduced,
           compact: lite || window.innerWidth < 720,
+          lite,
           fresh,
           labels,
-          mascotUrl: "/mascot-icon.png",
         });
         if (disposed) {
           h.dispose();

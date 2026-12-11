@@ -1,6 +1,6 @@
 // Île flottante 3D de Bricky (three.js, rendu « réaliste »).
 // - Une parcelle par type de bien ; un badge flottant indique le nombre d'analyses.
-// - La maison de la mascotte (fantôme orange) occupe le centre.
+// - Une maison occupe le centre.
 // - Rendu transparent : le titre de la section reste visible derrière l'île.
 // - Matériaux physiques (PBR), ciel en reflet sur le verre et l'eau, textures procédurales
 //   (aucun fichier à télécharger), herbe en brins, feuillage en cartes, ombres douces.
@@ -21,10 +21,14 @@ export type IslandOptions = {
   dark: boolean;
   reducedMotion: boolean;
   compact: boolean;
+  /**
+   * Téléphone, île de l'utilisateur : rotation allégée pour ne pas faire ramer la page
+   * (moins de pixels, ombres plus simples recalculées par à-coups, 24 i/s, pause pendant le défilement).
+   */
+  lite?: boolean;
   /** Types dont le compteur a augmenté depuis la dernière visite : apparition mise en valeur. */
   fresh?: IslandKind[];
   labels: Record<IslandKind, { one: string; many: string }>;
-  mascotUrl: string;
   /**
    * Enregistrement de la boucle vidéo du mobile (scripts/capture-ile.mjs) : un tour complet en
    * `loopSeconds` et seules la rotation et la cascade bougent, pour une boucle sans raccord.
@@ -1167,31 +1171,6 @@ function makeCloud(mat: THREE.SpriteMaterial, rand: () => number, aspect: number
   return g;
 }
 
-/** Texture de la mascotte avec le bas fondu (effet fantôme). */
-function mascotTexture(url: string, onReady: () => void) {
-  const canvas = document.createElement("canvas");
-  canvas.width = 256;
-  canvas.height = 256;
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  const img = new Image();
-  img.onload = () => {
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    ctx.drawImage(img, 0, 0, 256, 256);
-    ctx.globalCompositeOperation = "destination-out";
-    const grad = ctx.createLinearGradient(0, 150, 0, 230);
-    grad.addColorStop(0, "rgba(0,0,0,0)");
-    grad.addColorStop(1, "rgba(0,0,0,1)");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 150, 256, 106);
-    tex.needsUpdate = true;
-    onReady();
-  };
-  img.src = url;
-  return tex;
-}
-
 /** Ciel en dégradé (+ soleil) converti en carte d'environnement : reflets du verre et de l'eau. */
 function skyEnvironment(renderer: THREE.WebGLRenderer, night: boolean) {
   const pm = new THREE.PMREMGenerator(renderer);
@@ -1308,13 +1287,16 @@ const FOOTPRINT: Record<IslandKind, [number, number]> = {
 export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLElement, opts: IslandOptions): Promise<IslandHandle> {
   const rand = rng(20261029); // disposition (inchangée)
   const vr = rng(77031); // détails visuels
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.compact ? 1.6 : 2));
+  const lite = !!opts.lite;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: lite ? "low-power" : "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1.3 : opts.compact ? 1.6 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = lite ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+  // allégé : la carte d'ombres n'est recalculée que lorsque l'île a assez tourné (voir loop)
+  if (lite) renderer.shadowMap.autoUpdate = false;
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
@@ -1543,7 +1525,7 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
   stream.receiveShadow = true;
   island.add(stream);
 
-  // Maison de la mascotte au centre + chemins
+  // Maison au centre + chemins
   const home = buildMascotHome(m, vr);
   bake(home);
   home.rotation.y = -0.25;
@@ -1552,15 +1534,6 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
   home.add(homeLight);
   island.add(contactShadow(m, 0, 0, 2.0, 1.8, -0.25));
 
-  let mascot: THREE.Sprite | null = null;
-  const mascotTex = mascotTexture(opts.mascotUrl, () => {
-    if (mascot) mascot.visible = true;
-  });
-  mascot = new THREE.Sprite(new THREE.SpriteMaterial({ map: mascotTex, transparent: true, depthWrite: false }));
-  mascot.scale.set(2.3, 2.3, 1);
-  mascot.position.set(0.2, 2.2, 0.4);
-  mascot.visible = false;
-  island.add(mascot);
 
   // Zones sans herbe
   const noGrass: { x: number; z: number; r: number }[] = [
@@ -1703,7 +1676,7 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
 
   await breathe();
   // Herbe
-  island.add(grassField(m, vr, opts.compact ? 7000 : 18000, 5.72, noGrass));
+  island.add(grassField(m, vr, lite ? 4500 : opts.compact ? 7000 : 18000, 5.72, noGrass));
 
   await breathe();
   // Nuages + îlots satellites (hors rotation de l'île)
@@ -1830,7 +1803,8 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
   let lastX = 0;
   let lastT = 0;
   const autoSpeed = opts.reducedMotion ? 0 : opts.loopSeconds ? (Math.PI * 2) / opts.loopSeconds : 0.11;
-  const still = opts.reducedMotion || !!opts.loopSeconds; // pas de flottement (la vidéo le fait en CSS)
+  // pas de flottement : la vidéo le fait en CSS ; en allégé, seule la rotation compte
+  const still = opts.reducedMotion || !!opts.loopSeconds || lite;
   function onDown(e: PointerEvent) {
     dragging = true;
     lastX = e.clientX;
@@ -1917,10 +1891,6 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
     }
     floater.position.y = Math.sin(elapsed * 0.8) * 0.12;
     floater.rotation.z = Math.sin(elapsed * 0.5) * 0.012;
-    if (mascot) {
-      mascot.position.y = 2.2 + Math.sin(elapsed * 1.9) * 0.14;
-      mascot.position.x = 0.2 + Math.sin(elapsed * 0.7) * 0.18;
-    }
     T.waterNormal.offset.set((T.waterNormal.offset.x + dt * 0.015) % 1, (T.waterNormal.offset.y + dt * 0.01) % 1);
     for (const c of clouds) {
       c.g.position.set(c.x + Math.sin(elapsed * c.speed + c.phase) * c.range, c.y + Math.sin(elapsed * 0.4 + c.phase) * 0.1, c.z);
@@ -1929,22 +1899,39 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
     updateBuild();
   }
 
+  // Allégé : ombres recalculées seulement après ~1,5° de rotation (ou en glissant), pas à chaque image.
+  let shadowAt = Number.NaN;
+  function shadowTick(force = false) {
+    if (!lite) return;
+    if (force || dragging || !(Math.abs(rotY - shadowAt) < 0.026)) {
+      renderer.shadowMap.needsUpdate = true;
+      shadowAt = rotY;
+    }
+  }
+  // Allégé : aucun rendu pendant que la page défile, pour un défilement parfaitement fluide.
+  let scrollAt = 0;
+  const onScroll = () => { scrollAt = performance.now(); };
+  if (lite) window.addEventListener("scroll", onScroll, { passive: true });
+
   function renderOnce() {
     if (!primed) return;
     updateBuild();
     island.rotation.y = rotY;
+    shadowTick(true);
     renderer.render(scene, camera);
     updateBadges();
   }
 
-  // Sur téléphone, 30 images par seconde suffisent pour une rotation lente : moitié moins de calcul.
-  const frameGap = opts.compact ? 1000 / 30 - 2 : 0;
+  // Sur téléphone, 30 images par seconde (24 en allégé) suffisent pour une rotation lente.
+  const frameGap = lite ? 1000 / 24 - 2 : opts.compact ? 1000 / 30 - 2 : 0;
   function loop(now: number) {
     if (!running) return;
+    if (lite && now - scrollAt < 180) { last = now; raf = requestAnimationFrame(loop); return; }
     if (frameGap && now - last < frameGap) { raf = requestAnimationFrame(loop); return; }
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     step(dt);
+    shadowTick();
     renderer.render(scene, camera);
     updateBadges();
     raf = requestAnimationFrame(loop);
@@ -1991,6 +1978,7 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
       running = false;
       cancelAnimationFrame(raf);
       ro.disconnect();
+      window.removeEventListener("scroll", onScroll);
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);
@@ -2008,7 +1996,6 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
       T.list.forEach((t) => t.dispose());
       envDay.dispose();
       envNight?.dispose();
-      mascotTex.dispose();
       renderer.dispose();
     },
   };
