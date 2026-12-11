@@ -33,13 +33,10 @@
 .pv-ctrl { position: absolute; bottom: 18px; display: flex; align-items: center; gap: 9px; z-index: 2; }
 .pv-ctrl-l { left: 18px; }
 .pv-ctrl-r { right: 18px; }
-/* Pendant la lecture, les commandes s'effacent ; elles reviennent au survol, au clavier ou en pause.
-   Tant que le son n'a jamais été activé, la glissière reste visible (elle sert d'« Activer le son »). */
+/* Pendant la lecture, toutes les commandes s'effacent, « Activer le son » compris ;
+   elles reviennent au survol, au clavier ou en pause. */
 .pv-ctrl { opacity: 0; transition: opacity .35s ease; }
 .pv-player:hover .pv-ctrl, .pv-ctrl:focus-within, .pv-player.is-paused .pv-ctrl { opacity: 1; }
-.pv-player.is-silent .pv-ctrl-r { opacity: 1; }
-.pv-player.is-silent .pv-full { opacity: 0; pointer-events: none; transition: opacity .35s ease; }
-.pv-player.is-silent:hover .pv-full, .pv-player.is-silent.is-paused .pv-full, .pv-player.is-silent .pv-ctrl-r:focus-within .pv-full { opacity: 1; pointer-events: auto; }
 
 /* Lecture / pause : interrupteur ON / OFF, bouton en verre et lueur orange */
 .pv-switch {
