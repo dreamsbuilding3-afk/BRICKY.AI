@@ -11,7 +11,7 @@ import { ContainerShowcase } from "../components/ContainerShowcase";
 import { SourcesMarquee } from "../components/SourcesMarquee";
 import { SignupNudge } from "../components/SignupNudge";
 import { MascotPeek } from "../components/MascotPeek";
-import { HeroHangers } from "../components/HeroHangers";
+import { HeroVisuals } from "../components/HeroVisuals";
 import { PromoVideo } from "../components/PromoVideo";
 
 const CAPABILITY_ROW_1 = [
@@ -128,7 +128,7 @@ export default function Home() {
 
       <section className="hero hero-with-island">
         <div className="hero-top">
-          <HeroHangers />
+          <HeroVisuals />
           <span className="eyebrow">{t("hero.eyebrow")}</span>
           <h1>{t("hero.headlinePre")}<span className="stroke">{t("hero.headlineStroke")}</span>{midHead}{midSplit >= 0 && " "}<span className="nowrap">{midTail && `${midTail} `}<span className="accent">{t("hero.headlineAccent")}</span>{t("hero.headlinePost")}</span></h1>
           <p className="sub">
