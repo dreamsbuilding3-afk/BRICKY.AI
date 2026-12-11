@@ -321,17 +321,17 @@
    à la forme libre, qui débordent des bords de l'écran : structure du bien
    à gauche, plan papier annoté à droite (components/HeroVisuals.tsx,
    images dans public/hero/). Mesures de référence pour un écran de
-   1496 px (--s: 1), puis mises à l'échelle par --s pour que la loupe et
+   1496 px, puis mises à l'échelle par --s (0,85 à cette largeur) pour que la loupe et
    le crayon ne touchent ni le titre, ni le sous-titre, ni l'inspecteur.
    ===================================================================== */
 .hero-visuals { display: none; }
 @media (min-width: 1240px) {
   .hero-visuals {
-    --s: .72;
+    --s: .61;
     display: block; position: absolute; z-index: -1; top: -120px; left: 50%;
     width: 100vw; height: calc(100% + 120px); transform: translateX(-50%);
     overflow: hidden; pointer-events: none;
-    opacity: .5; /* en retrait : on les devine, le titre reste au premier plan */
+    opacity: .45; /* en retrait : on les devine, le titre reste au premier plan */
   }
   .hv { position: absolute; background: no-repeat 0 0 / 100% 100%; animation: hv-in 1s ease .25s both; }
   .hv-l {
@@ -345,11 +345,11 @@
     right: calc(-118px * var(--s)); top: calc(120px - 72px * var(--s));
   }
 }
-@media (min-width: 1340px) { .hero-visuals { --s: .8; } }
-@media (min-width: 1420px) { .hero-visuals { --s: .9; } }
-@media (min-width: 1480px) { .hero-visuals { --s: 1; } }
-@media (min-width: 1640px) { .hero-visuals { --s: 1.08; } }
-@media (min-width: 1800px) { .hero-visuals { --s: 1.15; } }
-@media (min-width: 2100px) { .hero-visuals { --s: 1.25; } }
+@media (min-width: 1340px) { .hero-visuals { --s: .68; } }
+@media (min-width: 1420px) { .hero-visuals { --s: .77; } }
+@media (min-width: 1480px) { .hero-visuals { --s: .85; } }
+@media (min-width: 1640px) { .hero-visuals { --s: .92; } }
+@media (min-width: 1800px) { .hero-visuals { --s: .98; } }
+@media (min-width: 2100px) { .hero-visuals { --s: 1.06; } }
 @keyframes hv-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hv { animation: none; } }
