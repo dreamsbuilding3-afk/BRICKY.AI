@@ -763,3 +763,68 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 [data-theme="dark"] .tc-axis { border-top-color: rgba(255,255,255,.08); }
 [data-theme="dark"] .tc-axis b { color: #e6e3da; }
 [data-theme="dark"] .tc-axis .is-last b { color: var(--accent-light); }
+
+/* ===== Puzzle « toutes les pièces du dossier » (components/PuzzleAssemble.tsx) ===== */
+.pz { --s: 104px; --g: calc(var(--s) * .07); --pad: calc(var(--s) * .2); --dur: 8s; position: relative; display: grid; justify-items: center; gap: 14px; padding: 34px 18px 26px; border-radius: 22px; border: 1px solid #ecebe6; overflow: hidden;
+  background:
+    radial-gradient(60% 55% at 50% 45%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%),
+    linear-gradient(rgba(17,17,17,.045) 1px, transparent 1px) 0 0 / 30px 30px,
+    linear-gradient(90deg, rgba(17,17,17,.045) 1px, transparent 1px) 0 0 / 30px 30px,
+    #f6f5f1; }
+.pz-board { position: relative; width: calc(3 * var(--s) + 2 * var(--g) + 2 * var(--pad)); height: calc(3 * var(--s) + 2 * var(--g) + 2 * var(--pad)); }
+.pz-piece, .pz-slot { position: absolute; width: var(--s); height: var(--s); left: calc(var(--pad) + var(--c) * (var(--s) + var(--g))); top: calc(var(--pad) + var(--r) * (var(--s) + var(--g))); }
+.pz-shape { position: absolute; left: -15%; top: -15%; width: 130%; height: 130%; overflow: visible; }
+.pz-shape path { fill: rgba(255,255,255,.82); stroke: rgba(17,17,17,.1); stroke-width: 1; }
+.pz-piece { animation: pzIn .7s cubic-bezier(.2,.7,.2,1) both; }
+.pz-piece .pz-shape { filter: drop-shadow(0 10px 18px rgba(17,17,17,.07)); }
+.pz-label { position: absolute; inset: 0; display: grid; place-content: center; gap: 3px; padding: 6px 4px 6px 13%; text-align: center; }
+.pz-label small { font: 600 9px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .08em; color: #a19d93; }
+.pz-label b { font-size: 13px; line-height: 1.15; letter-spacing: -.02em; color: #2a2925; }
+.pz-shape-slot path { fill: rgba(255,255,255,.35); stroke: rgba(17,17,17,.28); stroke-dasharray: 5 5; }
+.pz-ripple { position: absolute; inset: -4%; border-radius: 22%; border: 1.5px solid var(--accent); opacity: 0; animation: pzRipple var(--dur) ease-out infinite; }
+.pz-bricky { z-index: 2; animation: pzBricky var(--dur) cubic-bezier(.45,.05,.2,1) infinite; }
+.pz-bricky .pz-shape path { fill: var(--accent); stroke: rgba(0,0,0,.06); }
+.pz-bricky .pz-shape { filter: drop-shadow(0 14px 22px rgba(255,90,31,.28)); }
+.pz-mark { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: calc(var(--s) * .34); letter-spacing: -.04em; }
+.pz-cursor { position: absolute; right: -16%; bottom: -22%; width: 26px; height: 26px; animation: pzCursor var(--dur) ease infinite; }
+.pz-cursor path { fill: #111; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
+.pz-verdict { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid #ecebe6; font-size: 13px; font-weight: 700; box-shadow: 0 6px 16px -8px rgba(17,17,17,.18); animation: pzVerdict var(--dur) ease infinite; }
+.pz-verdict-dot { width: 7px; height: 7px; border-radius: 50%; background: #1f9d55; }
+@keyframes pzIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pzBricky {
+  0% { opacity: 0; transform: translate(115%, -105%) rotate(16deg); }
+  8% { opacity: 1; transform: translate(115%, -105%) rotate(16deg); }
+  42% { opacity: 1; transform: translate(5%, -5%) rotate(-3deg); }
+  48% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1.03); }
+  53%, 86% { opacity: 1; transform: none; }
+  94%, 100% { opacity: 0; transform: none; }
+}
+@keyframes pzCursor { 0%, 48% { opacity: 1; transform: none; } 58%, 100% { opacity: 0; transform: translate(14px, 12px); } }
+@keyframes pzRipple { 0%, 47% { opacity: 0; transform: scale(.94); } 49% { opacity: .55; transform: scale(.96); } 64%, 100% { opacity: 0; transform: scale(1.22); } }
+@keyframes pzVerdict { 0%, 50% { opacity: 0; transform: translateY(6px); } 56%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pz-piece, .pz-bricky, .pz-verdict { animation: none; }
+  .pz-cursor, .pz-ripple { display: none; }
+}
+@media (max-width: 520px) { .pz { --s: 82px; padding: 26px 10px 20px; } .pz-label b { font-size: 11px; } .pz-label small { font-size: 8px; } .pz-cursor { width: 21px; height: 21px; } }
+[data-theme="dark"] .pz { border-color: rgba(255,255,255,.08); background:
+    radial-gradient(60% 55% at 50% 45%, rgba(255,255,255,.05), rgba(255,255,255,0) 70%),
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 30px 30px,
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 30px 30px, #141414; }
+[data-theme="dark"] .pz-shape path { fill: rgba(255,255,255,.06); stroke: rgba(255,255,255,.16); }
+[data-theme="dark"] .pz-shape-slot path { fill: transparent; stroke: rgba(255,255,255,.3); }
+[data-theme="dark"] .pz-bricky .pz-shape path { fill: var(--accent); }
+[data-theme="dark"] .pz-label b { color: #ece9e1; }
+[data-theme="dark"] .pz-verdict { background: #1d1d1d; border-color: rgba(255,255,255,.1); color: #f1efe8; }
+
+/* Section « D'où viennent ces chiffres » de la page d'exemple */
+.demo-sources { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: center; margin: 0 0 22px; padding: 26px; border: 1px solid #e5e5e1; border-radius: 22px; background: #fff; }
+.demo-sources-copy h2 { margin: 10px 0 8px; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.035em; }
+.demo-sources-copy p { margin: 0; color: #6b6860; font-size: 14.5px; line-height: 1.6; }
+.demo-sources-copy ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: #3b3934; }
+.demo-sources-copy li { display: flex; gap: 9px; }
+.demo-sources-copy li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 7px; border-radius: 2px; background: var(--accent); }
+@media (max-width: 860px) { .demo-sources { grid-template-columns: 1fr; padding: 18px; border-radius: 18px; } }
+[data-theme="dark"] .demo-sources { background: #1a1a1a; border-color: rgba(255,255,255,.08); }
+[data-theme="dark"] .demo-sources-copy p { color: var(--text-muted); }
+[data-theme="dark"] .demo-sources-copy ul { color: #e6e3da; }

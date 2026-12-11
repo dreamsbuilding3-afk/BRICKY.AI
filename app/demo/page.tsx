@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { TrendChart } from "../../components/TrendChart";
+import { PuzzleAssemble } from "../../components/PuzzleAssemble";
 
 export const metadata = { title: "Exemple d'analyse — Bricky" };
 
@@ -25,6 +26,17 @@ const FINDINGS = [
   { k: "5 000 €", t: "de marge de négociation", d: "avec les arguments chiffrés à donner au vendeur" },
   { k: "4 200 €", t: "de travaux déjà votés", d: "repérés dans les PV d'assemblée générale" },
   { k: "4", t: "questions à poser", d: "avant de faire une offre" },
+];
+
+const SOURCES = [
+  { k: "Votre lien", name: "Annonce" },
+  { k: "DVF", name: "Ventes réelles" },
+  { k: "DGFiP", name: "Cadastre" },
+  { k: "Quartier", name: "Loyers" },
+  { k: "PV d'AG", name: "Copropriété" },
+  { k: "PLU", name: "Urbanisme" },
+  { k: "Géorisques", name: "Risques" },
+  { k: "Simulateur", name: "Financement" },
 ];
 
 const EXTRAS = [
@@ -81,6 +93,22 @@ export default function DemoPage() {
             <i aria-hidden="true">vs</i>
             <span>Prix de l'analyse : <b>5 €</b></span>
           </div>
+        </section>
+
+        {/* D'où viennent les chiffres : les sources assemblées */}
+        <section className="demo-sources" aria-labelledby="demo-sources-title">
+          <div className="demo-sources-copy">
+            <span className="eyebrow">D'où viennent ces chiffres</span>
+            <h2 id="demo-sources-title">Toutes les pièces du dossier, assemblées.</h2>
+            <p>L'annonce ne donne qu'une partie de l'histoire. Bricky va chercher le reste dans les données publiques et les documents du bien, puis assemble tout pour vous donner un verdict.</p>
+            <ul>
+              <li>Les ventes réelles du quartier, pour savoir si le prix est juste</li>
+              <li>Le cadastre, l'urbanisme et les risques du terrain</li>
+              <li>Les PV d'assemblée générale, lus par l'IA</li>
+              <li>Les loyers du secteur et votre financement</li>
+            </ul>
+          </div>
+          <PuzzleAssemble sources={SOURCES} verdict="82/100 · Intéressant" />
         </section>
 
         <section className="result-panel decision-dashboard">
