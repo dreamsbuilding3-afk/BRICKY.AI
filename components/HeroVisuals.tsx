@@ -1,5 +1,5 @@
-// Décor des côtés du haut de l'accueil (bureau uniquement) : deux trous déchirés dans la page,
-// sous une vitre. À gauche, la structure du bien (plan bleu, murs en 3D, marqueurs, loupe) ;
+// Décor des côtés du haut de l'accueil (bureau uniquement) : deux trous déchirés à la forme libre,
+// sous une vitre, qui débordent des bords de l'écran. À gauche, la structure du bien (plan bleu, murs en 3D, marqueurs, loupe) ;
 // à droite, le plan papier annoté (post-it, crayon). Images fixes dans public/hero/, chargées
 // en arrière-plan CSS pour que le mobile ne les télécharge pas. Styles : app/gen-end.css (.hv-*).
 export function HeroVisuals() {
