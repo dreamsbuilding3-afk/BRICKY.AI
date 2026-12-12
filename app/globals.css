@@ -2851,10 +2851,18 @@ label.auto-filled input, label.auto-filled select { border-color: rgba(22,163,74
   .island-stage.is-looping .island-still-img { visibility: hidden; transition: visibility 0s .35s; }
   .island-stage.is-looping .island-still .island-badge { will-change: transform; }
 }
+/* Téléphone, île de l'utilisateur (Mes biens) : une seule image 3D nette, qui flotte en CSS
+   (canevas et badges ensemble) ; badges sans flou d'arrière-plan à recalculer. */
+@media (max-width: 720px) {
+  .island-stage-user.is-ready .island-canvas, .island-stage-user.is-ready .island-overlay { animation: island-still-float 7s ease-in-out infinite; }
+  .island-stage-user .island-badge { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,255,255,.95); }
+  [data-theme="dark"] .island-stage-user .island-badge { background: rgba(28,28,28,.94); }
+}
 @keyframes island-still-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) {
   .island-step { animation: none !important; }
   .island-still { animation: none; }
+  .island-stage-user.is-ready .island-canvas, .island-stage-user.is-ready .island-overlay { animation: none; }
   .island-canvas { transition: none; transform: none; }
 }
 
