@@ -72,7 +72,7 @@ const CAPABILITY_ROW_2 = [
 
 function CapabilityMarquee() {
   return (
-    <section className="capability-marquee" aria-hidden="true">
+    <section className="capability-marquee capability-marquee-biens" aria-hidden="true">
       <div className="capability-marquee-rows">
         <div className="capability-marquee-track">
           {[...CAPABILITY_ROW_1, ...CAPABILITY_ROW_1].map((c, i) => (
