@@ -1311,10 +1311,6 @@ body::before {
 }
 
 @media (max-width: 720px) {
-  /* Mes biens sur téléphone : pas de bandeau des fonctions qui défile */
-  .capability-marquee-biens {
-    display: none;
-  }
   .capability-marquee {
     padding: 18px 0;
   }
