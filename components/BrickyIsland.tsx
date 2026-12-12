@@ -10,8 +10,8 @@ const STORAGE_KEY = "bricky_island_counts_v1";
 // Sur téléphone, la 3D en continu faisait ramer le défilement. La vitrine de l'accueil
 // (biens d'exemple, toujours les mêmes) y est une boucle vidéo enregistrée depuis la scène
 // elle-même (lib/islandLoopPlayer.ts), précédée de sa première image en image fixe ;
-// l'île d'un utilisateur reste en 3D et tourne en mode allégé (lite : moins de pixels, ombres
-// recalculées par à-coups, 24 i/s, aucun rendu pendant le défilement).
+// l'île d'un utilisateur reste en 3D mais n'est dessinée qu'une fois, nette, à la résolution
+// de l'écran (lite) : aucune animation 3D en continu, elle tourne au doigt et flotte en CSS.
 const STATIC_QUERY = "(max-width: 720px)";
 // Position des badges sur l'image fixe (en % du cadre 400×430), relevée lors de la capture.
 const STILL_BADGES: Partial<Record<IslandKind, { x: number; y: number }>> = {
@@ -187,7 +187,7 @@ export function BrickyIsland({ counts, mode, labelOverrides, className, ariaLabe
           mode,
           dark: isDark(),
           reducedMotion: reduced,
-          compact: lite || window.innerWidth < 720,
+          compact: !lite && window.innerWidth < 720,
           lite,
           fresh,
           labels,
