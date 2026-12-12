@@ -54,47 +54,6 @@ function decodeEntities(text: string): string {
 
 const EMPTY_SEEN_KEY = "bricky_empty_seen";
 
-const CAPABILITY_ROW_1 = [
-  { label: "Rendement net & cash-flow réel", color: "accent" },
-  { label: "Données cadastrales & urbanisme", color: "blue" },
-  { label: "300+ points de risques environnementaux", color: "green" },
-  { label: "Comparables du marché local", color: "accent" },
-  { label: "Analyse via URL ou PDF d'annonce", color: "blue" },
-];
-
-const CAPABILITY_ROW_2 = [
-  { label: "Dossier PDF complet", color: "green" },
-  { label: "Estimation de loyer fiable", color: "accent" },
-  { label: "Scénarios conservateur / optimiste", color: "blue" },
-  { label: "Checklist avant achat", color: "amber" },
-  { label: "Comparateur de biens", color: "green" },
-];
-
-function CapabilityMarquee() {
-  return (
-    <section className="capability-marquee" aria-hidden="true">
-      <div className="capability-marquee-rows">
-        <div className="capability-marquee-track">
-          {[...CAPABILITY_ROW_1, ...CAPABILITY_ROW_1].map((c, i) => (
-            <span className="capability-pill" key={"r1-" + i}>
-              <span className={"capability-dot capability-dot-" + c.color} />
-              {c.label}
-            </span>
-          ))}
-        </div>
-        <div className="capability-marquee-track reverse">
-          {[...CAPABILITY_ROW_2, ...CAPABILITY_ROW_2].map((c, i) => (
-            <span className="capability-pill" key={"r2-" + i}>
-              <span className={"capability-dot capability-dot-" + c.color} />
-              {c.label}
-            </span>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 // Nombre de biens par parcelle de l'île (les parkings rejoignent les terrains).
 function islandCounts(rows: PropertyRow[]): IslandCounts {
   const out: IslandCounts = {};
@@ -185,7 +144,6 @@ export default function PropertiesPage() {
   return <main className="page">
     <AppNav email={userEmail} active="properties" />
     {compareLockOpen && <UpgradeDialog feature="can_compare_properties" onClose={() => setCompareLockOpen(false)} />}
-    <CapabilityMarquee />
     <section className="analysis-shell">
       {rows && !error && <MyIsland rows={rows} />}
       <BiensTabs active="biens" count={rows ? rows.filter((r) => (r.analyses || []).length > 0).length : null} />
