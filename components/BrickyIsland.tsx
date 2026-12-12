@@ -7,6 +7,34 @@ import { useLocale } from "./LocaleProvider";
 
 const KINDS: IslandKind[] = ["appartement", "immeuble", "maison", "villa", "commerce", "terrain"];
 const STORAGE_KEY = "bricky_island_counts_v1";
+// Téléphone, île de l'utilisateur : copie de la dernière image dessinée, affichée tout de suite à la
+// visite suivante pendant que la 3D se prépare (même île, même angle, même thème, même taille).
+const SNAP_CACHE = "bricky-island-snap-v1";
+function snapKey(countsKey: string, stage: HTMLElement) {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5).toFixed(2);
+  return `/__island-snap/${countsKey}/${dark ? "d" : "l"}/${stage.clientWidth}x${stage.clientHeight}@${dpr}`;
+}
+async function readSnap(key: string): Promise<Blob | null> {
+  try {
+    if (!("caches" in window)) return null;
+    const res = await (await caches.open(SNAP_CACHE)).match(key);
+    return res ? await res.blob() : null;
+  } catch {
+    return null;
+  }
+}
+async function storeSnap(key: string, blob: Blob) {
+  try {
+    if (!("caches" in window)) return;
+    const cache = await caches.open(SNAP_CACHE);
+    // une seule copie gardée : la plus récente
+    for (const req of await cache.keys()) await cache.delete(req);
+    await cache.put(key, new Response(blob, { headers: { "Content-Type": blob.type } }));
+  } catch {
+    // stockage indisponible : l'île s'affiche simplement un peu plus tard
+  }
+}
 // Sur téléphone, la 3D en continu faisait ramer le défilement. La vitrine de l'accueil
 // (biens d'exemple, toujours les mêmes) y est une boucle vidéo enregistrée depuis la scène
 // elle-même (lib/islandLoopPlayer.ts), précédée de sa première image en image fixe ;
@@ -57,7 +85,27 @@ export function BrickyIsland({ counts, mode, labelOverrides, className, ariaLabe
   const loopRef = useRef<HTMLCanvasElement>(null);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
+  const [snap, setSnap] = useState<string | null>(null);
   const countsKey = KINDS.map((k) => counts[k] ?? 0).join(",");
+
+  // Téléphone, île de l'utilisateur : la copie de la dernière visite s'affiche immédiatement.
+  useEffect(() => {
+    if (mode !== "user" || !window.matchMedia(STATIC_QUERY).matches) return;
+    const stage = wrapRef.current;
+    if (!stage) return;
+    let url: string | null = null;
+    let cancelled = false;
+    void readSnap(snapKey(countsKey, stage)).then((blob) => {
+      if (!blob || cancelled) return;
+      url = URL.createObjectURL(blob);
+      setSnap(url);
+    });
+    return () => {
+      cancelled = true;
+      if (url) URL.revokeObjectURL(url);
+      setSnap(null);
+    };
+  }, [countsKey, mode]);
 
   // Téléphone, vitrine : boucle vidéo (image fixe si mouvement réduit ou économie de données).
   useEffect(() => {
@@ -191,6 +239,15 @@ export function BrickyIsland({ counts, mode, labelOverrides, className, ariaLabe
           lite,
           fresh,
           labels,
+          // copie de l'image pour la prochaine visite (téléphone, île de l'utilisateur)
+          onFirstFrame:
+            lite && mode === "user"
+              ? () => {
+                  if (!wrap) return;
+                  const key = snapKey(countsKey, wrap);
+                  canvas.toBlob((b) => { if (b) void storeSnap(key, b); }, "image/webp", 0.9);
+                }
+              : undefined,
         });
         if (disposed) {
           h.dispose();
@@ -244,7 +301,8 @@ export function BrickyIsland({ counts, mode, labelOverrides, className, ariaLabe
   }, [countsKey, mode, t]);
 
   return (
-    <div ref={wrapRef} className={"island-stage island-stage-" + mode + (ready ? " is-ready" : "") + (className ? " " + className : "")} role="img" aria-label={ariaLabel}>
+    <div ref={wrapRef} className={"island-stage island-stage-" + mode + (ready ? " is-ready" : "") + (snap ? " has-snap" : "") + (className ? " " + className : "")} role="img" aria-label={ariaLabel}>
+      {snap && <img className="island-snap" src={snap} alt="" aria-hidden="true" />}
       {mode === "demo" && (
         <div ref={stillRef} className="island-still" aria-hidden="true">
           {(["light", "dark"] as const).map((th) => (
