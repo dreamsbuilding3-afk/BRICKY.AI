@@ -35,6 +35,8 @@ export type IslandOptions = {
    * `loopSeconds` et seules la rotation et la cascade bougent, pour une boucle sans raccord.
    */
   loopSeconds?: number;
+  /** Appelé juste après la première image dessinée (le canevas peut alors être copié). */
+  onFirstFrame?: () => void;
 };
 
 export type IslandHandle = {
@@ -1954,6 +1956,11 @@ export async function createIsland(canvas: HTMLCanvasElement, overlay: HTMLEleme
   await breathe();
   primed = true;
   renderOnce();
+  try {
+    opts.onFirstFrame?.();
+  } catch {
+    // copie facultative
+  }
   // ciel de nuit préparé au calme, pour un passage en thème sombre sans à-coup
   const warmNight = () => {
     if (!envNight && !disposedFlag) envNight = skyEnvironment(renderer, true);

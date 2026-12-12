@@ -2856,6 +2856,10 @@ label.auto-filled input, label.auto-filled select { border-color: rgba(22,163,74
 @media (max-width: 720px) {
   .island-stage-user.is-ready .island-canvas, .island-stage-user.is-ready .island-overlay { animation: island-still-float 7s ease-in-out infinite; }
   .island-stage-user .island-badge { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,255,255,.95); }
+  /* copie de la visite précédente, remplacée sans saut par la 3D dès qu'elle est prête */
+  .island-snap { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity 0s .4s; }
+  .island-stage.is-ready .island-snap { opacity: 0; }
+  .island-stage.has-snap .island-canvas { transform: none; transition: opacity .3s ease; }
   [data-theme="dark"] .island-stage-user .island-badge { background: rgba(28,28,28,.94); }
 }
 @keyframes island-still-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }

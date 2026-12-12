@@ -135,6 +135,11 @@ export default function PropertiesPage() {
   const [showFirstAnalysisCongrats, setShowFirstAnalysisCongrats] = useState(false);
   const [totalAnalyses, setTotalAnalyses] = useState<number | null>(null);
 
+  // La 3D de l'île se télécharge pendant que les biens se chargent, pas après.
+  useEffect(() => {
+    void import("../../lib/islandScene").catch(() => {});
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     async function load() {
