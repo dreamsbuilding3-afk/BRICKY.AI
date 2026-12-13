@@ -56,7 +56,9 @@ function useCountUp(target: number, key: number, animate: boolean) {
   return v;
 }
 
-export function WhyBricky() {
+// `placement` : l'accueil affiche la section à deux endroits (téléphone / ordinateur, voir app/gen-end.css) ;
+// une seule des deux est visible, l'autre (display: none) ne s'anime pas et ne charge pas ses photos.
+export function WhyBricky({ placement = "" }: { placement?: "mobile" | "desktop" | "" }) {
   const { t, locale } = useLocale();
   const [i, setI] = useState(0);
   const [hover, setHover] = useState(false);
@@ -100,10 +102,10 @@ export function WhyBricky() {
   const unit = s.unit.startsWith("why.") ? t(s.unit) : s.unit;
 
   return (
-    <section ref={rootRef} className="why" aria-labelledby="why-title">
+    <section ref={rootRef} className={"why" + (placement ? " why-" + placement : "")} aria-labelledby={"why-title" + (placement ? "-" + placement : "")}>
       <div className="ws">
         <div className="ws-copy">
-          <h2 id="why-title" className="ws-title" aria-label={title}>
+          <h2 id={"why-title" + (placement ? "-" + placement : "")} className="ws-title" aria-label={title}>
             {words.map((w, k) => {
               const lit = calm || (k <= word && k > word - 4) || word >= W + 2;
               return (
