@@ -181,11 +181,11 @@ export default function Home() {
       {/* La galère / avec Bricky */}
       <CompareBricky />
 
-      {/* Téléphone : « Ne signez plus à l'aveugle » ici ; ordinateur : à la place des conteneurs, plus bas */}
-      <WhyBricky placement="mobile" />
-
       {/* « Bricky en 2 minutes », juste avant le dossier */}
       <HowItWorks />
+
+      {/* Téléphone : « Ne signez plus à l'aveugle » ici ; ordinateur : à la place des conteneurs, plus bas */}
+      <WhyBricky placement="mobile" />
 
       <GenDossier />
 
