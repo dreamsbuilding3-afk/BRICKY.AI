@@ -126,6 +126,7 @@
   color: var(--ink);
 }
 .hx-accent { color: var(--accent); }
+.hx-cmp-head .hx-accent { display: block; }
 
 .hx-cmp-tabs {
   position: relative;
@@ -336,6 +337,7 @@
 @media (min-width: 900px) {
   .hx-how { margin-top: 110px; }
   .hx-cmp { margin-top: 120px; }
+  .hx-cmp-head { max-width: none; margin-left: -80px; margin-right: -80px; }
   .hx-faq { margin-top: 120px; }
 }
 
