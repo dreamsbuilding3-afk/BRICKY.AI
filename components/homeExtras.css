@@ -158,47 +158,31 @@
   background: #fbe6da;
   border-color: rgba(255, 90, 31, .22);
 }
-/* Bouton rond « métal » qui bascule la carte */
-.hx-knob {
+/* Loupe qui bascule la carte : elle glisse vers le côté choisi */
+.hx-loupe {
   position: relative;
-  width: 74px;
-  height: 74px;
-  margin: 0 6px -22px;
-  border-radius: 50%;
-  border: 0;
+  width: 86px;
+  height: 86px;
+  margin: 0 6px -20px;
   padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
   z-index: 2;
-  background: radial-gradient(circle at 50% 30%, #fdfdfc 0%, #d9d8d4 55%, #b5b3ad 100%);
-  box-shadow:
-    0 0 0 5px #fff,
-    0 0 0 6px rgba(17, 17, 17, .08),
-    0 10px 22px -6px rgba(17, 17, 17, .35),
-    inset 0 2px 2px rgba(255, 255, 255, .9),
-    inset 0 -3px 6px rgba(0, 0, 0, .15);
+  -webkit-tap-highlight-color: transparent;
 }
-.hx-knob-dial {
-  position: absolute;
-  inset: 13px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #ffffff 0%, #e8e7e3 45%, #c9c7c1 100%);
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .2), 0 1px 1px rgba(255, 255, 255, .8);
-  transform: rotate(-40deg);
-  transition: transform .45s cubic-bezier(.3, 1.4, .5, 1);
+.hx-loupe-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 8px 10px rgba(17, 17, 17, .28)) drop-shadow(0 2px 2px rgba(17, 17, 17, .18));
+  transform: translateX(-10px) rotate(-8deg) scaleX(-1);
+  transition: transform .5s cubic-bezier(.3, 1.3, .5, 1);
 }
-.hx-knob-dial::after {
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: 50%;
-  width: 4px;
-  height: 11px;
-  margin-left: -2px;
-  border-radius: 2px;
-  background: #8d8a83;
-}
-.hx-knob.is-with .hx-knob-dial { transform: rotate(40deg); }
-.hx-knob.is-with .hx-knob-dial::after { background: var(--accent); box-shadow: 0 0 6px rgba(255, 90, 31, .6); }
+.hx-loupe.is-with .hx-loupe-svg { transform: translateX(10px) rotate(6deg); }
+.hx-loupe-brick { opacity: 0; transform: scale(.7); transform-origin: 29px 29px; transition: opacity .3s ease, transform .4s ease; }
+.hx-loupe.is-with .hx-loupe-brick { opacity: 1; transform: none; }
+.hx-loupe:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 50%; }
 
 .hx-cmp-card {
   position: relative;
@@ -359,9 +343,7 @@
   .hx-cmp-head { margin-bottom: 22px; font-size: clamp(22px, 6.2vw, 26px); }
   .hx-cmp-tabs { margin: 0 4px; }
   .hx-cmp-tab { padding: 10px 6px 12px; font-size: 13px; border-radius: 14px 14px 0 0; }
-  .hx-knob { width: 52px; height: 52px; margin: 0 4px -15px; box-shadow: 0 0 0 4px #fff, 0 0 0 5px rgba(17,17,17,.08), 0 8px 16px -6px rgba(17,17,17,.35), inset 0 2px 2px rgba(255,255,255,.9), inset 0 -3px 6px rgba(0,0,0,.15); }
-  .hx-knob-dial { inset: 9px; }
-  .hx-knob-dial::after { top: 4px; width: 3px; height: 8px; margin-left: -1.5px; }
+  .hx-loupe { width: 66px; height: 66px; margin: 0 2px -14px; }
   .hx-cmp-card { padding: 30px 16px 22px; border-radius: 18px; }
   .hx-cmp-card h3 { margin-bottom: 16px; font-size: 22px; }
   .hx-cmp-card ul { gap: 10px; margin-bottom: 20px; }
@@ -383,7 +365,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hx-cmp-card { animation: none; }
-  .hx-knob-dial, .hx-faq-ic { transition: none; }
+  .hx-loupe-svg, .hx-loupe-brick, .hx-faq-ic { transition: none; }
 }
 
 /* ---------- Thème sombre ---------- */
@@ -395,7 +377,7 @@
 [data-theme="dark"] .hx-cmp-tab { color: #7d7a70; }
 [data-theme="dark"] .hx-cmp-tab.is-on { background: #22211b; border-color: rgba(255, 255, 255, .08); }
 [data-theme="dark"] .hx-cmp-tab.is-on.hx-tab-with { background: #3a2619; border-color: rgba(255, 106, 53, .3); }
-[data-theme="dark"] .hx-knob { box-shadow: 0 0 0 5px #24221b, 0 0 0 6px rgba(255,255,255,.08), 0 10px 22px -6px rgba(0,0,0,.6), inset 0 2px 2px rgba(255,255,255,.9), inset 0 -3px 6px rgba(0,0,0,.15); }
+[data-theme="dark"] .hx-loupe-svg { filter: drop-shadow(0 8px 10px rgba(0,0,0,.6)) drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
 [data-theme="dark"] .hx-cmp-card { background: #22211b; border-color: rgba(255, 255, 255, .08); }
 [data-theme="dark"] .hx-cmp-card.is-with { background: linear-gradient(160deg, rgba(255, 138, 77, .2), rgba(255, 90, 31, .06) 60%, rgba(255, 255, 255, .02)); border-color: rgba(255, 106, 53, .3); }
 [data-theme="dark"] .hx-cmp-card li { color: #e4e0d4; }
