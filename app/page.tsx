@@ -183,6 +183,9 @@ export default function Home() {
       {/* Recherche à la main / avec Bricky */}
       <CompareBricky />
 
+      {/* « Bricky en 2 minutes », juste avant le dossier */}
+      <HowItWorks />
+
       <GenDossier />
 
       <SignupNudge />
@@ -222,9 +225,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* « Bricky en 2 minutes », juste avant les catégories de biens */}
-      <HowItWorks />
 
       <ContainerShowcase />
 
