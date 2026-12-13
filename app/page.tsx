@@ -178,10 +178,10 @@ export default function Home() {
 
       <CapabilityMarquee />
 
-      <WhyBricky />
-
-      {/* Recherche à la main / avec Bricky */}
+      {/* La galère / avec Bricky */}
       <CompareBricky />
+
+      <WhyBricky />
 
       {/* « Bricky en 2 minutes », juste avant le dossier */}
       <HowItWorks />
