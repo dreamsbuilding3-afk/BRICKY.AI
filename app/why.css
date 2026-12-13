@@ -264,6 +264,13 @@
 @media (max-width: 380px) {
   .ws-value { font-size: 60px; }
 }
+/* Téléphone : carte et bouton plus petits, le fond reste visible autour */
+@media (max-width: 600px) {
+  .ws-sub { font-size: 14px; margin: 16px auto 20px; max-width: 320px; }
+  .ws-cta { padding: 10px 16px; font-size: 13.5px; gap: 8px; }
+  .ws-cta svg { width: 15px; height: 15px; }
+  .ws-card { zoom: .78; }
+}
 
 /* Moins d'animations demandées : pas de défilement automatique, pas de flou animé */
 @media (prefers-reduced-motion: reduce) {
