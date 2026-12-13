@@ -178,10 +178,13 @@ export default function Home() {
 
       <CapabilityMarquee />
 
+      {/* La galère / avec Bricky */}
+      <CompareBricky />
+
       <WhyBricky />
 
-      {/* Recherche à la main / avec Bricky */}
-      <CompareBricky />
+      {/* « Bricky en 2 minutes », juste avant le dossier */}
+      <HowItWorks />
 
       <GenDossier />
 
@@ -222,9 +225,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* « Bricky en 2 minutes », juste avant les catégories de biens */}
-      <HowItWorks />
 
       <ContainerShowcase />
 
