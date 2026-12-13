@@ -187,6 +187,8 @@
 
 /* ---------- Section confiance au format des cartes numérotées ---------- */
 .highlight-band-trust { margin-top: 20px; }
+/* Téléphone : pas de section confiance (la FAQ reprend l’essentiel) */
+@media (max-width: 720px) { .highlight-band-trust { display: none; } }
 
 /* ---------- Fin de page ---------- */
 .end {
