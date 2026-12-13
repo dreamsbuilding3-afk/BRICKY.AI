@@ -13,6 +13,7 @@ import { SignupNudge } from "../components/SignupNudge";
 import { MascotPeek } from "../components/MascotPeek";
 import { HeroVisuals } from "../components/HeroVisuals";
 import { PromoVideo } from "../components/PromoVideo";
+import { HeroTrust, HowItWorks, CompareBricky, HomeFaq } from "../components/HomeExtras";
 
 const CAPABILITY_ROW_1 = [
   { key: "cap.rendement", color: "accent" },
@@ -140,6 +141,8 @@ export default function Home() {
             <input name="url" placeholder={t("hero.inputPlaceholder")} aria-label={t("hero.inputAriaLabel")} />
             <button type="submit">{t("hero.submit")}</button>
           </form>
+          {/* Trois repères de confiance (téléphone seulement, voir components/homeExtras.css) */}
+          <HeroTrust />
           {/* « … · |dernier mot » : le dernier mot (après |) ressort en orange. */}
           <div className="proof">{t("hero.proof").split("|")[0]}<b>{t("hero.proof").split("|")[1]}</b></div>
           <div className="trial-note">{t("hero.trialNote")}</div>
@@ -176,6 +179,9 @@ export default function Home() {
       <CapabilityMarquee />
 
       <WhyBricky />
+
+      {/* Recherche à la main / avec Bricky */}
+      <CompareBricky />
 
       <GenDossier />
 
@@ -217,6 +223,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* « Bricky en 2 minutes », juste avant les catégories de biens */}
+      <HowItWorks />
+
       <ContainerShowcase />
 
       <section className="highlight-band highlight-band-trust">
@@ -239,6 +248,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <HomeFaq />
 
       <EndDemo />
 

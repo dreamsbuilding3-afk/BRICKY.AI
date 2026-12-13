@@ -153,6 +153,11 @@
   .gen-sources li { padding: 7px 12px; font-size: 12.5px; }
   .gen-submit { margin-top: 26px; font-size: 17px; }
   .gen-submit svg { width: 17px; height: 17px; }
+  /* Éventail plus petit : on voit le fond autour */
+  .gen-fan { zoom: .8; }
+  .gen-sources li { padding: 6px 11px; font-size: 12px; }
+  .gen-submit { margin-top: 22px; font-size: 15.5px; }
+  .gen-submit svg { width: 15px; height: 15px; }
 }
 @media (min-width: 760px) {
   .gen { padding: 72px 24px 80px; }
@@ -187,6 +192,8 @@
 
 /* ---------- Section confiance au format des cartes numérotées ---------- */
 .highlight-band-trust { margin-top: 20px; }
+/* Téléphone : pas de section confiance (la FAQ reprend l’essentiel) */
+@media (max-width: 720px) { .highlight-band-trust { display: none; } }
 
 /* ---------- Fin de page ---------- */
 .end {
