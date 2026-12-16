@@ -11,7 +11,7 @@ import { ContainerShowcase } from "../components/ContainerShowcase";
 import { SourcesMarquee } from "../components/SourcesMarquee";
 import { SignupNudge } from "../components/SignupNudge";
 import { MascotPeek } from "../components/MascotPeek";
-import { HeroVisuals } from "../components/HeroVisuals";
+import { HeroFloaters } from "../components/HeroFloaters";
 import { PromoVideo } from "../components/PromoVideo";
 import { HeroTrust, HowItWorks, CompareBricky, HomeFaq } from "../components/HomeExtras";
 
@@ -60,12 +60,6 @@ function CapabilityMarquee() {
 
 export default function Home() {
   const { t } = useLocale();
-  // Coupure du titre après la virgule : « Le bon bien, » / « au bon prix. »
-  // (la fin du morceau du milieu reste collée à la partie en orange).
-  const headlineMid = t("hero.headlineMid");
-  const midSplit = headlineMid.indexOf(" ");
-  const midHead = midSplit < 0 ? headlineMid : headlineMid.slice(0, midSplit);
-  const midTail = midSplit < 0 ? "" : headlineMid.slice(midSplit + 1).trim();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -129,9 +123,9 @@ export default function Home() {
 
       <section className="hero hero-with-island">
         <div className="hero-top">
-          <HeroVisuals />
+          <HeroFloaters />
           <span className="eyebrow">{t("hero.eyebrow")}</span>
-          <h1>{t("hero.headlinePre")}<span className="stroke">{t("hero.headlineStroke")}</span>{midHead}{midSplit >= 0 && " "}<span className="nowrap">{midTail && `${midTail} `}<span className="accent">{t("hero.headlineAccent")}</span>{t("hero.headlinePost")}</span></h1>
+          <h1>{t("hero.headlinePre")}<span className="stroke">{t("hero.headlineStroke")}</span>{t("hero.headlineMid")}<span className="accent">{t("hero.headlineAccent")}</span>{t("hero.headlinePost")}</h1>
           <p className="sub">
             {t("hero.sub")}
           </p>
@@ -143,8 +137,7 @@ export default function Home() {
           </form>
           {/* Trois repères de confiance (téléphone seulement, voir components/homeExtras.css) */}
           <HeroTrust />
-          {/* « … · |dernier mot » : le dernier mot (après |) ressort en orange. */}
-          <div className="proof">{t("hero.proof").split("|")[0]}<b>{t("hero.proof").split("|")[1]}</b></div>
+          <div className="proof">{t("hero.proof")}</div>
           <div className="trial-note">{t("hero.trialNote")}</div>
           <a className="trial-note hero-demo-link" href="/demo">{t("hero.demoLink")}</a>
         </div>
