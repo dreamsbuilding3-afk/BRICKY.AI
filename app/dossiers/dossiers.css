@@ -164,7 +164,18 @@
   .dz-sheet { padding: 18px 18px 16px; }
   .dz-word { font-size: 26px; }
   .dz-badge { left: 50%; transform: translateX(-50%); bottom: 26px; white-space: nowrap; }
-  .dz-list { grid-template-columns: minmax(0, 1fr); }
+  /* Liste : cartes moins larges et bien espacées, on voit le fond autour */
+  .dz-filters { margin: 28px auto 26px; }
+  .dz-list { grid-template-columns: minmax(0, 1fr); gap: 46px; max-width: 306px; padding: 0 4px; }
+  .dz-card { gap: 0; }
+  .dz-card-doc::before { transform: translate(4px, 6px) rotate(1.6deg); }
+  .dz-card-doc::after { transform: translate(-4px, 9px) rotate(-1.4deg); }
+  .dz-sheet-compact { padding: 16px 16px 14px; border-radius: 16px; }
+  .dz-sheet-compact .dz-word { font-size: 22px; margin: 10px 0 9px; }
+  .dz-sheet-compact .dz-tr:not(.dz-th) { padding: 6px 0; font-size: 12px; }
+  .dz-sheet-compact .dz-total b { font-size: 19px; }
+  .dz-actions { gap: 7px; margin-top: 22px; }
+  .dz-act { min-height: 36px; border-radius: 11px; font-size: 12.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
