@@ -139,6 +139,33 @@ export function PromoVideo() {
           <span className="pv-progress" aria-hidden="true"><span ref={bar} /></span>
         </div>
       </div>
+      {/* La phrase est coupée en deux par un petit schéma animé : les sources éparpillées
+          convergent vers le bien (petite maison 3D), qui en ressort avec un verdict. Ça aère la lecture. */}
+      <div className="pv-tagline">
+        <p className="pv-tag-line">{t("pv.tag1")}</p>
+        <div className="pv-flow" aria-hidden="true">
+          <div className="pv-flow-src">
+            {["DVF", "Cadastre", "Géorisques", "PLU"].map((s, i) => (
+              <span key={s} className="pv-flow-chip" style={{ ["--i" as string]: i }}><i />{s}</span>
+            ))}
+          </div>
+          <svg className="pv-flow-in" viewBox="0 0 100 100" preserveAspectRatio="none">
+            {[12.5, 37.5, 62.5, 87.5].map((y, i) => (
+              <g key={y} style={{ ["--i" as string]: i }}>
+                <path className="pv-flow-rail" d={`M0 ${y} C 55 ${y}, 45 50, 100 50`} pathLength={100} />
+                <path className="pv-flow-dot" d={`M0 ${y} C 55 ${y}, 45 50, 100 50`} pathLength={100} />
+              </g>
+            ))}
+          </svg>
+          <span className="pv-flow-core"><img src="/img/biens-3d/maison.webp" alt="" width={330} height={272} loading="lazy" decoding="async" /></span>
+          <svg className="pv-flow-out" viewBox="0 0 100 10" preserveAspectRatio="none">
+            <path className="pv-flow-rail" d="M0 5 H100" pathLength={100} />
+            <path className="pv-flow-dot pv-flow-dot-out" d="M0 5 H100" pathLength={100} />
+          </svg>
+          <span className="pv-flow-verdict"><i /><b>{t("pv.flowVerdict")}</b><small>{t("pv.flowScore")}</small></span>
+        </div>
+        <p className="pv-tag-line">{t("pv.tag2Pre")}<span className="pv-tag-accent">{t("pv.tagAccent")}</span>{t("pv.tagPost")}</p>
+      </div>
     </section>
   );
 }
