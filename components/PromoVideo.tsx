@@ -140,7 +140,7 @@ export function PromoVideo() {
         </div>
       </div>
       {/* La phrase est coupée en deux par un petit schéma animé : les sources éparpillées
-          convergent vers Bricky, qui en sort un verdict. Ça aère la lecture. */}
+          convergent vers le bien (petite maison 3D), qui en ressort avec un verdict. Ça aère la lecture. */}
       <div className="pv-tagline">
         <p className="pv-tag-line">{t("pv.tag1")}</p>
         <div className="pv-flow" aria-hidden="true">
@@ -157,7 +157,7 @@ export function PromoVideo() {
               </g>
             ))}
           </svg>
-          <span className="pv-flow-core">B</span>
+          <span className="pv-flow-core"><img src="/img/biens-3d/maison.webp" alt="" width={330} height={272} loading="lazy" decoding="async" /></span>
           <svg className="pv-flow-out" viewBox="0 0 100 10" preserveAspectRatio="none">
             <path className="pv-flow-rail" d="M0 5 H100" pathLength={100} />
             <path className="pv-flow-dot pv-flow-dot-out" d="M0 5 H100" pathLength={100} />
