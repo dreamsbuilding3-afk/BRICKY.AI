@@ -139,6 +139,7 @@ export function PromoVideo() {
           <span className="pv-progress" aria-hidden="true"><span ref={bar} /></span>
         </div>
       </div>
+      <p className="pv-tagline">{t("pv.tagline")}</p>
     </section>
   );
 }

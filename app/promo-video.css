@@ -54,6 +54,12 @@
 .pv-btn-cta { padding: 0 11px 0 9px; font: 600 11.5px/1 Inter, sans-serif; letter-spacing: -.01em; white-space: nowrap; }
 .pv-btn-cta b { font-weight: 600; }
 
+/* Phrase d'accroche sous la vidéo */
+.pv-tagline {
+  position: relative; z-index: 1; max-width: 660px; margin: 34px auto 0; text-align: center; text-wrap: balance;
+  font-size: 17px; line-height: 1.6; letter-spacing: -.01em; color: var(--text-muted, #5f5a54);
+}
+
 .pv-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(17, 17, 17, .08); }
 .pv-progress span { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
 
@@ -70,6 +76,7 @@
 @media (max-width: 700px) {
   .pv { padding: 22px 14px 56px; }
   .pv-player { border-radius: 20px; }
+  .pv-tagline { margin-top: 22px; padding: 0 6px; font-size: 14px; line-height: 1.55; }
   .pv-badge { top: 8px; right: 8px; padding: 5px 9px; gap: 6px; font-size: 10px; opacity: .9; }
   .pv-badge i { width: 6px; height: 6px; }
   .pv-ctrl-l { left: 8px; }
