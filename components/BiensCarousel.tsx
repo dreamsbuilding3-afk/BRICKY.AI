@@ -123,7 +123,6 @@ export function BiensCarousel({ rows, canCompare, selected, onToggleCompare }: {
   const [pending, setPending] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const [tab, setTab] = useState<"apercu" | "chiffres">("apercu");
-  const trackRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [userId, setUserId] = useState("");
   const [photos, setPhotos] = useState<Record<string, string>>({});
@@ -209,13 +208,6 @@ export function BiensCarousel({ rows, canCompare, selected, onToggleCompare }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openId]);
 
-  function scrollBy(dir: number) {
-    const el = trackRef.current;
-    if (!el) return;
-    const card = el.querySelector<HTMLElement>(".bc-card");
-    el.scrollBy({ left: dir * ((card?.offsetWidth ?? 260) + 18), behavior: "smooth" });
-  }
-
   const FILTERS: [Filter, string][] = [["all", "Tous"], ["interesting", "Intéressants"], ["check", "À vérifier"], ["unattractive", "Peu intéressants"], ["none", "Non évalués"]];
 
   return (
@@ -228,10 +220,6 @@ export function BiensCarousel({ rows, canCompare, selected, onToggleCompare }: {
 
       <div className="bc-head">
         <h2>Vos biens <span>{counts.all}</span></h2>
-        <div className="bc-arrows">
-          <button type="button" onClick={() => scrollBy(-1)} aria-label="Biens précédents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
-          <button type="button" onClick={() => scrollBy(1)} aria-label="Biens suivants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
-        </div>
       </div>
 
       <div className="bc-chips" role="tablist" aria-label="Filtrer par verdict">
@@ -248,7 +236,7 @@ export function BiensCarousel({ rows, canCompare, selected, onToggleCompare }: {
       {shown.length === 0 ? (
         <p className="bc-empty">Aucun bien ne correspond.</p>
       ) : (
-        <div className="bc-track" ref={trackRef}>
+        <div className="bc-track">
           {shown.map(({ b, a, v, kind, title }, i) => {
             const named = pending === b.id && openId !== b.id;
             const isSel = selected.includes(b.id);
@@ -311,7 +299,6 @@ export function BiensCarousel({ rows, canCompare, selected, onToggleCompare }: {
               </article>
             );
           })}
-          <span className="bc-track-end" aria-hidden="true" />
         </div>
       )}
 
