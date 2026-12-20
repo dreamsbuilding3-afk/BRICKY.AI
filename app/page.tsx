@@ -166,11 +166,14 @@ export default function Home() {
       {/* La vidéo Bricky (35 s) et les cartes animées des autres fonctions */}
       <PromoVideo />
 
+      {/* Phrase d'accroche coupée par le schéma animé : sur ordinateur juste sous la vidéo… */}
+      <PromoTagline placement="desktop" />
+
       {/* Bandeaux juste sous l'île : sites lus par Bricky + fonctionnalités */}
       <SourcesMarquee />
 
-      {/* Phrase d'accroche coupée par le schéma animé */}
-      <PromoTagline />
+      {/* …sur mobile, après le bandeau des sites */}
+      <PromoTagline placement="mobile" />
 
       <CapabilityMarquee />
 

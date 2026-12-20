@@ -144,13 +144,15 @@ export function PromoVideo() {
 }
 
 /**
- * La phrase d’accroche, placée sous la vidéo et le bandeau des sites, coupée en deux
- * par un petit schéma animé (sources -> bien -> verdict).
+ * La phrase d’accroche, coupée en deux par un petit schéma animé. Sur ordinateur elle suit
+ * directement la vidéo ; sur mobile elle vient après le bandeau des sites (deux exemplaires,
+ * un seul affiché selon l’écran).
+ * Schéma : sources -> bien -> verdict.
  */
-export function PromoTagline() {
+export function PromoTagline({ placement }: { placement: "desktop" | "mobile" }) {
   const { t } = useLocale();
   return (
-    <section className="pv-tag-section">
+    <section className={"pv-tag-section pv-tag-" + placement}>
       {/* La phrase est coupée en deux par un petit schéma animé : les sources éparpillées
           convergent vers le bien (petite maison 3D), qui en ressort avec un verdict. Ça aère la lecture. */}
       <div className="pv-tagline">
