@@ -29,32 +29,29 @@
 .pv-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pvPulse 1.6s ease-in-out infinite; }
 @keyframes pvPulse { 50% { transform: scale(.55); opacity: .5; } }
 
-/* ===== Commandes : petits boutons ronds, léger relief ===== */
+/* ===== Commandes : petits boutons ronds en verre, discrets ===== */
 .pv-ctrl { position: absolute; bottom: 16px; display: flex; align-items: center; gap: 8px; z-index: 2; }
 .pv-ctrl-l { left: 16px; }
 .pv-ctrl-r { right: 16px; }
-/* Pendant la lecture, les commandes s'effacent ; « Activer le son » reste visible.
-   Elles reviennent au survol, au clavier ou en pause. */
-.pv-ctrl .pv-btn { opacity: 0; transition: opacity .35s ease, transform .2s ease, color .2s ease; }
-.pv-ctrl .pv-btn-cta, .pv-player:hover .pv-btn, .pv-ctrl:focus-within .pv-btn, .pv-player.is-paused .pv-btn { opacity: 1; }
-
 .pv-btn {
-  height: 38px; min-width: 38px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px; color: #1a1714;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .94), rgba(240, 236, 230, .88));
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1.5px 0 rgba(17, 17, 17, .08), 0 1px 2px rgba(17, 17, 17, .12), 0 6px 14px -6px rgba(17, 17, 17, .35);
+  height: 30px; min-width: 30px; padding: 0; border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: rgba(17, 17, 17, .7);
+  background: rgba(255, 255, 255, .16);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 2px 6px -3px rgba(17, 17, 17, .18);
   -webkit-tap-highlight-color: transparent;
 }
-.pv-btn svg { width: 16px; height: 16px; flex: none; }
-.pv-btn:hover { color: var(--accent); transform: translateY(-1px); }
-.pv-btn:active { transform: translateY(0); box-shadow: inset 0 1px 2px rgba(17, 17, 17, .14), 0 1px 2px rgba(17, 17, 17, .12); }
-.pv-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-/* « Activer le son » : pilule sombre avec le texte, jusqu'au premier clic */
-.pv-btn-cta { padding: 0 15px 0 12px; color: #fff; font: 600 13px/1 Inter, sans-serif; letter-spacing: -.01em; white-space: nowrap;
-  background: linear-gradient(180deg, #2b2825, #111 80%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 1px 2px rgba(0, 0, 0, .2), 0 8px 18px -8px rgba(0, 0, 0, .55); }
-.pv-btn-cta:hover { color: #fff; }
+.pv-btn svg { width: 13px; height: 13px; flex: none; }
+.pv-btn:hover { color: #111; background: rgba(255, 255, 255, .5); }
+.pv-btn:active { transform: scale(.96); }
+.pv-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Presque invisibles. Pendant la lecture elles s'effacent (sauf « Activer le son »)
+   et reviennent au survol, au clavier ou en pause ; pleines sous la souris. */
+.pv-ctrl .pv-btn { opacity: 0; transition: opacity .35s ease, transform .2s ease, color .2s ease, background .2s ease; }
+.pv-ctrl .pv-btn-cta, .pv-player:hover .pv-btn, .pv-ctrl:focus-within .pv-btn, .pv-player.is-paused .pv-btn { opacity: .6; }
+.pv-ctrl .pv-btn:hover, .pv-ctrl .pv-btn:focus-visible { opacity: 1; }
+/* « Activer le son » : même verre, avec le texte, jusqu'au premier clic */
+.pv-btn-cta { padding: 0 11px 0 9px; font: 600 11.5px/1 Inter, sans-serif; letter-spacing: -.01em; white-space: nowrap; }
 .pv-btn-cta b { font-weight: 600; }
 
 .pv-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(17, 17, 17, .08); }
@@ -78,9 +75,9 @@
   .pv-ctrl-l { left: 8px; }
   .pv-ctrl-r { right: 8px; }
   .pv-ctrl { bottom: 8px; gap: 5px; }
-  .pv-btn { height: 26px; min-width: 26px; }
-  .pv-btn svg { width: 12px; height: 12px; }
-  .pv-btn-cta { padding: 0 9px 0 7px; gap: 4px; font-size: 10px; }
+  .pv-btn { height: 22px; min-width: 22px; }
+  .pv-btn svg { width: 10px; height: 10px; }
+  .pv-btn-cta { padding: 0 7px 0 6px; gap: 4px; font-size: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) { .pv-badge i { animation: none; } }
