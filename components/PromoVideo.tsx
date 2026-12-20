@@ -139,6 +139,18 @@ export function PromoVideo() {
           <span className="pv-progress" aria-hidden="true"><span ref={bar} /></span>
         </div>
       </div>
+    </section>
+  );
+}
+
+/**
+ * La phrase d’accroche, placée sous la vidéo et le bandeau des sites, coupée en deux
+ * par un petit schéma animé (sources -> bien -> verdict).
+ */
+export function PromoTagline() {
+  const { t } = useLocale();
+  return (
+    <section className="pv-tag-section">
       {/* La phrase est coupée en deux par un petit schéma animé : les sources éparpillées
           convergent vers le bien (petite maison 3D), qui en ressort avec un verdict. Ça aère la lecture. */}
       <div className="pv-tagline">

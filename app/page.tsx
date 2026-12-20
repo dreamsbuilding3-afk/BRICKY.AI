@@ -12,7 +12,7 @@ import { SourcesMarquee } from "../components/SourcesMarquee";
 import { SignupNudge } from "../components/SignupNudge";
 import { MascotPeek } from "../components/MascotPeek";
 import { HeroFloaters } from "../components/HeroFloaters";
-import { PromoVideo } from "../components/PromoVideo";
+import { PromoVideo, PromoTagline } from "../components/PromoVideo";
 import { HeroTrust, HowItWorks, CompareBricky, HomeFaq } from "../components/HomeExtras";
 
 const CAPABILITY_ROW_1 = [
@@ -168,6 +168,9 @@ export default function Home() {
 
       {/* Bandeaux juste sous l'île : sites lus par Bricky + fonctionnalités */}
       <SourcesMarquee />
+
+      {/* Phrase d'accroche coupée par le schéma animé */}
+      <PromoTagline />
 
       <CapabilityMarquee />
 
