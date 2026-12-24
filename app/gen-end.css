@@ -174,9 +174,13 @@
 /* Téléphone : titre, sous-titre en quatre lignes, barre de recherche, et c'est tout.
    Ni texte sous la barre, ni île, ni étapes (rien de l'île ne se charge : image en chargement
    différé, boucle vidéo lancée seulement quand l'île arrive à l'écran). */
+/* Titre d'accueil (« Analysez n'importe quelle annonce immobilière en 1 clic. ») :
+   plus long que l'ancien, donc un peu plus petit et plus large sur ordinateur (3 lignes). */
+.hero .hero-top h1 { max-width: 980px; font-size: clamp(44px, 6vw, 76px); }
+
 @media (max-width: 720px) {
-  /* Titre d'accueil un peu plus petit sur téléphone : 3 lignes au plus dès 360 px */
-  .hero .hero-top h1 { font-size: clamp(40px, 11.4vw, 48px); }
+  /* Titre d'accueil plus petit sur téléphone : 4 lignes au plus dès 360 px */
+  .hero .hero-top h1 { font-size: clamp(32px, 9.6vw, 40px); line-height: 1; }
   .hero .hero-top .sub { font-size: 16px; line-height: 1.5; margin-bottom: 58px; }
   .hero-top .proof, .hero-top .trial-note { display: none; }
   .hero-island { display: none; }
