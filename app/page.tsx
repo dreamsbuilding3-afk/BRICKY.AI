@@ -139,7 +139,7 @@ export default function Home() {
             <input name="url" placeholder={t("hero.inputPlaceholder")} aria-label={t("hero.inputAriaLabel")} />
             <button type="submit">{t("hero.submit")}</button>
           </form>
-          {/* Trois repères de confiance (téléphone seulement, voir components/homeExtras.css) */}
+          {/* Trois repères de confiance (voir components/homeExtras.css) */}
           <HeroTrust />
           <div className="proof">{t("hero.proof")}</div>
           <div className="trial-note">{t("hero.trialNote")}</div>
