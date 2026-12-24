@@ -21,11 +21,12 @@
 .hx-ic-green { color: #1f9d55; }
 /* Ordinateur : même rangée, plus aérée, entre la barre de recherche et les petites lignes */
 @media (min-width: 721px) {
-  .hx-trust { display: flex; flex-wrap: nowrap; gap: 0 30px; margin: 30px auto 12px; font-size: 13px; font-weight: 500; letter-spacing: 0; color: #6b675f; }
-  .hx-trust li { gap: 7px; }
+  .hx-trust { display: flex; flex-wrap: nowrap; gap: 0 44px; margin: 36px auto 16px; font-size: 13.5px; font-weight: 600; letter-spacing: -.005em; color: #3d3a35; }
+  .hx-trust-ic:not(.hx-ic-orange):not(.hx-ic-green) { color: #4f4b44; }
+  .hx-trust li { gap: 8px; }
   .hx-trust li + li { position: relative; }
-  .hx-trust li + li::before { content: ""; position: absolute; left: -15px; top: 50%; width: 3px; height: 3px; margin-top: -1.5px; border-radius: 50%; background: #cfcac0; }
-  .hx-trust-ic svg { width: 13px; height: 13px; }
+  .hx-trust li + li::before { content: ""; position: absolute; left: -22px; top: 50%; width: 3px; height: 3px; margin-top: -1.5px; border-radius: 50%; background: #b9b3a8; }
+  .hx-trust-ic svg { width: 14px; height: 14px; }
 }
 @media (max-width: 720px) {
   .hx-trust { display: flex; flex-wrap: nowrap; }
