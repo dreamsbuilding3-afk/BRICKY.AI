@@ -141,7 +141,6 @@ export default function Home() {
           </form>
           {/* Trois repères de confiance (voir components/homeExtras.css) */}
           <HeroTrust />
-          <div className="proof">{t("hero.proof")}</div>
           <div className="trial-note">{t("hero.trialNote")}</div>
           <a className="trial-note hero-demo-link" href="/demo">{t("hero.demoLink")}</a>
         </div>
