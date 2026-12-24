@@ -8,6 +8,7 @@ import { MascotPeek } from "../../components/MascotPeek";
 import { TrendChart } from "../../components/TrendChart";
 import { ModeChooser } from "./ModeChooser";
 import { RentalAnalyzer } from "./RentalAnalyzer";
+import { AnalysisWork, type AnalysisWorkSummary } from "./AnalysisWork";
 import { PROPERTY_TYPE_LABELS } from "../../lib/data/propertyTypeClassifier";
 import { clearPendingImport, takePendingImportFromLocation, type PendingImport } from "../../lib/brickyImport";
 import { SwapLabel, useFlash } from "../../components/SwapLabel";
@@ -638,6 +639,7 @@ return <main className="page">
 {openExtraSection === "financing" && <ExtraFieldsSection fields={FINANCING_EXTRA_FIELDS} extra={extra} onChange={updateExtra} autoFields={autoFields} />}
 {openExtraSection === "rental_works" && <ExtraFieldsSection fields={RENTAL_WORKS_FIELDS} extra={extra} onChange={updateExtra} autoFields={autoFields} />}
 <button className="primary-button" disabled={loading}>{loading ? "Analyse en cours…" : "Lancer l’analyse Bricky →"}</button>{error && <div className="error-box">{error}{quotaUpgradeUrl && <> <a className="quota-upgrade-link" href={quotaUpgradeUrl}>{quotaUpgradeUrl.includes("agence") ? "Contacter l'équipe →" : "Passer à Pro →"}</a></>}</div>}</form>
+<AnalysisWork loading={loading} hasAddress={!!payload.address.trim()} hasSurface={Number(payload.surface_m2) > 0} summary={result && !loading ? ((result.work as AnalysisWorkSummary | undefined) ?? null) : null} />
 </>}
 {result && <AnalysisDashboard result={result} address={payload.address} onResultRefresh={refreshAnalysisFromDb} offerInput={{ price: Number(payload.price) || 0, dpe: payload.dpe_class || null, renovation: Number(payload.renovation_budget) || null, condition: extra.overall_condition || null, coproWorksVoted: dossier?.copro ? dossier.copro.works.filter((w) => w.status === "voté").reduce((s, w) => s + (w.amount ?? 0), 0) || null : null }} />}
 </section>

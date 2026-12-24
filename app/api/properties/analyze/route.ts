@@ -254,6 +254,7 @@ export async function POST(request: Request) {
     const userProvidedRent = num(financial.monthly_rent) ?? num(rawBody.monthly_rent);
 
     // Step 1: market comparables (DVF), if we have coordinates.
+    let comparablesFound: number | null = null;
     let market: unknown = { status: "insufficient_data", note: "Coordonnées absentes : aucune recherche DVF automatique." };
     if (analysisId && latitude !== null && longitude !== null && inseeCode) {
       try {
@@ -273,6 +274,7 @@ export async function POST(request: Request) {
         }, authorization);
         const refreshed = await rpc("refresh_market_from_comparables_v1", { p_analysis_id: analysisId }, authorization);
         market = { ingestion: marketIngestion, refreshed };
+        comparablesFound = comparables.length;
         result = { ...result, analysis: (refreshed as { analysis?: unknown })?.analysis ?? result.analysis };
       } catch (marketError) {
         await logError("properties.analyze.dvf", marketError, { insee_code: inseeCode });
@@ -351,7 +353,16 @@ export async function POST(request: Request) {
       }
     }
 
-    return NextResponse.json({ ...result, market, rent_estimate: rentEstimate, location_distances: locationDistances }, { status: 200 });
+    // Résumé du travail réellement fait, affiché étape par étape à l'utilisateur (app/analyze/AnalysisWork.tsx).
+    const distances = (locationDistances ?? {}) as { distance_city_center_km?: number | null; distance_beach_km?: number | null };
+    const work = {
+      geocoded: latitude !== null && longitude !== null,
+      comparables_found: comparablesFound,
+      rent_reference_m2: (rentEstimate as { rent_m2?: number } | null)?.rent_m2 ?? null,
+      distance_city_center_km: distances.distance_city_center_km ?? null,
+      distance_beach_km: distances.distance_beach_km ?? null,
+    };
+    return NextResponse.json({ ...result, market, rent_estimate: rentEstimate, location_distances: locationDistances, work }, { status: 200 });
   } catch (error) {
     await logError("properties.analyze", error);
     return NextResponse.json({ error: "Property analysis failed.", details: error instanceof Error ? error.message : error }, { status: 422 });
