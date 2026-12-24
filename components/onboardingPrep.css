@@ -25,9 +25,20 @@
 @keyframes onbp-spin { to { transform: rotate(360deg); } }
 @keyframes onbp-pop { from { transform: scale(.6); } to { transform: scale(1); } }
 @keyframes onbp-float { 50% { transform: translateY(-5px); } }
+/* Téléphone : plus petit et plus épuré */
 @media (max-width: 600px) {
-  .onbp { padding: 40px 20px 36px; }
-  .onbp-title { font-size: 28px; }
+  .onbp { padding: 28px 24px 32px; }
+  .onbp-mascot { width: 52px; height: 52px; }
+  .onbp-title { font-size: 22px; margin: 16px 0 8px; }
+  .onbp-sub { font-size: 13px; margin-bottom: 10px; }
+  .onbp-chips { gap: 6px; margin-bottom: 22px; }
+  .onbp-chip { padding: 5px 10px; font-size: 11.5px; }
+  .onbp-bar { height: 3px; margin-bottom: 6px; }
+  .onbp-step { gap: 10px; padding: 11px 0; }
+  .onbp-ic { width: 16px; height: 16px; }
+  .onbp-ic svg { width: 10px; height: 10px; }
+  .onbp-step-title { font-size: 13.5px; }
+  .onbp-step-detail { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .onbp-mascot, .onbp-run .onbp-ic, .onbp-ok .onbp-ic { animation: none; }
