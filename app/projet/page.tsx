@@ -17,7 +17,10 @@ export default function ProjetPage() {
 // les bonnes affaires et préparer les alertes. Rien n'est obligatoire.
 function Projet() {
   const router = useRouter();
-  const fromOnboarding = useSearchParams().get("suite") === "1";
+  const searchParams = useSearchParams();
+  const fromOnboarding = searchParams.get("suite") === "1";
+  // Objectif déduit du questionnaire d'accueil (app/onboarding) : pré-remplit un projet encore vide.
+  const goalParam = searchParams.get("but");
   const [email, setEmail] = useState("");
   const [project, setProject] = useState<SearchProject>(EMPTY_PROJECT);
   const [cityDraft, setCityDraft] = useState("");
@@ -32,8 +35,9 @@ function Projet() {
       setEmail(user.email ?? "");
       const existing = readProject(user.user_metadata);
       if (existing) setProject(existing);
+      else if (fromOnboarding && (goalParam === "home" || goalParam === "invest" || goalParam === "both")) setProject({ ...EMPTY_PROJECT, goal: goalParam });
     });
-  }, [router]);
+  }, [router, fromOnboarding, goalParam]);
 
   const update = (patch: Partial<SearchProject>) => { setProject((p) => ({ ...p, ...patch })); setSaved(false); };
 

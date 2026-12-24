@@ -33,6 +33,7 @@ export default function OnboardingPage() {
 
   if (!ready) return null;
 
-  // Après le questionnaire : « Mon projet » (ville, budget, type), qu'on peut passer.
-  return <OnboardingQuestionnaire onDone={() => router.replace("/projet?suite=1")} />;
+  // Après le questionnaire (et son écran « Bricky prépare votre espace ») : « Mon projet »
+  // (ville, budget, type), pré-rempli avec l'objectif déduit des réponses, qu'on peut passer.
+  return <OnboardingQuestionnaire onDone={(goal) => router.replace(goal ? `/projet?suite=1&but=${goal}` : "/projet?suite=1")} />;
 }

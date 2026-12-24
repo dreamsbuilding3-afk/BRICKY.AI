@@ -1,11 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase/client";
+import type { ProjectGoal } from "../lib/searchProject";
+import "./onboardingPrep.css";
 
 type Props = {
-  onDone: () => void;
+  /** projectGoal : objectif déduit des réponses, pour pré-remplir « Mon projet » (null si passé). */
+  onDone: (projectGoal: ProjectGoal | null) => void;
 };
+
+// Objectif de « Mon projet » déduit du profil choisi.
+function projectGoalFrom(profile: string | null): ProjectGoal | null {
+  if (!profile) return null;
+  return profile === "Achat de ma résidence principale" ? "home" : "invest";
+}
+
+const PREP_STEP_MS = 1100;
 
 const PROFILE_OPTIONS = [
   "Primo-investisseur",
@@ -37,6 +48,7 @@ const DISCOVERY_OPTIONS = [
 ];
 
 const DISCOVERY_NEEDS_DETAIL = new Set(["Réseau social", "Autre"]);
+const PREP_STEPS = 3;
 
 type StepKey = "profile" | "goal" | "stage" | "discovery";
 
@@ -87,6 +99,10 @@ export function OnboardingQuestionnaire({ onDone }: Props) {
   const [discoveryDetail, setDiscoveryDetail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  // Écran « Bricky prépare votre espace » après la dernière réponse.
+  const [preparing, setPreparing] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [prepTick, setPrepTick] = useState(0);
 
   const step = STEPS[stepIndex];
   const isLastStep = stepIndex === STEPS.length - 1;
@@ -111,13 +127,29 @@ export function OnboardingQuestionnaire({ onDone }: Props) {
     persist(false);
   }
 
+  useEffect(() => {
+    if (!preparing) return;
+    const id = window.setInterval(() => setPrepTick((t) => t + 1), PREP_STEP_MS);
+    return () => window.clearInterval(id);
+  }, [preparing]);
+
+  // Les réponses sont enregistrées et la dernière étape atteinte : on entre dans Bricky.
+  useEffect(() => {
+    if (preparing && saved && prepTick >= PREP_STEPS) {
+      const id = window.setTimeout(() => onDone(projectGoalFrom(answers.profile)), 500);
+      return () => window.clearTimeout(id);
+    }
+  }, [preparing, saved, prepTick, answers.profile, onDone]);
+
   async function persist(skipped: boolean) {
     setSubmitting(true);
     setSubmitError(null);
+    if (!skipped) { setPrepTick(0); setSaved(false); setPreparing(true); }
+    const finish = () => { if (skipped) onDone(null); else setSaved(true); };
     try {
       const { data: sessionData } = await supabase.auth.getSession();
       const userId = sessionData.session?.user.id;
-      if (!userId) { onDone(); return; }
+      if (!userId) { finish(); return; }
       const { error } = await supabase.from("user_onboarding_responses").upsert({
         user_id: userId,
         profile_type: skipped ? null : answers.profile,
@@ -131,13 +163,53 @@ export function OnboardingQuestionnaire({ onDone }: Props) {
       if (error) {
         setSubmitError("Impossible d'enregistrer vos réponses pour le moment. Réessayez dans un instant.");
         setSubmitting(false);
+        setPreparing(false);
         return;
       }
-      onDone();
+      finish();
     } catch {
       setSubmitError("Impossible d'enregistrer vos réponses pour le moment. Réessayez dans un instant.");
       setSubmitting(false);
+      setPreparing(false);
     }
+  }
+
+  if (preparing) {
+    const goal = projectGoalFrom(answers.profile);
+    const steps = [
+      { title: "Enregistrement de votre profil", detail: [answers.profile, answers.goal].filter(Boolean).join(" · ") },
+      { title: "Préparation de « Mon projet »", detail: `Pré-rempli pour vous : ${goal === "home" ? "résidence principale" : "investir pour louer"}` },
+      { title: "Ouverture de votre espace Bricky", detail: "Vos biens, vos analyses et vos alertes" },
+    ];
+    // La 1re étape ne se coche qu'une fois les réponses réellement enregistrées.
+    const current = Math.min(prepTick, saved ? PREP_STEPS : 0);
+    return (
+      <div className="onb-screen">
+        <div className="onb-topbar">
+          <div className="onb-brand"><img src="/mascot-avatar-round.png" alt="" /><span>Bricky</span></div>
+        </div>
+        <div className="onbp" aria-live="polite">
+          <img className="onbp-mascot" src="/mascot-avatar-round.png" alt="" />
+          <h1 className="onbp-title">Bricky prépare <span className="accent">votre espace.</span></h1>
+          <p className="onbp-sub">À partir de vos réponses :</p>
+          <div className="onbp-chips">
+            {[answers.profile, answers.goal, answers.stage].filter(Boolean).map((a) => <span key={a} className="onbp-chip">{a}</span>)}
+          </div>
+          <div className="onbp-bar"><span style={{ width: `${Math.round((current / PREP_STEPS) * 100)}%` }} /></div>
+          <ol className="onbp-steps">
+            {steps.map((st, i) => {
+              const state = i < current ? "ok" : i === current ? "run" : "todo";
+              return (
+                <li key={st.title} className={`onbp-step onbp-${state}`}>
+                  <span className="onbp-ic" aria-hidden="true">{state === "ok" && <svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg>}</span>
+                  <span className="onbp-txt"><span className="onbp-step-title">{st.title}</span><span className="onbp-step-detail">{st.detail}</span></span>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
+    );
   }
 
   return (
