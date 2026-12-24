@@ -1,0 +1,42 @@
+/* Suivi de l'analyse (app/analyze/AnalysisWork.tsx) */
+.aw {
+  margin: 18px 0 6px;
+  padding: 18px 20px 8px;
+  border: 1px solid #ece8e0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 30px -18px rgba(40, 30, 10, .25);
+}
+.aw-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.aw-title { font-weight: 700; font-size: 15px; letter-spacing: -.01em; color: #1d1b17; }
+.aw-count { font-size: 12px; font-weight: 600; color: #8a857b; font-variant-numeric: tabular-nums; }
+.aw-steps { list-style: none; margin: 0; padding: 0; }
+.aw-step { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-top: 1px solid #f3f0ea; transition: opacity .3s ease; }
+.aw-step:first-child { border-top: 0; }
+.aw-ic {
+  flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid #ddd8ce; background: #fff;
+}
+.aw-ic svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.aw-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.aw-step-title { font-size: 14px; font-weight: 600; color: #2b2924; }
+.aw-step-src { font-size: 12.5px; color: #8a857b; }
+.aw-todo { opacity: .45; }
+.aw-skip { opacity: .45; }
+.aw-skip .aw-ic { color: #a8a296; border-style: dashed; }
+.aw-run .aw-ic { border-color: rgba(255, 90, 31, .25); border-top-color: var(--accent, #ff5a1f); animation: aw-spin .8s linear infinite; }
+.aw-run .aw-step-title { color: #1d1b17; }
+.aw-ok .aw-ic { border-color: #1f9d55; background: #1f9d55; color: #fff; animation: aw-pop .28s ease-out; }
+.aw-warn .aw-ic { border-color: #e2b546; color: #b98a12; background: #fff8e6; }
+.aw-done .aw-ok .aw-step-src { color: #4e4a43; }
+@keyframes aw-spin { to { transform: rotate(360deg); } }
+@keyframes aw-pop { from { transform: scale(.6); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .aw-run .aw-ic, .aw-ok .aw-ic { animation: none; }
+}
+[data-theme="dark"] .aw { background: #1c1b19; border-color: rgba(255, 255, 255, .08); box-shadow: none; }
+[data-theme="dark"] .aw-title, [data-theme="dark"] .aw-step-title, [data-theme="dark"] .aw-run .aw-step-title { color: #f1eee8; }
+[data-theme="dark"] .aw-step { border-top-color: rgba(255, 255, 255, .06); }
+[data-theme="dark"] .aw-ic { background: transparent; border-color: rgba(255, 255, 255, .2); }
+[data-theme="dark"] .aw-done .aw-ok .aw-step-src { color: #c9c5bb; }
