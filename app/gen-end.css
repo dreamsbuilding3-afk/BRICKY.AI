@@ -174,7 +174,7 @@
 /* Téléphone : titre, sous-titre en quatre lignes, barre de recherche, et c'est tout.
    Ni texte sous la barre, ni île, ni étapes (rien de l'île ne se charge : image en chargement
    différé, boucle vidéo lancée seulement quand l'île arrive à l'écran). */
-/* Titre d'accueil (« Analysez n'importe quelle annonce immobilière en 1 clic. ») :
+/* Titre d'accueil (« Analysez n'importe quelle annonce immobilière en 30 s. ») :
    plus long que l'ancien, donc un peu plus petit et plus large sur ordinateur (3 lignes). */
 .hero .hero-top h1 { max-width: 980px; font-size: clamp(44px, 6vw, 76px); }
 /* Sur mobile, titre plus court : « Collez une annonce. Bricky l'analyse. » */
