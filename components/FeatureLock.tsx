@@ -81,7 +81,7 @@ function useLockCopy(feature: PlanFeature) {
 }
 
 /** Fenêtre « Disponible avec Pro, pour 5 € de plus » + bouton de passage à Pro. */
-export function UpgradeDialog({ feature, onClose }: { feature: PlanFeature; onClose: () => void }) {
+export function UpgradeDialog({ feature, onClose, label }: { feature: PlanFeature; onClose: () => void; label?: string }) {
   const copy = useLockCopy(feature);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -92,7 +92,7 @@ export function UpgradeDialog({ feature, onClose }: { feature: PlanFeature; onCl
     <div className="fl-backdrop" onClick={onClose}>
       <div className="fl-dialog" role="dialog" aria-modal="true" aria-labelledby="fl-title" onClick={(e) => e.stopPropagation()}>
         <span className="fl-dialog-icon"><LockIcon size={22} /></span>
-        <span className="fl-feature">{copy.feature}</span>
+        <span className="fl-feature">{label ?? copy.feature}</span>
         <h3 id="fl-title" className="fl-title">{copy.title}</h3>
         <p className="fl-desc">{copy.desc}</p>
         <a className="fl-cta" href="/checkout?plan=pro&periode=annuel">{copy.cta}</a>
@@ -119,7 +119,7 @@ export function LockedButton({ feature, children, className = "secondary-button"
 }
 
 /** Encart à la place d'une section verrouillée (ex. « Prix à proposer »). */
-export function LockedPanel({ feature, title, teaser }: { feature: PlanFeature; title: string; teaser?: string }) {
+export function LockedPanel({ feature, title, teaser, label }: { feature: PlanFeature; title: string; teaser?: string; label?: string }) {
   const [open, setOpen] = useState(false);
   const copy = useLockCopy(feature);
   return (
@@ -130,7 +130,7 @@ export function LockedPanel({ feature, title, teaser }: { feature: PlanFeature; 
         <span className="fl-panel-msg">{copy.title}</span>
         <span className="fl-cta fl-cta-inline">{copy.cta}</span>
       </button>
-      {open && <UpgradeDialog feature={feature} onClose={() => setOpen(false)} />}
+      {open && <UpgradeDialog feature={feature} label={label} onClose={() => setOpen(false)} />}
     </div>
   );
 }
