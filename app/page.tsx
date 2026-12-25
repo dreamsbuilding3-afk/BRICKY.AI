@@ -126,7 +126,7 @@ export default function Home() {
           <HeroFloaters />
           <span className="eyebrow">{t("hero.eyebrow")}</span>
           <h1>
-            {/* Ordinateur : « Analysez n'importe quelle annonce immobilière en 1 clic. » ; mobile : « Collez une annonce. Bricky l'analyse. » */}
+            {/* Ordinateur : « Analysez n'importe quelle annonce immobilière en 30 s. » ; mobile : « Collez une annonce. Bricky l'analyse. » */}
             <span className="hl-desktop">{t("hero.headlinePre")}<span className="stroke">{t("hero.headlineStroke")}</span>{t("hero.headlineMid")}<span className="accent">{t("hero.headlineAccent")}</span>{t("hero.headlinePost")}</span>
             <span className="hl-mobile">{t("hero.mHeadlinePre")}<span className="stroke">{t("hero.mHeadlineStroke")}</span>{t("hero.mHeadlineMid")}<span className="accent">{t("hero.mHeadlineAccent")}</span>{t("hero.mHeadlinePost")}</span>
           </h1>
