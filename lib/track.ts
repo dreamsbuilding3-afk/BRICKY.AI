@@ -18,7 +18,8 @@ export type MarketingEvent =
   | "paywall_shown"
   | "paywall_last_shown"
   | "paywall_pro_click"
-  | "paywall_dismissed";
+  | "paywall_dismissed"
+  | "analysis_timing";
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 

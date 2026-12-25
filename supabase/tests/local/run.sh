@@ -13,6 +13,8 @@ MIGRATION3="$ROOT/supabase/migrations/20261124100000_quota_analyse_location.sql"
 ROLLBACK3="$ROOT/supabase/rollback/20261124100000_quota_analyse_location_down.sql"
 MIGRATION4="$ROOT/supabase/migrations/20261203100000_mesure_conversions.sql"
 ROLLBACK4="$ROOT/supabase/rollback/20261203100000_mesure_conversions_down.sql"
+MIGRATION5="$ROOT/supabase/migrations/20261225100000_mesure_temps_analyse.sql"
+ROLLBACK5="$ROOT/supabase/rollback/20261225100000_mesure_temps_analyse_down.sql"
 PGBIN="${PGBIN:-$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)}"
 WORK="$(mktemp -d)"
 PORT="${PORT:-54329}"
@@ -34,6 +36,7 @@ echo "== 2. Migrations"
 "${PSQL[@]}" -f "$MIGRATION2"
 "${PSQL[@]}" -f "$MIGRATION3"
 "${PSQL[@]}" -f "$MIGRATION4"
+"${PSQL[@]}" -f "$MIGRATION5"
 
 echo "== 3. Tests"
 "${PSQL[@]}" -f "$HERE/10_tests.sql" 2>&1 | sed 's/^psql:[^ ]* NOTICE:  /   /'
@@ -43,18 +46,25 @@ echo "== 3c. Tests quota location"
 "${PSQL[@]}" -f "$HERE/30_tests_location.sql" 2>&1 | sed 's/^psql:[^ ]* NOTICE:  /   /'
 echo "== 3d. Tests mesure des conversions"
 "${PSQL[@]}" -f "$HERE/40_tests_mesure.sql" 2>&1 | sed 's/^psql:[^ ]* NOTICE:  /   /'
+echo "== 3e. Tests temps des analyses"
+"${PSQL[@]}" -f "$HERE/50_tests_temps.sql" 2>&1 | sed 's/^psql:[^ ]* NOTICE:  /   /'
 
 echo "== 4. Migrations rejouées (idempotence) + tests"
 "${PSQL[@]}" -f "$MIGRATION" 2>/dev/null
 "${PSQL[@]}" -f "$MIGRATION2" 2>/dev/null
 "${PSQL[@]}" -f "$MIGRATION3" 2>/dev/null
 "${PSQL[@]}" -f "$MIGRATION4" 2>/dev/null
+"${PSQL[@]}" -f "$MIGRATION5" 2>/dev/null
 "${PSQL[@]}" -f "$HERE/10_tests.sql" 2>&1 | grep -c '^psql.*NOTICE:  ok' | xargs -I{} echo "   {} vérifications OK au second passage (grille)"
 "${PSQL[@]}" -f "$HERE/20_tests_equipe.sql" 2>&1 | grep -c '^psql.*NOTICE:  ok' | xargs -I{} echo "   {} vérifications OK au second passage (équipes)"
 "${PSQL[@]}" -f "$HERE/30_tests_location.sql" 2>&1 | grep -c '^psql.*NOTICE:  ok' | xargs -I{} echo "   {} vérifications OK au second passage (location)"
 "${PSQL[@]}" -f "$HERE/40_tests_mesure.sql" 2>&1 | grep -c '^psql.*NOTICE:  ok' | xargs -I{} echo "   {} vérifications OK au second passage (mesure)"
+"${PSQL[@]}" -f "$HERE/50_tests_temps.sql" 2>&1 | grep -c '^psql.*NOTICE:  ok' | xargs -I{} echo "   {} vérifications OK au second passage (temps)"
 
-echo "== 5. Retour arrière (mesure, location, équipes, puis grille)"
+echo "== 5. Retour arrière (temps, mesure, location, équipes, puis grille)"
+"${PSQL[@]}" -f "$ROLLBACK5" 2>/dev/null
+"${PSQL[@]}" -c "select to_regclass('public.analysis_timing_daily') is null as vue_temps_retiree"
+"${PSQL[@]}" -f "$HERE/40_tests_mesure.sql" 2>&1 | grep -c '^psql.*NOTICE:  ok' | xargs -I{} echo "   {} vérifications mesure OK après retour arrière du temps"
 "${PSQL[@]}" -f "$ROLLBACK4" 2>/dev/null
 "${PSQL[@]}" -c "select to_regclass('public.marketing_events') is null as mesure_retiree"
 "${PSQL[@]}" -f "$ROLLBACK3" 2>/dev/null

@@ -65,6 +65,18 @@ Photos des biens dans « Mes biens » :
 - **Tous les plans** y ont accès.
 - **Avant la migration** : les cartes s'affichent avec l'illustration du bien, et l'envoi d'une photo affiche un message d'attente.
 
+## 20261225100000_mesure_temps_analyse
+
+Mesure du temps réel des analyses achat, pour vérifier la promesse « en 30 s » de l'accueil :
+
+- **Événement** : la liste des événements acceptés par `track_marketing_event` gagne `analysis_timing`. Ses propriétés : `total_ms` (du clic à la réponse, vu par l'utilisateur), `server_ms`, et la durée de chaque étape (`geocode_ms`, `ingest_ms`, `dvf_ms`, `rent_ms`, `distances_ms`). Il est anonyme, comme les autres.
+- **Lecture** : la vue `analysis_timing_daily` donne, par jour, le nombre d'analyses, la médiane, le 90e centile, le maximum, la part sous 30 s et les étapes les plus lentes.
+  ```sql
+  select * from analysis_timing_daily order by jour desc limit 14;
+  ```
+- **Avant la migration** : le site envoie déjà l'événement, mais il est ignoré sans erreur.
+- **Journaux Vercel** : chaque analyse écrit aussi une ligne `[analyse-temps]`, avec les mêmes durées.
+
 ### Tester sans toucher à la production
 
 ```bash

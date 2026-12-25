@@ -344,3 +344,5 @@
 
 /* Petite phrase sous le titre : lignes équilibrées */
 .hero .hero-top .sub { text-wrap: balance; }
+/* Petit texte au-dessus du titre : lignes équilibrées sur téléphone */
+.hero .hero-top .eyebrow { text-wrap: balance; }

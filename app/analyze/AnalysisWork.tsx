@@ -13,6 +13,8 @@ export type AnalysisWorkSummary = {
   rent_reference_m2?: number | null;
   distance_city_center_km?: number | null;
   distance_beach_km?: number | null;
+  duration_ms?: number;
+  timings_ms?: Record<string, number>;
 };
 
 type StepKey = "geocode" | "score" | "dvf" | "rent" | "distances";
@@ -47,7 +49,7 @@ function outcome(key: StepKey, s: AnalysisWorkSummary): { ok: boolean; text: str
   }
 }
 
-export function AnalysisWork({ loading, hasAddress, hasSurface, summary }: { loading: boolean; hasAddress: boolean; hasSurface: boolean; summary: AnalysisWorkSummary | null }) {
+export function AnalysisWork({ loading, hasAddress, hasSurface, summary, elapsedMs }: { loading: boolean; hasAddress: boolean; hasSurface: boolean; summary: AnalysisWorkSummary | null; elapsedMs?: number | null }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const [tick, setTick] = useState(0);
   const runnable = STEPS.filter((st) => (st.needs === "address" ? hasAddress : st.needs === "surface" ? hasSurface && hasAddress : true));
@@ -68,7 +70,7 @@ export function AnalysisWork({ loading, hasAddress, hasSurface, summary }: { loa
     <div ref={boxRef} className={`aw ${loading ? "aw-live" : "aw-done"}`} aria-live="polite">
       <div className="aw-head">
         <span className="aw-title">{loading ? "Bricky analyse votre bien" : "Ce que Bricky a vérifié"}</span>
-        <span className="aw-count">{loading ? `${Math.min(current, runnable.length)} / ${runnable.length}` : `${runnable.length} / ${runnable.length}`}</span>
+        <span className="aw-count">{loading ? `${Math.min(current, runnable.length)} / ${runnable.length}` : elapsedMs ? `Fait en ${Math.max(1, Math.round(elapsedMs / 1000))} s` : `${runnable.length} / ${runnable.length}`}</span>
       </div>
       <ol className="aw-steps">
         {STEPS.map((st) => {
