@@ -10,7 +10,9 @@ import { ModeChooser } from "./ModeChooser";
 import { RentalAnalyzer } from "./RentalAnalyzer";
 import { AnalysisWork, type AnalysisWorkSummary } from "./AnalysisWork";
 import { QuartierPanel } from "./QuartierPanel";
-import { AREA_DATA_FEATURE } from "../../lib/plan/features";
+import { DpeWorksCard, FinancingCheckCard, ListingChecksCard, OwnerCostCard, useListingChecks, type BuyerFacts, type FinancingFacts } from "./BuyerTools";
+import { renovationBudget } from "../../lib/buyerTools";
+import { AREA_DATA_FEATURE, WORKS_BUDGET_FEATURE } from "../../lib/plan/features";
 import { PROPERTY_TYPE_LABELS } from "../../lib/data/propertyTypeClassifier";
 import { clearPendingImport, takePendingImportFromLocation, type PendingImport } from "../../lib/brickyImport";
 import { SwapLabel, useFlash } from "../../components/SwapLabel";
@@ -21,7 +23,7 @@ import { LockedButton, LockedPanel, UpgradeDialog, isFeatureLocked, usePlan } fr
 import type { PlanFeature } from "../../lib/plan/features";
 import { Paywall, PAYWALL_ON, useFullAccess } from "../../components/Paywall";
 import { track } from "../../lib/track";
-import { useOnboardingProfile } from "../../lib/onboardingProfile";
+import { isHomeBuyer, useOnboardingProfile } from "../../lib/onboardingProfile";
 import { ProfileInsights, type InsightNumbers } from "../../components/ProfileInsights";
 
 type AnalysisResult = { property_id?: string; analysis_id?: string; [key: string]: unknown };
@@ -654,7 +656,7 @@ return <main className="page">
 <button className="primary-button" disabled={loading}>{loading ? "Analyse en cours…" : "Lancer l’analyse Bricky →"}</button>{error && <div className="error-box">{error}{quotaUpgradeUrl && <> <a className="quota-upgrade-link" href={quotaUpgradeUrl}>{quotaUpgradeUrl.includes("agence") ? "Contacter l'équipe →" : "Passer à Pro →"}</a></>}</div>}</form>
 <AnalysisWork loading={loading} hasAddress={!!payload.address.trim()} hasSurface={Number(payload.surface_m2) > 0} summary={result && !loading ? ((result.work as AnalysisWorkSummary | undefined) ?? null) : null} elapsedMs={analysisMs} />
 </>}
-{result && <AnalysisDashboard result={result} address={payload.address} declaredTax={Number(payload.annual_property_tax) || null} loanRate={Number(payload.loan_rate_pct) || null} onResultRefresh={refreshAnalysisFromDb} offerInput={{ price: Number(payload.price) || 0, dpe: payload.dpe_class || null, renovation: Number(payload.renovation_budget) || null, condition: extra.overall_condition || null, coproWorksVoted: dossier?.copro ? dossier.copro.works.filter((w) => w.status === "voté").reduce((s, w) => s + (w.amount ?? 0), 0) || null : null }} />}
+{result && <AnalysisDashboard result={result} address={payload.address} facts={{ price: Number(payload.price) || null, surface: Number(payload.surface_m2) || null, dpe: payload.dpe_class || null, isHouse: /maison|villa|chalet|ch[âa]teau|house/i.test(payload.property_type || ""), propertyTaxAnnual: Number(payload.annual_property_tax) || null, chargesAnnual: Number(payload.other_annual_charges) || null, energyCostAnnual: Number(extra.energy_cost_annual_estimate) || null, borrowerInsuranceAnnual: Number(extra.borrower_insurance_annual) || null, agencyFees: Number(extra.agency_fees) || null, address: payload.address || null }} declaredTax={Number(payload.annual_property_tax) || null} loanRate={Number(payload.loan_rate_pct) || null} onResultRefresh={refreshAnalysisFromDb} offerInput={{ price: Number(payload.price) || 0, dpe: payload.dpe_class || null, renovation: Number(payload.renovation_budget) || null, condition: extra.overall_condition || null, coproWorksVoted: dossier?.copro ? dossier.copro.works.filter((w) => w.status === "voté").reduce((s, w) => s + (w.amount ?? 0), 0) || null : null }} />}
 </section>
 </main>;
 }
@@ -679,7 +681,7 @@ return <button type="button" key={opt.code || "none"} className={`type-scroller-
 </div></div>;
 }
 
-function AnalysisDashboard({ result, address, onResultRefresh, offerInput, declaredTax, loanRate }: { result: AnalysisResult; address?: string; onResultRefresh?: (propertyId: string) => void; offerInput?: Pick<OfferInput, "price" | "dpe" | "renovation" | "condition" | "coproWorksVoted">; declaredTax?: number | null; loanRate?: number | null }) {
+function AnalysisDashboard({ result, address, onResultRefresh, offerInput, declaredTax, loanRate, facts }: { result: AnalysisResult; address?: string; facts?: BuyerFacts; onResultRefresh?: (propertyId: string) => void; offerInput?: Pick<OfferInput, "price" | "dpe" | "renovation" | "condition" | "coproWorksVoted">; declaredTax?: number | null; loanRate?: number | null }) {
 // Paywall : sans forfait payant, score et verdict restent visibles, le détail est flouté (components/Paywall.tsx).
 const access = useFullAccess();
 const locked = PAYWALL_ON && !access.paid;
@@ -748,14 +750,27 @@ const historyYears = Array.isArray(priceHistory.years) ? priceHistory.years : []
 const historyReady = priceHistory.status === "ready" && historyYears.length >= 2;
 // « Prix à proposer » : calculé par le serveur (/api/properties/offer), seulement si le plan l'inclut.
 const canOffer = plan.has("can_suggest_offer");
+const canWorks = plan.has(WORKS_BUDGET_FEATURE);
+// Budget travaux DPE (F/G) : utilisé dans le prix à proposer quand aucun budget travaux n'est renseigné.
+const dpeWorks = canWorks && facts ? renovationBudget(facts.dpe, facts.surface) : null;
 const offerRequest = offerInput ? JSON.stringify({
   ...offerInput,
-  renovation: offerInput.renovation ?? (Number(acquisition.renovation_budget) || null),
+  renovation: offerInput.renovation ?? (Number(acquisition.renovation_budget) || null) ?? dpeWorks?.mid ?? null,
   marketValue: marketReady && market.market_value_estimate != null ? Number(market.market_value_estimate) : null,
   marketConfidence: market.confidence_score != null ? Number(market.confidence_score) : null,
   trendAnnualPct: priceHistory.trend_pct_annualized != null ? Number(priceHistory.trend_pct_annualized) : null,
 }) : null;
 const [offer, setOffer] = useState<OfferResult | null>(null);
+const finFacts: FinancingFacts = {
+  loanPayment: financing.monthly_loan_payment != null ? Number(financing.monthly_loan_payment) : null,
+  totalCost: Number(acquisition.total_acquisition_cost ?? 0),
+  downPayment: Number(financing.down_payment ?? 0),
+  ratePct: Number(financing.loan_rate_pct ?? 3.9),
+  years: Number(financing.loan_duration_years ?? 20),
+  notaryAndGuarantee: Number(acquisition.notary_fees ?? 0) + Number(acquisition.guarantee_fees ?? 0),
+  monthlyRent: Number(metrics.monthly_rent ?? 0),
+  annualCharges: Number(metrics.annual_charges ?? 0),
+};
 useEffect(() => {
   if (!offerRequest || !canOffer || locked) { setOffer(null); return; }
   let cancelled = false;
@@ -795,6 +810,8 @@ const insightNumbers: InsightNumbers = {
 };
 const canShare = plan.has("can_share_link");
 const propertyId = typeof result.property_id === "string" ? result.property_id : typeof analysis.property_id === "string" ? analysis.property_id : "";
+const isInvestor = who?.profile ? !isHomeBuyer(who.profile) : Number(metrics.monthly_rent ?? 0) > 0;
+const checks = useListingChecks(facts?.address ?? address ?? null, facts?.surface ?? null, !locked && !access.loading && !!propertyId);
 const [downloadingDossier, setDownloadingDossier] = useState(false);
 const [dossierError, setDossierError] = useState<string | null>(null);
 async function downloadDossier() {
@@ -827,8 +844,12 @@ setDownloadingDossier(false);
 return <section className="result-panel decision-dashboard"><div className="result-head"><div><span className="eyebrow">Analyse terminée</span><h2>Voici ce que Bricky en pense.</h2></div><div className="result-head-actions">{propertyId && !locked && !plan.loading && (canVisit ? <a className="secondary-button visit-link" href={`/visite?property_id=${propertyId}`}>Mode visite</a> : <LockedButton feature="can_use_visit_mode">Mode visite</LockedButton>)}{propertyId && !locked && <button type="button" className="secondary-button" onClick={downloadDossier} disabled={downloadingDossier}>{downloadingDossier ? "Génération…" : fullPdf || plan.loading ? "Télécharger le dossier complet (PDF) →" : "Télécharger la synthèse (PDF) →"}</button>}{propertyId && !locked && !plan.loading && !fullPdf && <LockedButton feature="can_download_full_pdf">Dossier complet (PDF)</LockedButton>}<span className="status-dot">● Décision</span></div></div>
 {dossierError ? <p className="share-error" style={{ marginTop: 4 }}>{dossierError}</p> : null}
 <div className="decision-hero"><div><span className="decision-label">Verdict</span><strong>{label}</strong></div><div className="score-block"><span>Score</span><b>{score ?? "—"}<small>/100</small></b></div><div className="score-block"><span>Confiance</span><b>{confidence ?? "—"}<small>%</small></b>{confidenceLabel ? <em className="confidence-tag">{confidenceLabel}</em> : null}</div></div>{missingCount > 0 ? <p className="confidence-note">Score basé sur {missingCount} donnée{missingCount > 1 ? "s" : ""} manquante{missingCount > 1 ? "s" : ""} — plus vous complétez le bien, plus l'estimation est fiable.</p> : null}
+{facts && <FinancingCheckCard fin={finFacts} />}
 <div className={"pw-zone" + (locked ? " is-locked" : "")}><div className="pw-content" aria-hidden={locked || undefined} inert={locked}>
 <ProfileInsights who={who} numbers={insightNumbers} />
+{facts && <ListingChecksCard facts={facts} checks={checks.data} status={checks.status} isInvestor={isInvestor} />}
+{facts && <OwnerCostCard facts={facts} fin={finFacts} registeredEnergyCost={checks.data?.dpe_energy_cost_annual ?? null} />}
+{facts && !locked && !plan.loading && renovationBudget(facts.dpe, facts.surface) && (canWorks ? <DpeWorksCard facts={facts} fin={finFacts} /> : <LockedPanel feature={WORKS_BUDGET_FEATURE} label="Budget travaux DPE" title="Budget pour sortir de la passoire thermique" teaser="Fourchette de coût des travaux pour ce logement, impact sur la mensualité et le cash-flow, et prise en compte dans le prix à proposer." />)}
 <div className="share-row">{!plan.loading && !canShare ? <LockedButton feature="can_share_link" className="share-button">Partager cette analyse</LockedButton> : <button type="button" className="share-button" onClick={handleShare} disabled={shareStatus.loading}>{shareStatus.loading ? "Génération du lien…" : shareStatus.url ? "Lien actif" : "Partager cette analyse"}</button>}{shareStatus.url ? <div className="share-link"><input type="text" readOnly value={shareStatus.url} onFocus={(e) => e.target.select()} /><button type="button" onClick={() => navigator.clipboard.writeText(shareStatus.url || "").then(flashShareCopied, () => {})}><SwapLabel on={shareCopied} idle="Copier" done="Copié ✓" /></button></div> : null}{shareStatus.error ? <p className="share-error">{shareStatus.error}</p> : null}</div>
 <div className="metric-grid"><Metric label="Loyer mensuel" value={metrics.monthly_rent} suffix=" €" /><Metric label="Revenu annuel net" value={metrics.annual_net_income} suffix=" €" /><Metric label={yieldOnTotalCost ? "Rendement brut (sur coût total)" : "Rendement brut (sur prix)"} value={yieldOnTotalCost ? acquisition.gross_yield_on_total_cost_pct : metrics.gross_yield_pct} suffix=" %" /><Metric label={yieldOnTotalCost ? "Rendement net (sur coût total)" : "Rendement net (sur prix)"} value={yieldOnTotalCost ? acquisition.net_yield_on_total_cost_pct : metrics.net_yield_pct} suffix=" %" /></div>
 {propertyId && <CadastralPanel propertyId={propertyId} address={address} />}

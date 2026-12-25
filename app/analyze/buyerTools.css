@@ -1,0 +1,50 @@
+/* Outils d'achat : finançable, coût réel, contrôles de l'annonce, budget travaux DPE */
+.bt-card { border: 1px solid #e6e3dc; border-radius: 16px; background: #fff; padding: 18px 20px; }
+.bt-head h3 { margin: 0 0 4px; font-size: 17px; letter-spacing: -.02em; }
+.bt-head small { display: block; color: #8a857c; font-size: 12px; }
+.bt-finance { margin-top: 14px; }
+.bt-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.bt-inputs label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #555; }
+.bt-inputs input { min-height: 44px; border: 1px solid #ddd; border-radius: 11px; padding: 10px 12px; font-size: 15px; background: #fff; }
+.bt-verdict { margin-top: 12px; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; line-height: 1.5; color: #3d3a35; }
+.bt-verdict > b { font-size: 15px; }
+.bt-verdict small { color: #8a857c; font-size: 12px; }
+.bt-ok { background: #eef7f0; } .bt-ok > b { color: #1f6b34; }
+.bt-tight { background: #fff6e8; } .bt-tight > b { color: #a15c00; }
+.bt-over { background: #fdece4; } .bt-over > b { color: #b4400f; }
+.bt-muted { margin: 10px 0 0; color: #8a857c; font-size: 12px; line-height: 1.5; }
+.bt-total { margin: 12px 0 6px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.bt-total b { font-size: 26px; letter-spacing: -.02em; color: #111; }
+.bt-total span { color: #8a857c; font-size: 13px; }
+.bt-card .bt-lines, .bt-card .bt-checks, .bt-rules ul { list-style: none; margin: 0; padding: 0; }
+.bt-lines li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-top: 1px solid #f0ede7; font-size: 13.5px; }
+.bt-lines li:first-child { border-top: 0; }
+.bt-lines li span small { display: block; color: #8a857c; font-size: 11.5px; margin-top: 1px; }
+.bt-lines li b { white-space: nowrap; color: #111; }
+.bt-lines li.is-missing b { color: #b9b3a8; font-weight: 600; }
+.bt-alert { margin-top: 12px; border-radius: 12px; padding: 11px 14px; display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.5; }
+.bt-alert.bt-bad { background: #fdece4; } .bt-alert.bt-bad b { color: #b4400f; }
+.bt-alert.bt-warn { background: #fff6e8; } .bt-alert.bt-warn b { color: #a15c00; }
+.bt-alert.bt-info { background: #f3f1ec; } .bt-alert.bt-info b { color: #3d3a35; }
+.bt-checks { margin-top: 12px !important; }
+.bt-checks li { display: flex; gap: 10px; padding: 9px 0; border-top: 1px solid #f0ede7; font-size: 13px; line-height: 1.5; }
+.bt-checks li:first-child { border-top: 0; }
+.bt-checks li i { flex: 0 0 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; margin-top: 1px; }
+.bt-checks li.bt-ok i { background: #e7f3ea; color: #1f6b34; }
+.bt-checks li.bt-warn i { background: #fff1d9; color: #a15c00; }
+.bt-checks li.bt-bad i { background: #fdece4; color: #b4400f; }
+.bt-checks li.bt-info i { background: #f1efea; color: #5b574f; }
+.bt-checks li.bt-ok, .bt-checks li.bt-warn, .bt-checks li.bt-bad, .bt-checks li.bt-info { background: none; }
+.bt-checks li div { display: flex; flex-direction: column; gap: 2px; color: #3d3a35; }
+.bt-checks li b { color: #111; }
+.bt-rules { margin-top: 14px; border-top: 1px solid #ece9e2; padding-top: 12px; }
+.bt-rules h4 { margin: 0 0 6px; font-size: 14px; }
+.bt-rules li { display: flex; flex-direction: column; gap: 2px; padding: 7px 0; font-size: 13px; line-height: 1.5; color: #3d3a35; }
+.bt-rules li b { color: #111; }
+@media (max-width: 720px) {
+  .bt-inputs { grid-template-columns: 1fr; }
+  .bt-card { padding: 16px; }
+}
+[data-theme="dark"] .bt-card { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.12); }
+[data-theme="dark"] .bt-total b, [data-theme="dark"] .bt-lines li b, [data-theme="dark"] .bt-checks li b, [data-theme="dark"] .bt-rules li b { color: #f3f1ec; }
+[data-theme="dark"] .bt-checks li div, [data-theme="dark"] .bt-rules li, [data-theme="dark"] .bt-verdict { color: #d6d2ca; }

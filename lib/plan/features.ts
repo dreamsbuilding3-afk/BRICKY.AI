@@ -55,3 +55,6 @@ export function upgradeDeltaCents(currentMonthlyCents: number | null | undefined
  * On réutilise ce droit plutôt que d'ajouter une colonne au plan.
  */
 export const AREA_DATA_FEATURE: PlanFeature = "can_suggest_offer";
+
+/** Budget travaux DPE chiffré (et injecté dans le prix à proposer) : Pro et Agence, comme « Prix à proposer ». */
+export const WORKS_BUDGET_FEATURE: PlanFeature = "can_suggest_offer";
