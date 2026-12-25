@@ -72,7 +72,7 @@ const fr: Dict = {
   "nav.account": "Mon compte",
   "nav.logout": "Déconnexion",
 
-  "hero.eyebrow": "Votre analyse immobilière complète, en quelques secondes.",
+  "hero.eyebrow": "Sachez si le prix est juste, avant de signer.",
   "hero.headlinePre": "Analysez n’importe quelle ",
   "hero.headlineStroke": "annonce",
   "hero.headlineMid": " immobilière ",
@@ -584,7 +584,7 @@ const en: Dict = {
   "nav.account": "My account",
   "nav.logout": "Log out",
 
-  "hero.eyebrow": "Your complete property analysis, in seconds.",
+  "hero.eyebrow": "Know if the price is right, before you sign.",
   "hero.headlinePre": "Analyze any real estate ",
   "hero.headlineStroke": "listing",
   "hero.headlineMid": " ",
@@ -1096,7 +1096,7 @@ const zh: Dict = {
   "nav.account": "我的账户",
   "nav.logout": "退出登录",
 
-  "hero.eyebrow": "您的完整房产分析,只需几秒钟。",
+  "hero.eyebrow": "签约之前，先弄清价格是否合理。",
   "hero.headlinePre": "分析任意",
   "hero.headlineStroke": "房源",
   "hero.headlineMid": "，",
