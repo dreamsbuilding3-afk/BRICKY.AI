@@ -1,0 +1,618 @@
+{
+"source": "Communes à encadrement des loyers (loi ELAN art. 140), jeu data.gouv.fr publié par Naistor, vérifié le 29/10/2026",
+"licence": "Licence Ouverte 2.0",
+"communes": [
+{
+"code_insee": "33063",
+"commune": "Bordeaux",
+"territoire": "Bordeaux",
+"en_vigueur_du": "2026-07-15",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "https://www.gironde.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement/Habitat-logement/Encadrement-des-loyers-a-Bordeaux/Dispositif-d-encadrement-des-loyers"
+},
+{
+"code_insee": "34172",
+"commune": "Montpellier",
+"territoire": "Montpellier",
+"en_vigueur_du": "2026-07-01",
+"en_vigueur_au": "2026-11-23",
+"note": "Arrêté applicable jusqu'au 23 novembre 2026.",
+"loyers_reference_url": "https://www.herault.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-et-logement/Habitat-et-logement/Les-politiques-de-l-habitat-dans-l-Herault/Encadrement-des-loyers/Encadrement-des-loyers"
+},
+{
+"code_insee": "38057",
+"commune": "Bresson",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38111",
+"commune": "Claix",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38150",
+"commune": "Domène",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38151",
+"commune": "Échirolles",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "Une partie de la commune seulement (zones Iris de l'annexe du décret) : vérifiez l'adresse sur la carte de la préfecture de l'Isère.",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38158",
+"commune": "Eybens",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38169",
+"commune": "Fontaine",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "Une partie de la commune seulement (zones Iris de l'annexe du décret) : vérifiez l'adresse sur la carte de la préfecture de l'Isère.",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38170",
+"commune": "Fontanil-Cornillon",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38179",
+"commune": "Gières",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38185",
+"commune": "Grenoble",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "Une partie de la commune seulement (zones Iris de l'annexe du décret) : vérifiez l'adresse sur la carte de la préfecture de l'Isère.",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38516",
+"commune": "La Tronche",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38317",
+"commune": "Le Pont-de-Claix",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "Une partie de la commune seulement (zones Iris de l'annexe du décret) : vérifiez l'adresse sur la carte de la préfecture de l'Isère.",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38229",
+"commune": "Meylan",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38271",
+"commune": "Murianette",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38309",
+"commune": "Poisat",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38382",
+"commune": "Saint-Égrève",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "Une partie de la commune seulement (zones Iris de l'annexe du décret) : vérifiez l'adresse sur la carte de la préfecture de l'Isère.",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38421",
+"commune": "Saint-Martin-d'Hères",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "Une partie de la commune seulement (zones Iris de l'annexe du décret) : vérifiez l'adresse sur la carte de la préfecture de l'Isère.",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38474",
+"commune": "Sassenage",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "Une partie de la commune seulement (zones Iris de l'annexe du décret) : vérifiez l'adresse sur la carte de la préfecture de l'Isère.",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38485",
+"commune": "Seyssinet-Pariset",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "Une partie de la commune seulement (zones Iris de l'annexe du décret) : vérifiez l'adresse sur la carte de la préfecture de l'Isère.",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38486",
+"commune": "Seyssins",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38524",
+"commune": "Varces-Allières-et-Risset",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "38533",
+"commune": "Venon",
+"territoire": "Grenoble-Alpes Métropole (21 communes)",
+"en_vigueur_du": "2026-01-20",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-construction-logement-et-associations-de-proprietaires/Construction-logement/Logement/Encadrement-des-loyers/Application-de-l-encadrement-des-loyers-2026"
+},
+{
+"code_insee": "59350",
+"commune": "Lille",
+"territoire": "Lille, Hellemmes et Lomme",
+"en_vigueur_du": "2026-04-01",
+"en_vigueur_au": "2026-11-24",
+"note": "Le décret vise la commune de Lille ; la Ville de Lille et service-public y comptent Hellemmes et Lomme.",
+"loyers_reference_url": "https://www.lille.fr/Vivre-a-Lille/Mon-logement/L-encadrement-des-loyers"
+},
+{
+"code_insee": "64009",
+"commune": "Ahetze",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64024",
+"commune": "Anglet",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64035",
+"commune": "Arbonne",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64038",
+"commune": "Arcangues",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64065",
+"commune": "Ascain",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64100",
+"commune": "Bassussarry",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64102",
+"commune": "Bayonne",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64122",
+"commune": "Biarritz",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64125",
+"commune": "Bidart",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64130",
+"commune": "Biriatou",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64140",
+"commune": "Boucau",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64189",
+"commune": "Ciboure",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64249",
+"commune": "Guéthary",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64260",
+"commune": "Hendaye",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64282",
+"commune": "Jatxou",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64304",
+"commune": "Lahonce",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64317",
+"commune": "Larressore",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64407",
+"commune": "Mouguerre",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64483",
+"commune": "Saint-Jean-de-Luz",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64496",
+"commune": "Saint-Pierre-d'Irube",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64540",
+"commune": "Urcuit",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64545",
+"commune": "Urrugne",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64547",
+"commune": "Ustaritz",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "64558",
+"commune": "Villefranque",
+"territoire": "Pays basque (24 communes)",
+"en_vigueur_du": "2025-11-25",
+"en_vigueur_au": "",
+"note": "L'arrêté ne donne pas de date de fin. L'expérimentation prévue par l'article 140 de la loi ELAN prend fin en novembre 2026, sauf nouvelle loi.",
+"loyers_reference_url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Logement/Encadrement-des-loyers-Zone-tendue-du-Pays-basque"
+},
+{
+"code_insee": "69123",
+"commune": "Lyon",
+"territoire": "Lyon et Villeurbanne",
+"en_vigueur_du": "2026-11-01",
+"en_vigueur_au": "2026-11-23",
+"note": "Arrêté applicable aux baux signés à partir du 1er novembre 2026, jusqu'au 23 novembre 2026 inclus ; avant, l'arrêté n° DDT 69-2025-10-23-00004.",
+"loyers_reference_url": "https://www.rhone.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-urbanisme-construction-logement/Logement/Encadrement-des-loyers"
+},
+{
+"code_insee": "69266",
+"commune": "Villeurbanne",
+"territoire": "Lyon et Villeurbanne",
+"en_vigueur_du": "2026-11-01",
+"en_vigueur_au": "2026-11-23",
+"note": "Arrêté applicable aux baux signés à partir du 1er novembre 2026, jusqu'au 23 novembre 2026 inclus ; avant, l'arrêté n° DDT 69-2025-10-23-00004.",
+"loyers_reference_url": "https://www.rhone.gouv.fr/Actions-de-l-Etat/Amenagement-du-territoire-urbanisme-construction-logement/Logement/Encadrement-des-loyers"
+},
+{
+"code_insee": "75056",
+"commune": "Paris",
+"territoire": "Paris",
+"en_vigueur_du": "2026-07-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/paris/"
+},
+{
+"code_insee": "93001",
+"commune": "Aubervilliers",
+"territoire": "Plaine Commune",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/plaine-commune/"
+},
+{
+"code_insee": "93006",
+"commune": "Bagnolet",
+"territoire": "Est Ensemble",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/est-ensemble/"
+},
+{
+"code_insee": "93008",
+"commune": "Bobigny",
+"territoire": "Est Ensemble",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/est-ensemble/"
+},
+{
+"code_insee": "93010",
+"commune": "Bondy",
+"territoire": "Est Ensemble",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/est-ensemble/"
+},
+{
+"code_insee": "93031",
+"commune": "Épinay-sur-Seine",
+"territoire": "Plaine Commune",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/plaine-commune/"
+},
+{
+"code_insee": "93039",
+"commune": "L'Île-Saint-Denis",
+"territoire": "Plaine Commune",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/plaine-commune/"
+},
+{
+"code_insee": "93027",
+"commune": "La Courneuve",
+"territoire": "Plaine Commune",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/plaine-commune/"
+},
+{
+"code_insee": "93061",
+"commune": "Le Pré-Saint-Gervais",
+"territoire": "Est Ensemble",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/est-ensemble/"
+},
+{
+"code_insee": "93045",
+"commune": "Les Lilas",
+"territoire": "Est Ensemble",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/est-ensemble/"
+},
+{
+"code_insee": "93048",
+"commune": "Montreuil",
+"territoire": "Est Ensemble",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/est-ensemble/"
+},
+{
+"code_insee": "93053",
+"commune": "Noisy-le-Sec",
+"territoire": "Est Ensemble",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/est-ensemble/"
+},
+{
+"code_insee": "93055",
+"commune": "Pantin",
+"territoire": "Est Ensemble",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/est-ensemble/"
+},
+{
+"code_insee": "93063",
+"commune": "Romainville",
+"territoire": "Est Ensemble",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/est-ensemble/"
+},
+{
+"code_insee": "93066",
+"commune": "Saint-Denis",
+"territoire": "Plaine Commune",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "Comprend Pierrefitte-sur-Seine, que service-public cite encore à part : les deux villes forment la commune nouvelle de Saint-Denis depuis le 1er janvier 2025.",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/plaine-commune/"
+},
+{
+"code_insee": "93070",
+"commune": "Saint-Ouen-sur-Seine",
+"territoire": "Plaine Commune",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/plaine-commune/"
+},
+{
+"code_insee": "93072",
+"commune": "Stains",
+"territoire": "Plaine Commune",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/plaine-commune/"
+},
+{
+"code_insee": "93079",
+"commune": "Villetaneuse",
+"territoire": "Plaine Commune",
+"en_vigueur_du": "2026-06-01",
+"en_vigueur_au": "2026-11-24",
+"note": "",
+"loyers_reference_url": "http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/plaine-commune/"
+}
+]
+}
