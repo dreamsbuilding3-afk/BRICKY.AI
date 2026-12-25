@@ -48,3 +48,10 @@ export function upgradeDeltaCents(currentMonthlyCents: number | null | undefined
   if (current <= 0) return null; // Découverte : pas de « de plus » qui ait du sens
   return Math.max(0, proMonthlyCents - current);
 }
+
+/**
+ * « Le quartier en données » (délinquance, population, revenus, taxe foncière, permis, bruit, fibre,
+ * contexte économique) : même public que « Prix à proposer », c'est-à-dire Pro et Agence.
+ * On réutilise ce droit plutôt que d'ajouter une colonne au plan.
+ */
+export const AREA_DATA_FEATURE: PlanFeature = "can_suggest_offer";

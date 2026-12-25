@@ -9,6 +9,8 @@ import { TrendChart } from "../../components/TrendChart";
 import { ModeChooser } from "./ModeChooser";
 import { RentalAnalyzer } from "./RentalAnalyzer";
 import { AnalysisWork, type AnalysisWorkSummary } from "./AnalysisWork";
+import { QuartierPanel } from "./QuartierPanel";
+import { AREA_DATA_FEATURE } from "../../lib/plan/features";
 import { PROPERTY_TYPE_LABELS } from "../../lib/data/propertyTypeClassifier";
 import { clearPendingImport, takePendingImportFromLocation, type PendingImport } from "../../lib/brickyImport";
 import { SwapLabel, useFlash } from "../../components/SwapLabel";
@@ -652,7 +654,7 @@ return <main className="page">
 <button className="primary-button" disabled={loading}>{loading ? "Analyse en cours…" : "Lancer l’analyse Bricky →"}</button>{error && <div className="error-box">{error}{quotaUpgradeUrl && <> <a className="quota-upgrade-link" href={quotaUpgradeUrl}>{quotaUpgradeUrl.includes("agence") ? "Contacter l'équipe →" : "Passer à Pro →"}</a></>}</div>}</form>
 <AnalysisWork loading={loading} hasAddress={!!payload.address.trim()} hasSurface={Number(payload.surface_m2) > 0} summary={result && !loading ? ((result.work as AnalysisWorkSummary | undefined) ?? null) : null} elapsedMs={analysisMs} />
 </>}
-{result && <AnalysisDashboard result={result} address={payload.address} onResultRefresh={refreshAnalysisFromDb} offerInput={{ price: Number(payload.price) || 0, dpe: payload.dpe_class || null, renovation: Number(payload.renovation_budget) || null, condition: extra.overall_condition || null, coproWorksVoted: dossier?.copro ? dossier.copro.works.filter((w) => w.status === "voté").reduce((s, w) => s + (w.amount ?? 0), 0) || null : null }} />}
+{result && <AnalysisDashboard result={result} address={payload.address} declaredTax={Number(payload.annual_property_tax) || null} loanRate={Number(payload.loan_rate_pct) || null} onResultRefresh={refreshAnalysisFromDb} offerInput={{ price: Number(payload.price) || 0, dpe: payload.dpe_class || null, renovation: Number(payload.renovation_budget) || null, condition: extra.overall_condition || null, coproWorksVoted: dossier?.copro ? dossier.copro.works.filter((w) => w.status === "voté").reduce((s, w) => s + (w.amount ?? 0), 0) || null : null }} />}
 </section>
 </main>;
 }
@@ -677,7 +679,7 @@ return <button type="button" key={opt.code || "none"} className={`type-scroller-
 </div></div>;
 }
 
-function AnalysisDashboard({ result, address, onResultRefresh, offerInput }: { result: AnalysisResult; address?: string; onResultRefresh?: (propertyId: string) => void; offerInput?: Pick<OfferInput, "price" | "dpe" | "renovation" | "condition" | "coproWorksVoted"> }) {
+function AnalysisDashboard({ result, address, onResultRefresh, offerInput, declaredTax, loanRate }: { result: AnalysisResult; address?: string; onResultRefresh?: (propertyId: string) => void; offerInput?: Pick<OfferInput, "price" | "dpe" | "renovation" | "condition" | "coproWorksVoted">; declaredTax?: number | null; loanRate?: number | null }) {
 // Paywall : sans forfait payant, score et verdict restent visibles, le détail est flouté (components/Paywall.tsx).
 const access = useFullAccess();
 const locked = PAYWALL_ON && !access.paid;
@@ -833,6 +835,7 @@ return <section className="result-panel decision-dashboard"><div className="resu
 {propertyId && <UrbanismePanel propertyId={propertyId} address={address} />}
 {propertyId && <EnvironmentalRiskPanel propertyId={propertyId} address={address} onAnalysisRefreshed={() => onResultRefresh?.(propertyId)} />}
 {propertyId && <LocationPanel propertyId={propertyId} address={address} />}
+{propertyId && address && !locked && !plan.loading && (plan.has(AREA_DATA_FEATURE) ? <QuartierPanel address={address} declaredTax={declaredTax ?? null} loanRate={loanRate ?? null} /> : <LockedPanel feature={AREA_DATA_FEATURE} label="Le quartier en données" title="Le quartier en données" teaser="Délinquance comparée à la France, habitants et revenus, logements vacants, taxe foncière de la commune, permis de construire autour, bruit, fibre et taux de crédit du moment." />)}
 <div className="dashboard-section"><h3>Achat &amp; financement (estimation)</h3><div className="metric-grid"><Metric label="Frais de notaire" value={acquisition.notary_fees} suffix=" €" /><Metric label="Frais de garantie" value={acquisition.guarantee_fees} suffix=" €" /><Metric label="Travaux" value={acquisition.renovation_budget} suffix=" €" /><Metric label="Coût total d'acquisition" value={acquisition.total_acquisition_cost} suffix=" €" /></div><div className="metric-grid" style={{marginTop:12}}><Metric label="Mensualité de prêt" value={financing.monthly_loan_payment} suffix=" €/mois" /><Metric label="Cash-flow mensuel" value={financing.monthly_cashflow} suffix=" €" /></div>{financing.is_estimated ? <p className="extract-note">Estimation Bricky (apport ~10%, taux ~3,9% sur 20 ans, garantie ~1,2%) tant que ces données ne sont pas renseignées — à affiner avec votre courtier.</p> : null}</div>
 <div className="dashboard-section" id="simulateur"><h3>Simulateur de financement</h3><div className="sim-grid"><label>Apport ({simDownPct}%)<input type="range" min={0} max={50} step={1} value={simDownPct} onChange={(e) => setSimDownPct(Number(e.target.value))} /></label><label>Taux ({simRate.toFixed(2)}%)<input type="range" min={0.5} max={7} step={0.1} value={simRate} onChange={(e) => setSimRate(Number(e.target.value))} /></label><label>Durée ({simDuration} ans)<input type="range" min={5} max={30} step={1} value={simDuration} onChange={(e) => setSimDuration(Number(e.target.value))} /></label></div><div className="metric-grid"><Metric label="Apport" value={Math.round(simDownPayment)} suffix=" €" /><Metric label="Montant emprunté" value={Math.round(simLoanAmount)} suffix=" €" /><Metric label="Mensualité" value={Math.round(simMonthlyPayment)} suffix=" €" /><Metric label="Cash-flow mensuel" value={Math.round(simCashflow)} suffix=" €" /></div><p className="extract-note">Simulation en direct — ajustez les curseurs pour voir l'impact sur la mensualité et le cash-flow.</p>
 
