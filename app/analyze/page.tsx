@@ -19,6 +19,8 @@ import { LockedButton, LockedPanel, UpgradeDialog, isFeatureLocked, usePlan } fr
 import type { PlanFeature } from "../../lib/plan/features";
 import { Paywall, PAYWALL_ON, useFullAccess } from "../../components/Paywall";
 import { track } from "../../lib/track";
+import { useOnboardingProfile } from "../../lib/onboardingProfile";
+import { ProfileInsights, type InsightNumbers } from "../../components/ProfileInsights";
 
 type AnalysisResult = { property_id?: string; analysis_id?: string; [key: string]: unknown };
 type Payload = { title: string; city: string; address: string; price: string; surface_m2: string; rooms: string; bedrooms: string; property_type: string; dpe_class: string; ges_class: string; monthly_rent: string; down_payment: string; loan_rate_pct: string; loan_duration_years: string; renovation_budget: string; source_url: string; annual_property_tax: string; annual_insurance: string; annual_maintenance: string; annual_management_fees: string; other_annual_charges: string; vacancy_rate: string };
@@ -767,6 +769,28 @@ useEffect(() => {
 }, [offerRequest, canOffer, locked]);
 const canVisit = plan.has("can_use_visit_mode");
 const fullPdf = plan.has("can_download_full_pdf");
+// Lecture adaptée au profil du questionnaire d'accueil (components/ProfileInsights.tsx).
+const who = useOnboardingProfile();
+const numOrNull = (v: unknown) => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
+const baseLoan = Math.max(Number(acquisition.total_acquisition_cost ?? 0) - Number(financing.down_payment ?? 0), 0);
+const baseRate = Number(financing.loan_rate_pct ?? 0) / 100 / 12;
+const baseMonths = Number(financing.loan_duration_years ?? 0) * 12;
+const baseMonthlyPayment = baseLoan > 0 && baseMonths > 0 ? (baseRate > 0 ? (baseLoan * baseRate) / (1 - Math.pow(1 + baseRate, -baseMonths)) : baseLoan / baseMonths) : null;
+const insightNumbers: InsightNumbers = {
+  grossYieldPct: numOrNull(yieldOnTotalCost ? acquisition.gross_yield_on_total_cost_pct : metrics.gross_yield_pct),
+  netYieldPct: numOrNull(yieldOnTotalCost ? acquisition.net_yield_on_total_cost_pct : metrics.net_yield_pct),
+  monthlyRent: numOrNull(metrics.monthly_rent),
+  monthlyPayment: baseMonthlyPayment,
+  monthlyCashflow: baseMonthlyPayment != null && Number(metrics.monthly_rent) > 0 ? Number(metrics.monthly_rent) - Number(metrics.annual_charges ?? 0) / 12 - baseMonthlyPayment : null,
+  priceM2: marketReady ? numOrNull(market.property_price_m2) : null,
+  marketMedianM2: marketReady ? numOrNull(market.market_price_m2_median) : null,
+  riskCount: risks.length,
+  highSignals: Number(risk.high_signal_count ?? 0) || 0,
+  missingCount,
+  score: numOrNull(score),
+  verdictLabel: label,
+  confidence: numOrNull(confidence),
+};
 const canShare = plan.has("can_share_link");
 const propertyId = typeof result.property_id === "string" ? result.property_id : typeof analysis.property_id === "string" ? analysis.property_id : "";
 const [downloadingDossier, setDownloadingDossier] = useState(false);
@@ -802,6 +826,7 @@ return <section className="result-panel decision-dashboard"><div className="resu
 {dossierError ? <p className="share-error" style={{ marginTop: 4 }}>{dossierError}</p> : null}
 <div className="decision-hero"><div><span className="decision-label">Verdict</span><strong>{label}</strong></div><div className="score-block"><span>Score</span><b>{score ?? "—"}<small>/100</small></b></div><div className="score-block"><span>Confiance</span><b>{confidence ?? "—"}<small>%</small></b>{confidenceLabel ? <em className="confidence-tag">{confidenceLabel}</em> : null}</div></div>{missingCount > 0 ? <p className="confidence-note">Score basé sur {missingCount} donnée{missingCount > 1 ? "s" : ""} manquante{missingCount > 1 ? "s" : ""} — plus vous complétez le bien, plus l'estimation est fiable.</p> : null}
 <div className={"pw-zone" + (locked ? " is-locked" : "")}><div className="pw-content" aria-hidden={locked || undefined} inert={locked}>
+<ProfileInsights who={who} numbers={insightNumbers} />
 <div className="share-row">{!plan.loading && !canShare ? <LockedButton feature="can_share_link" className="share-button">Partager cette analyse</LockedButton> : <button type="button" className="share-button" onClick={handleShare} disabled={shareStatus.loading}>{shareStatus.loading ? "Génération du lien…" : shareStatus.url ? "Lien actif" : "Partager cette analyse"}</button>}{shareStatus.url ? <div className="share-link"><input type="text" readOnly value={shareStatus.url} onFocus={(e) => e.target.select()} /><button type="button" onClick={() => navigator.clipboard.writeText(shareStatus.url || "").then(flashShareCopied, () => {})}><SwapLabel on={shareCopied} idle="Copier" done="Copié ✓" /></button></div> : null}{shareStatus.error ? <p className="share-error">{shareStatus.error}</p> : null}</div>
 <div className="metric-grid"><Metric label="Loyer mensuel" value={metrics.monthly_rent} suffix=" €" /><Metric label="Revenu annuel net" value={metrics.annual_net_income} suffix=" €" /><Metric label={yieldOnTotalCost ? "Rendement brut (sur coût total)" : "Rendement brut (sur prix)"} value={yieldOnTotalCost ? acquisition.gross_yield_on_total_cost_pct : metrics.gross_yield_pct} suffix=" %" /><Metric label={yieldOnTotalCost ? "Rendement net (sur coût total)" : "Rendement net (sur prix)"} value={yieldOnTotalCost ? acquisition.net_yield_on_total_cost_pct : metrics.net_yield_pct} suffix=" %" /></div>
 {propertyId && <CadastralPanel propertyId={propertyId} address={address} />}
@@ -809,7 +834,7 @@ return <section className="result-panel decision-dashboard"><div className="resu
 {propertyId && <EnvironmentalRiskPanel propertyId={propertyId} address={address} onAnalysisRefreshed={() => onResultRefresh?.(propertyId)} />}
 {propertyId && <LocationPanel propertyId={propertyId} address={address} />}
 <div className="dashboard-section"><h3>Achat &amp; financement (estimation)</h3><div className="metric-grid"><Metric label="Frais de notaire" value={acquisition.notary_fees} suffix=" €" /><Metric label="Frais de garantie" value={acquisition.guarantee_fees} suffix=" €" /><Metric label="Travaux" value={acquisition.renovation_budget} suffix=" €" /><Metric label="Coût total d'acquisition" value={acquisition.total_acquisition_cost} suffix=" €" /></div><div className="metric-grid" style={{marginTop:12}}><Metric label="Mensualité de prêt" value={financing.monthly_loan_payment} suffix=" €/mois" /><Metric label="Cash-flow mensuel" value={financing.monthly_cashflow} suffix=" €" /></div>{financing.is_estimated ? <p className="extract-note">Estimation Bricky (apport ~10%, taux ~3,9% sur 20 ans, garantie ~1,2%) tant que ces données ne sont pas renseignées — à affiner avec votre courtier.</p> : null}</div>
-<div className="dashboard-section"><h3>Simulateur de financement</h3><div className="sim-grid"><label>Apport ({simDownPct}%)<input type="range" min={0} max={50} step={1} value={simDownPct} onChange={(e) => setSimDownPct(Number(e.target.value))} /></label><label>Taux ({simRate.toFixed(2)}%)<input type="range" min={0.5} max={7} step={0.1} value={simRate} onChange={(e) => setSimRate(Number(e.target.value))} /></label><label>Durée ({simDuration} ans)<input type="range" min={5} max={30} step={1} value={simDuration} onChange={(e) => setSimDuration(Number(e.target.value))} /></label></div><div className="metric-grid"><Metric label="Apport" value={Math.round(simDownPayment)} suffix=" €" /><Metric label="Montant emprunté" value={Math.round(simLoanAmount)} suffix=" €" /><Metric label="Mensualité" value={Math.round(simMonthlyPayment)} suffix=" €" /><Metric label="Cash-flow mensuel" value={Math.round(simCashflow)} suffix=" €" /></div><p className="extract-note">Simulation en direct — ajustez les curseurs pour voir l'impact sur la mensualité et le cash-flow.</p>
+<div className="dashboard-section" id="simulateur"><h3>Simulateur de financement</h3><div className="sim-grid"><label>Apport ({simDownPct}%)<input type="range" min={0} max={50} step={1} value={simDownPct} onChange={(e) => setSimDownPct(Number(e.target.value))} /></label><label>Taux ({simRate.toFixed(2)}%)<input type="range" min={0.5} max={7} step={0.1} value={simRate} onChange={(e) => setSimRate(Number(e.target.value))} /></label><label>Durée ({simDuration} ans)<input type="range" min={5} max={30} step={1} value={simDuration} onChange={(e) => setSimDuration(Number(e.target.value))} /></label></div><div className="metric-grid"><Metric label="Apport" value={Math.round(simDownPayment)} suffix=" €" /><Metric label="Montant emprunté" value={Math.round(simLoanAmount)} suffix=" €" /><Metric label="Mensualité" value={Math.round(simMonthlyPayment)} suffix=" €" /><Metric label="Cash-flow mensuel" value={Math.round(simCashflow)} suffix=" €" /></div><p className="extract-note">Simulation en direct — ajustez les curseurs pour voir l'impact sur la mensualité et le cash-flow.</p>
 
 </div>
 
@@ -817,15 +842,15 @@ return <section className="result-panel decision-dashboard"><div className="resu
 {offer && offerInput && canOffer && <OfferCard offer={offer} price={offerInput.price} />}
 {offerInput && offerInput.price > 0 && !locked && !plan.loading && !canOffer && <LockedPanel feature="can_suggest_offer" title="Prix à proposer" teaser="Offre d'ouverture, prix visé, plafond à ne pas dépasser et arguments chiffrés à copier pour le vendeur." />}
 {rows.length > 0 && <div className="dashboard-section"><h3>Scénarios</h3><div className="scenario-grid">{rows.map((key) => <div className="scenario" key={key}><span>{key === "base" ? "Base" : key === "conservative" ? "Conservateur" : "Optimiste"}</span><b>{scenarios[key].net_yield ?? "—"} %</b><small>rendement net (sur prix)</small></div>)}</div></div>}
-{verdict && <div className="dashboard-section"><h3>Pourquoi ce verdict ?</h3><p className="empty-note" style={{fontSize:14, lineHeight:1.6}}>
+{verdict && <div className="dashboard-section" id="pourquoi"><h3>Pourquoi ce verdict ?</h3><p className="empty-note" style={{fontSize:14, lineHeight:1.6}}>
 Bricky a classé ce bien comme <b>« {label} »</b>{score != null ? <> avec un score de <b>{score}/100</b></> : null}{confidenceLabel ? <> (confiance {confidenceLabel.toLowerCase()})</> : null}.{" "}
 {risk.risk_level ? <>Le niveau de risque détecté est <b>{risk.risk_level}</b>{risk.high_signal_count != null && Number(risk.high_signal_count) > 0 ? <> avec {risk.high_signal_count} signal{Number(risk.high_signal_count) > 1 ? "aux" : ""} fort{Number(risk.high_signal_count) > 1 ? "s" : ""}</> : null}. </> : null}
 {marketReady ? <>La valeur de marché estimée est de <b>{market.market_value_estimate != null ? Number(market.market_value_estimate).toLocaleString("fr-FR") + " €" : "—"}</b> ({market.confidence_score ?? 0}% de confiance, {market.comparables_count ?? 0} comparable{Number(market.comparables_count) > 1 ? "s" : ""}). </> : <>Bricky n'a pas encore assez de comparables de marché pour valider le prix. </>}
 {missingCount > 0 ? <>Ce verdict repose sur {missingCount} donnée{missingCount > 1 ? "s" : ""} manquante{missingCount > 1 ? "s" : ""} — le complétez pour affiner le résultat.</> : <>Toutes les données clés nécessaires à ce calcul sont renseignées.</>}
 </p></div>}
 {actions.length > 0 && <div className="dashboard-section"><h3>Ce qu’il faut faire</h3><ul>{actions.map((a: string, i: number) => <li key={i}>{a}</li>)}</ul></div>}
-{risks.length > 0 && <div className="dashboard-section"><h3>Points de vigilance</h3><div className="risk-list">{risks.map((r: any, i: number) => <div className="risk-item" key={i}><b>{r.title || "Risque"}</b><span>{r.severity || ""}</span><p>{r.explanation || r.impact || ""}</p></div>)}</div></div>}
-{missing.length > 0 && <div className="dashboard-section"><h3>Données manquantes</h3><div className="missing-list">{missing.map((m: any, i: number) => <div key={i}><b>{m.label || m.field_key}</b><p>{m.suggested_question || m.impact || "À vérifier avant décision."}</p></div>)}</div></div>}
+{risks.length > 0 && <div className="dashboard-section" id="vigilance"><h3>Points de vigilance</h3><div className="risk-list">{risks.map((r: any, i: number) => <div className="risk-item" key={i}><b>{r.title || "Risque"}</b><span>{r.severity || ""}</span><p>{r.explanation || r.impact || ""}</p></div>)}</div></div>}
+{missing.length > 0 && <div className="dashboard-section" id="manquantes"><h3>Données manquantes</h3><div className="missing-list">{missing.map((m: any, i: number) => <div key={i}><b>{m.label || m.field_key}</b><p>{m.suggested_question || m.impact || "À vérifier avant décision."}</p></div>)}</div></div>}
 {result.analysis_id && <ChecklistPanel analysisId={result.analysis_id} />}
 </div>{locked && !access.loading && <Paywall />}</div>
 </section>;
