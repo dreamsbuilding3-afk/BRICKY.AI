@@ -171,6 +171,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Supabase environment variables are not configured." }, { status: 500 });
   }
 
+  // Mesure du temps de chaque étape (renvoyée dans `work`, voir app/analyze/AnalysisWork.tsx).
+  const startedAt = Date.now();
+  const timings: Record<string, number> = {};
+  const since = (t: number) => Date.now() - t;
   const authorization = request.headers.get("authorization");
   if (!authorization?.startsWith("Bearer ")) {
     return NextResponse.json({ error: "Authentication required." }, { status: 401 });
@@ -232,6 +236,7 @@ export async function POST(request: Request) {
     const hasPostalCode = typeof ingestBody.postal_code === "string" && ingestBody.postal_code.trim() !== "";
     if ((latitude === null || longitude === null || !inseeCode || !hasPostalCode) && typeof ingestBody.address === "string" && ingestBody.address.trim()) {
       const fullAddress = [ingestBody.address, typeof ingestBody.city === "string" ? ingestBody.city : null].filter(Boolean).join(", ");
+      const tGeo = Date.now();
       try {
         const geo = await geocodeAddress(fullAddress);
         if (geo) {
@@ -245,9 +250,12 @@ export async function POST(request: Request) {
       } catch {
         // Géocodage best-effort : on continue sans DVF/estimation de loyer si indisponible.
       }
+      timings.geocode_ms = since(tGeo);
     }
 
+    const tIngest = Date.now();
     let result = await rpc("ingest_property", { p_payload: payloadForIngest }, authorization) as { property_id?: string; analysis_id?: string; analysis?: unknown };
+    timings.ingest_ms = since(tIngest);
     const analysisId = result?.analysis_id;
     const body = payloadForIngest as Record<string, unknown>;
     const financial = (body.financial as Record<string, unknown> | undefined) || {};
@@ -257,6 +265,7 @@ export async function POST(request: Request) {
     let comparablesFound: number | null = null;
     let market: unknown = { status: "insufficient_data", note: "Coordonnées absentes : aucune recherche DVF automatique." };
     if (analysisId && latitude !== null && longitude !== null && inseeCode) {
+      const tDvf = Date.now();
       try {
         const comparables = await fetchComparables({
           inseeCode,
@@ -280,6 +289,7 @@ export async function POST(request: Request) {
         await logError("properties.analyze.dvf", marketError, { insee_code: inseeCode });
         market = { status: "unavailable", note: marketError instanceof Error ? marketError.message : "Market data unavailable" };
       }
+      timings.dvf_ms = since(tDvf);
     }
 
     // Step 2: ANIL "Carte des loyers" rent reference. Runs last so its
@@ -295,6 +305,7 @@ export async function POST(request: Request) {
     if (analysisId && inseeCode) {
       const surface = num(body.surface_m2);
       if (surface && surface > 0) {
+        const tRent = Date.now();
         try {
           const estimate = await estimateMonthlyRent(
             inseeCode,
@@ -325,6 +336,7 @@ export async function POST(request: Request) {
         } catch (rentError) {
           rentEstimate = { status: "unavailable", note: rentError instanceof Error ? rentError.message : "Rent estimate unavailable" };
         }
+        timings.rent_ms = since(tRent);
       }
     }
 
@@ -334,6 +346,7 @@ export async function POST(request: Request) {
     // enrichissement persisté sur `properties`, exposé séparément dans la réponse.
     let locationDistances: unknown = null;
     if (analysisId && result?.property_id && latitude !== null && longitude !== null) {
+      const tDist = Date.now();
       try {
         const city = typeof body.city === "string" ? body.city : null;
         const [cityCenterKm, beachKm] = await Promise.all([
@@ -351,6 +364,7 @@ export async function POST(request: Request) {
       } catch (distanceError) {
         locationDistances = { status: "unavailable", note: distanceError instanceof Error ? distanceError.message : "Location distances unavailable" };
       }
+      timings.distances_ms = since(tDist);
     }
 
     // Résumé du travail réellement fait, affiché étape par étape à l'utilisateur (app/analyze/AnalysisWork.tsx).
@@ -361,7 +375,11 @@ export async function POST(request: Request) {
       rent_reference_m2: (rentEstimate as { rent_m2?: number } | null)?.rent_m2 ?? null,
       distance_city_center_km: distances.distance_city_center_km ?? null,
       distance_beach_km: distances.distance_beach_km ?? null,
+      duration_ms: since(startedAt),
+      timings_ms: timings,
     };
+    // Une ligne par analyse dans les journaux Vercel (aucune donnée personnelle).
+    console.log("[analyse-temps]", JSON.stringify({ total_ms: work.duration_ms, ...timings }));
     return NextResponse.json({ ...result, market, rent_estimate: rentEstimate, location_distances: locationDistances, work }, { status: 200 });
   } catch (error) {
     await logError("properties.analyze", error);

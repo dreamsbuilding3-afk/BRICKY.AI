@@ -18,6 +18,7 @@ import type { OfferInput, OfferResult } from "../../lib/negotiation";
 import { LockedButton, LockedPanel, UpgradeDialog, isFeatureLocked, usePlan } from "../../components/FeatureLock";
 import type { PlanFeature } from "../../lib/plan/features";
 import { Paywall, PAYWALL_ON, useFullAccess } from "../../components/Paywall";
+import { track } from "../../lib/track";
 
 type AnalysisResult = { property_id?: string; analysis_id?: string; [key: string]: unknown };
 type Payload = { title: string; city: string; address: string; price: string; surface_m2: string; rooms: string; bedrooms: string; property_type: string; dpe_class: string; ges_class: string; monthly_rent: string; down_payment: string; loan_rate_pct: string; loan_duration_years: string; renovation_budget: string; source_url: string; annual_property_tax: string; annual_insurance: string; annual_maintenance: string; annual_management_fees: string; other_annual_charges: string; vacancy_rate: string };
@@ -250,6 +251,8 @@ const [quotaUpgradeUrl, setQuotaUpgradeUrl] = useState<string | null>(null);
 const plan = usePlan();
 const canMultiDocs = plan.has("can_upload_multi_documents");
 const [result, setResult] = useState<AnalysisResult | null>(null);
+// Temps réel d'une analyse, du clic à la réponse (affiché et mesuré anonymement).
+const [analysisMs, setAnalysisMs] = useState<number | null>(null);
 const [userEmail, setUserEmail] = useState("");
 const [loadingExisting, setLoadingExisting] = useState(false);
 const [loadError, setLoadError] = useState("");
@@ -548,7 +551,8 @@ try {
 }
 
 async function handleSubmit(event: FormEvent) {
-event.preventDefault(); setLoading(true); setError(""); setQuotaUpgradeUrl(null); setResult(null);
+event.preventDefault(); setLoading(true); setError(""); setQuotaUpgradeUrl(null); setResult(null); setAnalysisMs(null);
+const startedAt = performance.now();
 try {
 const { data: sessionData } = await supabase.auth.getSession(); const token = sessionData.session?.access_token;
 if (!token) { router.replace("/login"); return; }
@@ -560,7 +564,12 @@ for (const [key, value] of Object.entries(extra)) {
 const response = await fetch("/api/properties/analyze", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify(body) });
 const data = await response.json();
 if (response.status === 402 && data?.error === "quota_reached") { setQuotaUpgradeUrl(typeof data.upgrade_url === "string" ? data.upgrade_url : "/checkout?plan=pro&periode=annuel"); throw new Error(data.message || "Quota d'analyses atteint."); }
-if (!response.ok) throw new Error(data?.details?.message || data?.error || "Analyse impossible."); setResult(data); try { window.localStorage.removeItem(DRAFT_KEY); } catch {}
+if (!response.ok) throw new Error(data?.details?.message || data?.error || "Analyse impossible.");
+const elapsed = Math.round(performance.now() - startedAt);
+setAnalysisMs(elapsed);
+const t = (data?.work?.timings_ms ?? {}) as Record<string, number>;
+track("analysis_timing", { total_ms: elapsed, server_ms: data?.work?.duration_ms, geocode_ms: t.geocode_ms, ingest_ms: t.ingest_ms, dvf_ms: t.dvf_ms, rent_ms: t.rent_ms, distances_ms: t.distances_ms });
+setResult(data); try { window.localStorage.removeItem(DRAFT_KEY); } catch {}
 } catch (err) { setError(err instanceof Error ? err.message : "Une erreur est survenue."); }
 finally { setLoading(false); }
 }
@@ -639,7 +648,7 @@ return <main className="page">
 {openExtraSection === "financing" && <ExtraFieldsSection fields={FINANCING_EXTRA_FIELDS} extra={extra} onChange={updateExtra} autoFields={autoFields} />}
 {openExtraSection === "rental_works" && <ExtraFieldsSection fields={RENTAL_WORKS_FIELDS} extra={extra} onChange={updateExtra} autoFields={autoFields} />}
 <button className="primary-button" disabled={loading}>{loading ? "Analyse en cours…" : "Lancer l’analyse Bricky →"}</button>{error && <div className="error-box">{error}{quotaUpgradeUrl && <> <a className="quota-upgrade-link" href={quotaUpgradeUrl}>{quotaUpgradeUrl.includes("agence") ? "Contacter l'équipe →" : "Passer à Pro →"}</a></>}</div>}</form>
-<AnalysisWork loading={loading} hasAddress={!!payload.address.trim()} hasSurface={Number(payload.surface_m2) > 0} summary={result && !loading ? ((result.work as AnalysisWorkSummary | undefined) ?? null) : null} />
+<AnalysisWork loading={loading} hasAddress={!!payload.address.trim()} hasSurface={Number(payload.surface_m2) > 0} summary={result && !loading ? ((result.work as AnalysisWorkSummary | undefined) ?? null) : null} elapsedMs={analysisMs} />
 </>}
 {result && <AnalysisDashboard result={result} address={payload.address} onResultRefresh={refreshAnalysisFromDb} offerInput={{ price: Number(payload.price) || 0, dpe: payload.dpe_class || null, renovation: Number(payload.renovation_budget) || null, condition: extra.overall_condition || null, coproWorksVoted: dossier?.copro ? dossier.copro.works.filter((w) => w.status === "voté").reduce((s, w) => s + (w.amount ?? 0), 0) || null : null }} />}
 </section>
