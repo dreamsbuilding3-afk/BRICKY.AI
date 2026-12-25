@@ -341,3 +341,6 @@
 .highlight-stat-link { display: block; text-decoration: none; }
 .highlight-stat-link:hover { color: var(--accent-dark); }
 
+
+/* Petite phrase sous le titre : lignes équilibrées */
+.hero .hero-top .sub { text-wrap: balance; }
