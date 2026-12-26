@@ -180,14 +180,14 @@ export default function Home() {
 
       <CapabilityMarquee />
 
+      {/* « Ne signez plus à l'aveugle », juste avant « Trois mois de recherches » (téléphone et ordinateur) */}
+      <WhyBricky />
+
       {/* La galère / avec Bricky */}
       <CompareBricky />
 
       {/* « Bricky en 2 minutes », juste avant le dossier */}
       <HowItWorks />
-
-      {/* Téléphone : « Ne signez plus à l'aveugle » ici ; ordinateur : à la place des conteneurs, plus bas */}
-      <WhyBricky placement="mobile" />
 
       <GenDossier />
 
@@ -229,9 +229,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Conteneurs : téléphone seulement ; sur ordinateur, « Ne signez plus à l'aveugle » prend leur place */}
+      {/* Conteneurs : téléphone seulement */}
       <ContainerShowcase />
-      <WhyBricky placement="desktop" />
 
       <section className="highlight-band highlight-band-trust">
         <div className="highlight-intro">

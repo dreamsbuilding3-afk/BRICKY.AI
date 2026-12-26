@@ -198,14 +198,9 @@
   .hero-with-island + .lm-section { margin-top: 48px; }
 }
 
-/* « Ne signez plus à l'aveugle » : en haut sur téléphone, à la place des conteneurs sur ordinateur */
-.why.why-mobile { display: none; }
+/* Conteneurs : téléphone seulement */
 @media (min-width: 721px) {
   .ct-section { display: none; }
-}
-@media (max-width: 720px) {
-  .why.why-mobile { display: block; }
-  .why.why-desktop { display: none; }
 }
 
 /* ---------- Section confiance au format des cartes numérotées ---------- */
